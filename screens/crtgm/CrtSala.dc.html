@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crSpin{to{transform:rotate(360deg)}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;flex-direction:column;font-family:'Barlow',sans-serif">
+
+    <!-- AGUARDANDO APROVAÇÃO (GM que pediu entrada) -->
+    <sc-if value="{{ pendingApproval }}">
+    <div style="position:absolute;inset:0;z-index:50;background:rgba(6,9,15,.92);backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:40px">
+      <div style="width:66px;height:66px;border-radius:50%;border:4px solid rgba(245,197,66,.25);border-top-color:#F5C542;animation:crSpin 1s linear infinite"></div>
+      <h2 class="cr-cond" style="font-weight:900;font-size:30px;color:#fff;text-transform:uppercase;margin:0">Aguardando o Comissário</h2>
+      <p style="font-size:15px;color:#9fb0c6;line-height:1.5;max-width:420px;margin:0">Seu pedido de entrada foi enviado. Assim que o <b style="color:#F5C542">Comissário</b> aprovar, você poderá escolher seu time. Pode deixar esta tela aberta.</p>
+    </div>
+    </sc-if>
+
+    <!-- TOP BAR -->
+    <div style="position:relative;height:62px;flex:0 0 62px;display:flex;align-items:center;gap:22px;padding:0 26px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:5">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="assets/crt-emblem.png" alt="CRT" style="height:42px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+        <div style="display:flex;flex-direction:column;line-height:1"><img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto"><span style="font-size:10px;color:#6b7890;letter-spacing:.14em;text-transform:uppercase;margin-top:2px">Sala da Liga</span></div>
+      </div>
+      <span style="color:#3a4658">›</span>
+      <span class="cr-cond" style="font-weight:800;font-size:16px;color:#e6ebf3;text-transform:uppercase;letter-spacing:.02em">{{ seasonLabel }}</span>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);padding:6px 14px;border-radius:999px"><span style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span><span class="cr-cond" style="font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#22c55e">Intertemporada · Sala aberta</span></div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:5px 12px 5px 6px;border-radius:999px"><div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1D6FB8,#0e4d86);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">{{ meInit }}</div><span style="font-size:12.5px;color:#e6ebf3;font-weight:600">{{ meName }}</span></div>
+      </div>
+    </div>
+
+    <!-- LEAGUE HEADER -->
+    <div style="position:relative;height:120px;flex:0 0 120px;overflow:hidden;background:linear-gradient(120deg,#0a1830 0%,#0d2a52 45%,#123a6e 100%)">
+      <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 54%,rgba(245,132,38,.8) 54.4%,rgba(245,132,38,.8) 55.6%,transparent 56%);opacity:.85"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(500px 220px at 85% 60%,rgba(255,255,255,.1),transparent 60%)"></div>
+      <div style="position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 30px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F58426">{{ eraLine }}</span>
+          <span class="cr-cond" style="font-weight:900;font-size:32px;color:#fff;text-transform:uppercase;letter-spacing:-.01em;line-height:.95">Reivindique seu time</span>
+          <span style="font-size:12.5px;color:#c9d3e2cc">Comissário <b style="color:#F5C542">{{ commissioner }}</b> · próximo passo: Fantasy Draft dos elencos</span>
+        </div>
+        <div style="display:flex;gap:12px">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,7,12,.42);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 20px;backdrop-filter:blur(6px)"><span class="cr-cond" style="font-weight:900;font-size:26px;color:#fff">{{ claimedCount }}<span style="font-size:15px;color:#7e8da0">/{{ teamTotal }}</span></span><span style="font-size:10px;color:#c9d3e2cc;letter-spacing:.1em;text-transform:uppercase">Times escolhidos</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,7,12,.42);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 20px;backdrop-filter:blur(6px)"><span class="cr-cond" style="font-weight:900;font-size:26px;color:#22c55e">{{ readyGms }}</span><span style="font-size:10px;color:#c9d3e2cc;letter-spacing:.1em;text-transform:uppercase">GMs prontos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div style="flex:1;display:grid;grid-template-columns:1fr 330px;gap:0;overflow:hidden">
+
+      <!-- TEAM GRID -->
+      <div style="display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(255,255,255,.06)">
+        <!-- filter bar -->
+        <div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Franquias</span>
+          <div style="display:flex;gap:6px;margin-left:6px">
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#0a0f1a;background:#F58426;padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">Todas</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Disponíveis</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Leste</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Oeste</span>
+          </div>
+          <span onClick="{{ toggleSort }}" style="margin-left:auto;font-size:12px;color:#9fb0c6;cursor:pointer;user-select:none" style-hover="color:#fff">Ordenar por <b style="color:#F58426">{{ sortLabel }}</b> ⇅</span>
+        </div>
+        <!-- grid — ROLA quando a viewport é baixa (antes os cards eram "engolidos"/cortados
+             porque grid-auto-rows:1fr espremia as linhas abaixo da altura do card). -->
+        <div style="flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 20px 14px;display:flex;flex-direction:column;gap:9px">
+
+          <!-- LESTE -->
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:9px;height:9px;border-radius:2px;background:#1D6FB8"></span>
+            <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#e6ebf3">Conferência Leste</span>
+            <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(29,111,184,.5),transparent)"></span>
+            <span style="font-size:11px;color:#7e8da0">{{ eastCount }} times</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(96px,auto);gap:9px">
+            <sc-for list="{{ east }}" as="t">
+              <div onClick="{{ t.action }}" style="position:relative;border-radius:12px;overflow:hidden;border:{{ t.border }};background:{{ t.cardBg }};cursor:{{ t.cursor }};display:flex;flex-direction:column">
+                <div style="position:relative;height:52px;flex:0 0 52px;overflow:hidden;background:linear-gradient(120deg,{{ t.c1 }},{{ t.c2 }})">
+                  <div style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 56%,rgba(255,255,255,.14) 56.4%,rgba(255,255,255,.14) 58%,transparent 58.4%)"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(6,9,15,.55))"></div>
+                  <div style="position:absolute;left:9px;top:9px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><sc-if value="{{ t.hasLogo }}"><img src="{{ t.logoUrl }}" alt="{{ t.tri }}" style="width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ t.noLogo }}"><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ t.logoColor }}">{{ t.tri }}</span></sc-if></div>
+                  <span class="cr-cond" style="position:absolute;right:9px;top:9px;font-weight:900;font-size:12px;color:#fff;background:{{ t.ovrBg }};padding:1px 7px;border-radius:5px">{{ t.ovr }}</span>
+                  <div style="position:absolute;left:49px;bottom:6px;right:9px;line-height:1"><span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.5)">{{ t.name }}</span></div>
+                </div>
+                <div style="flex:1;padding:7px 10px;display:flex;align-items:center;gap:8px">
+                  <sc-if value="{{ t.taken }}">
+                    <div style="display:flex;align-items:center;gap:7px;width:100%">
+                      <div style="width:21px;height:21px;border-radius:50%;background:{{ t.gmColor }};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex:0 0 21px">{{ t.gmInit }}</div>
+                      <span class="cr-cond" style="font-weight:700;font-size:12px;color:{{ t.gmNameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1">{{ t.gmName }}</span>
+                      <sc-if value="{{ t.isMe }}"><span class="cr-cond" style="font-weight:800;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:2px 7px;border-radius:5px">Você</span></sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ t.available }}">
+                    <div style="display:flex;align-items:center;gap:8px;width:100%">
+                      <span style="font-size:11px;color:#22c55e;font-weight:600;flex:1">● Disponível</span>
+                      <span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:4px 11px;border-radius:6px">Assumir</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- OESTE -->
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:9px;height:9px;border-radius:2px;background:#F58426"></span>
+            <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#e6ebf3">Conferência Oeste</span>
+            <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(245,132,38,.5),transparent)"></span>
+            <span style="font-size:11px;color:#7e8da0">{{ westCount }} times</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(96px,auto);gap:9px">
+            <sc-for list="{{ west }}" as="t">
+              <div onClick="{{ t.action }}" style="position:relative;border-radius:12px;overflow:hidden;border:{{ t.border }};background:{{ t.cardBg }};cursor:{{ t.cursor }};display:flex;flex-direction:column">
+                <div style="position:relative;height:52px;flex:0 0 52px;overflow:hidden;background:linear-gradient(120deg,{{ t.c1 }},{{ t.c2 }})">
+                  <div style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 56%,rgba(255,255,255,.14) 56.4%,rgba(255,255,255,.14) 58%,transparent 58.4%)"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(6,9,15,.55))"></div>
+                  <div style="position:absolute;left:9px;top:9px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><sc-if value="{{ t.hasLogo }}"><img src="{{ t.logoUrl }}" alt="{{ t.tri }}" style="width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ t.noLogo }}"><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ t.logoColor }}">{{ t.tri }}</span></sc-if></div>
+                  <span class="cr-cond" style="position:absolute;right:9px;top:9px;font-weight:900;font-size:12px;color:#fff;background:{{ t.ovrBg }};padding:1px 7px;border-radius:5px">{{ t.ovr }}</span>
+                  <div style="position:absolute;left:49px;bottom:6px;right:9px;line-height:1"><span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.5)">{{ t.name }}</span></div>
+                </div>
+                <div style="flex:1;padding:7px 10px;display:flex;align-items:center;gap:8px">
+                  <sc-if value="{{ t.taken }}">
+                    <div style="display:flex;align-items:center;gap:7px;width:100%">
+                      <div style="width:21px;height:21px;border-radius:50%;background:{{ t.gmColor }};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex:0 0 21px">{{ t.gmInit }}</div>
+                      <span class="cr-cond" style="font-weight:700;font-size:12px;color:{{ t.gmNameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1">{{ t.gmName }}</span>
+                      <sc-if value="{{ t.isMe }}"><span class="cr-cond" style="font-weight:800;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:2px 7px;border-radius:5px">Você</span></sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ t.available }}">
+                    <div style="display:flex;align-items:center;gap:8px;width:100%">
+                      <span style="font-size:11px;color:#22c55e;font-weight:600;flex:1">● Disponível</span>
+                      <span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:4px 11px;border-radius:6px">Assumir</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- GM ROSTER SIDEBAR -->
+      <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);overflow:hidden">
+        <div style="flex:0 0 auto;padding:15px 18px 12px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px">
+          <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">GMs na sala</span>
+          <span class="cr-cond" style="margin-left:auto;font-weight:800;font-size:12px;color:#22c55e">{{ onlineCount }} conectados</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:5px">
+          <sc-for list="{{ gms }}" as="g">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:{{ g.rowBg }};border:{{ g.rowBorder }}">
+              <div style="position:relative;width:32px;height:32px;border-radius:50%;background:{{ g.color }};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex:0 0 32px">{{ g.init }}<span style="position:absolute;bottom:-1px;right:-1px;width:10px;height:10px;border-radius:50%;background:{{ g.dot }};border:2px solid #0b111c"></span></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span style="font-size:13px;color:#e6ebf3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.name }}</span><span style="font-size:11px;color:#8fa0ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.teamLabel }}</span></div>
+              <sc-if value="{{ g.showStatus }}"><span class="cr-cond" style="font-weight:800;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:{{ g.stColor }};background:{{ g.stBg }};padding:3px 8px;border-radius:5px">{{ g.status }}</span></sc-if>
+              <sc-if value="{{ g.showApprove }}">
+                <div style="display:flex;gap:5px;flex:0 0 auto">
+                  <span onClick="{{ g.approve }}" class="cr-cond" style="font-weight:800;font-size:10px;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:4px 9px;border-radius:6px;cursor:pointer" style-hover="filter:brightness(1.1)">Sim</span>
+                  <span onClick="{{ g.reject }}" class="cr-cond" style="font-weight:800;font-size:10px;text-transform:uppercase;color:#fff;background:#dc2626;padding:4px 9px;border-radius:6px;cursor:pointer" style-hover="filter:brightness(1.1)">Não</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <!-- COMMISSIONER PANEL — só para o Comissário (dono da liga) -->
+        <sc-if value="{{ isCommish }}">
+        <div style="flex:0 0 auto;padding:14px 16px;border-top:1px solid rgba(245,197,66,.22);background:linear-gradient(180deg,rgba(245,197,66,.08),rgba(245,197,66,.02))">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F5C542"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.4 5.7 21 7 13.8 2 9l7.1-.7z"/></svg><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F5C542">Painel do Comissário</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)"><span style="font-size:12px;color:#c9d3e2;flex:1">Times restantes p/ IA</span><span class="cr-cond" style="font-weight:700;font-size:12px;color:#e6ebf3;background:rgba(255,255,255,.07);padding:2px 9px;border-radius:5px">Auto</span></div>
+            <div onClick="{{ iniciar }}" style="text-align:center;font-family:'Saira Condensed',sans-serif;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:12px;border-radius:10px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">{{ startLabel }}</div>
+            <span style="font-size:10.5px;color:#8a97ab;text-align:center;line-height:1.4">{{ cpuTeams }} times livres serão preenchidos pela IA ao iniciar.</span>
+          </div>
+        </div>
+        </sc-if>
+        <!-- Não-comissário: aviso de que o Comissário inicia -->
+        <sc-if value="{{ notCommish }}">
+        <div style="flex:0 0 auto;padding:16px;border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);text-align:center">
+          <span style="font-size:12px;color:#8a97ab;line-height:1.5">Escolha seu time e aguarde. O <b style="color:#F5C542">Comissário</b> inicia a liga quando todos estiverem prontos.</span>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"teams": [{"tri": "BOS", "name": "Celtics", "conf": "E", "c1": "#007A33", "c2": "#BA9653", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "ovr": 87, "isMe": true}, {"tri": "NYC", "name": "Knicks", "conf": "E", "c1": "#006BB6", "c2": "#F58426", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "ovr": 88, "isMe": false}, {"tri": "GS", "name": "Warriors", "conf": "W", "c1": "#1D428A", "c2": "#FFC72C", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "ovr": 85, "isMe": false}, {"tri": "SAC", "name": "Kings", "conf": "W", "c1": "#5A2D81", "c2": "#63727A", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png", "ovr": 83, "isMe": false}, {"tri": "LAL", "name": "Lakers", "conf": "W", "c1": "#552583", "c2": "#FDB927", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "ovr": 87, "isMe": false}, {"tri": "DET", "name": "Pistons", "conf": "E", "c1": "#C8102E", "c2": "#1D42BA", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "ovr": 86, "isMe": false}, {"tri": "PHI", "name": "76ers", "conf": "E", "c1": "#006BB6", "c2": "#ED174C", "logoColor": "#002B5C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "ovr": 85, "isMe": false}, {"tri": "ATL", "name": "Hawks", "conf": "E", "c1": "#E03A3E", "c2": "#C1D32F", "logoColor": "#26282A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "ovr": 85, "isMe": false}, {"tri": "WAS", "name": "Wizards", "conf": "E", "c1": "#002B5C", "c2": "#E31837", "logoColor": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "ovr": 83, "isMe": false}, {"tri": "CHI", "name": "Bulls", "conf": "E", "c1": "#CE1141", "c2": "#000000", "logoColor": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "ovr": 82, "isMe": false}, {"tri": "OKC", "name": "Thunder", "conf": "W", "c1": "#007AC1", "c2": "#EF3B24", "logoColor": "#002D62", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "ovr": 88, "isMe": false}, {"tri": "HOU", "name": "Rockets", "conf": "W", "c1": "#CE1141", "c2": "#000000", "logoColor": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "ovr": 87, "isMe": false}, {"tri": "MIL", "name": "Bucks", "conf": "E", "c1": "#00471B", "c2": "#EEE1C6", "logoColor": "#0077C0", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "ovr": 83, "isMe": false}, {"tri": "PHO", "name": "Suns", "conf": "W", "c1": "#1D1160", "c2": "#E56020", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "ovr": 85, "isMe": false}, {"tri": "LAC", "name": "Clippers", "conf": "W", "c1": "#C8102E", "c2": "#1D428A", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "ovr": 83, "isMe": false}, {"tri": "CLE", "name": "Cavaliers", "conf": "E", "c1": "#860038", "c2": "#041E42", "logoColor": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "ovr": 86, "isMe": false}, {"tri": "POR", "name": "Trail Blazers", "conf": "W", "c1": "#E03A3E", "c2": "#000000", "logoColor": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "ovr": 85, "isMe": false}, {"tri": "UTA", "name": "Jazz", "conf": "W", "c1": "#002B5C", "c2": "#00471B", "logoColor": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "ovr": 81, "isMe": false}, {"tri": "BKN", "name": "Nets", "conf": "E", "c1": "#000000", "c2": "#FFFFFF", "logoColor": "#707271", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "ovr": 80, "isMe": false}, {"tri": "SA", "name": "Spurs", "conf": "W", "c1": "#C4CED4", "c2": "#000000", "logoColor": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "ovr": 87, "isMe": false}, {"tri": "DEN", "name": "Nuggets", "conf": "W", "c1": "#0E2240", "c2": "#FEC524", "logoColor": "#8B2131", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "ovr": 86, "isMe": false}, {"tri": "IND", "name": "Pacers", "conf": "E", "c1": "#002D62", "c2": "#FDBB30", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "ovr": 85, "isMe": false}, {"tri": "DAL", "name": "Mavericks", "conf": "W", "c1": "#00538C", "c2": "#002B5E", "logoColor": "#B8C4CA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png", "ovr": 83, "isMe": false}, {"tri": "NOL", "name": "Pelicans", "conf": "W", "c1": "#0C2340", "c2": "#C8102E", "logoColor": "#85714D", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "ovr": 84, "isMe": false}, {"tri": "MIA", "name": "Heat", "conf": "E", "c1": "#98002E", "c2": "#F9A01B", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "ovr": 86, "isMe": false}, {"tri": "ORL", "name": "Magic", "conf": "E", "c1": "#0077C0", "c2": "#C4CED4", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "ovr": 86, "isMe": false}, {"tri": "MIN", "name": "Timberwolves", "conf": "W", "c1": "#0C2340", "c2": "#236192", "logoColor": "#78BE20", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "ovr": 86, "isMe": false}, {"tri": "TOR", "name": "Raptors", "conf": "E", "c1": "#CE1141", "c2": "#000000", "logoColor": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "ovr": 87, "isMe": false}, {"tri": "MEM", "name": "Grizzlies", "conf": "W", "c1": "#5D76A9", "c2": "#12173F", "logoColor": "#F5B112", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "ovr": 84, "isMe": false}, {"tri": "CHA", "name": "Hornets", "conf": "E", "c1": "#1D1160", "c2": "#00788C", "logoColor": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "ovr": 83, "isMe": false}], "teamName": "Boston Celtics"};
+
+class Component extends DCLogic {
+  state = { claimed: null, sort: 'ovr', myTid: null, commissioner: false, starting: false };
+
+  componentDidMount() {
+    const refresh = () => { if (window.crtRefresh) window.crtRefresh(); this.forceUpdate(); };
+    window.addEventListener('crt:claimed', (e) => { this.setState({ myTid: e.detail && e.detail.tid }); refresh(); });
+    window.addEventListener('crt:teams', refresh);
+    window.addEventListener('crt:presence', refresh);
+    window.addEventListener('crt:owners', refresh);
+    window.addEventListener('crt:data', () => this.forceUpdate());
+    window.addEventListener('crt:role', (e) => { this.setState({ commissioner: !!(e.detail && e.detail.commissioner) }); });
+    // Início: fantasy draft → tela de draft; temporada direta → dashboard.
+    window.addEventListener('crt:draftState', () => { this._naved = true; if (window.crtGo) window.crtGo('fantasy'); });
+    // Quando a liga é INICIADA, TODOS os GMs (não só quem clicou) saem da sala. O
+    // servidor emite turn/role com started:true para todo mundo.
+    const onStarted = (e) => {
+      const d = (e && e.detail) || {};
+      if (!d.started || this._naved) return;
+      this._naved = true;
+      if (window.crtGo && d.teamAssign !== 'fantasyDraft') window.crtGo('dashboard');
+    };
+    window.addEventListener('crt:turn', onStarted);
+    window.addEventListener('crt:role', onStarted);
+    // Controle de entrada: se o Comissário recusar, volta ao lobby; se aprovar, atualiza.
+    window.addEventListener('crt:joinStatus', (e) => {
+      const st = e.detail && e.detail.status;
+      if (st === 'rejected') { alert('O Comissário não aprovou sua entrada nesta liga.'); if (window.crtGo) window.crtGo('lobby'); }
+      else { if (window.crtRefresh) window.crtRefresh(); this.forceUpdate(); }
+    });
+  }
+
+  realVals(CRT) {
+    const tierBg = o => o >= 90 ? '#7c3aed' : o >= 84 ? '#2563eb' : o >= 78 ? '#0891b2' : '#334155';
+    const claimed = this.state.claimed;
+    // GMs reais da sala (do room, via servidor) indexados por time.
+    const PAL = ['linear-gradient(135deg,#8B5CF6,#6d28d9)','linear-gradient(135deg,#F58426,#e0680f)','linear-gradient(135deg,#22c55e,#15803d)','linear-gradient(135deg,#0891b2,#0e7490)','linear-gradient(135deg,#f472b6,#be185d)','linear-gradient(135deg,#eab308,#a16207)'];
+    const realGms = CRT.gms || [];
+    const gmByTid = {};
+    realGms.forEach((g, i) => { gmByTid[g.tid] = Object.assign({ color: PAL[i % PAL.length] }, g); });
+    const teams = CRT.teams.map(t => {
+      const owner = gmByTid[t.tid];
+      const isMe = t.isMe || t.tri === claimed || (owner && owner.isMe);
+      const taken = isMe || !!owner;
+      const available = !taken;
+      return {
+        ...t, hasLogo: !!t.logoUrl, noLogo: !t.logoUrl,
+        taken, available, isMe,
+        ovrBg: tierBg(t.ovr),
+        gmName: isMe ? 'Você' : (owner ? owner.name : ''),
+        gmInit: isMe ? 'VC' : (owner ? owner.init : ''),
+        gmColor: isMe ? 'linear-gradient(135deg,#1D6FB8,#0e4d86)' : (owner ? owner.color : 'linear-gradient(135deg,#334155,#1f2937)'),
+        takenLabel: isMe ? 'Seu time' : (owner ? 'GM' : 'Livre'),
+        gmNameColor: isMe ? '#F58426' : '#e6ebf3',
+        cardBg: isMe ? 'linear-gradient(120deg,rgba(245,132,38,.12),#0b111c)' : 'linear-gradient(120deg,#0f1826,#0b111c)',
+        border: isMe ? '1.5px solid rgba(245,132,38,.6)' : (available ? '1px solid rgba(34,197,94,.25)' : '1px solid rgba(255,255,255,.07)'),
+        cursor: available ? 'pointer' : 'default',
+        action: () => {
+          if (!available) return;
+          this.setState({ claimed: t.tri });
+          if (window.crtClaimTeam && t.tid != null) window.crtClaimTeam(t.tid);
+        },
+      };
+    });
+    const sorter = this.state.sort === 'ovr' ? (a, b) => b.ovr - a.ovr : (a, b) => a.name.localeCompare(b.name);
+    const east = teams.filter(t => t.conf === 'E').sort(sorter);
+    const west = teams.filter(t => t.conf === 'W').sort(sorter);
+    const mine = teams.find(t => t.isMe);
+    const iniciar = () => {
+      if (this.state.starting) return;
+      this.setState({ starting: true });
+      if (window.crtStartLeague) window.crtStartLeague();
+    };
+    const iAmCommish = !!CRT.iAmCommissioner;
+    const gms = realGms.map((g, i) => {
+      const st = g.pending ? 'Pendente' : (g.isCommish ? 'Comissário' : 'Na sala');
+      const stC = g.pending ? '#F5C542' : (g.isCommish ? '#F5C542' : '#22c55e');
+      const stBg = g.pending ? 'rgba(245,197,66,.16)' : (g.isCommish ? 'rgba(245,197,66,.14)' : 'rgba(34,197,94,.14)');
+      return {
+        name: g.isMe ? (g.name + ' (você)') : g.name, init: g.init, color: PAL[i % PAL.length], dot: g.pending ? '#F5C542' : '#22c55e',
+        teamLabel: g.pending ? 'Pediu entrada' : (g.team || 'Sem time ainda'),
+        status: st, stColor: stC, stBg: stBg,
+        rowBg: g.isMe ? 'rgba(245,132,38,.08)' : (g.pending ? 'rgba(245,197,66,.06)' : 'rgba(255,255,255,.02)'),
+        rowBorder: g.isMe ? '1px solid rgba(245,132,38,.3)' : (g.pending ? '1px solid rgba(245,197,66,.3)' : '1px solid rgba(255,255,255,.04)'),
+        // Comissário vê Sim/Não nos pedidos pendentes.
+        showApprove: iAmCommish && g.pending && !g.isMe,
+        showStatus: !(iAmCommish && g.pending && !g.isMe),
+        approve: () => { if (window.crtApproveJoin && g.reqId) window.crtApproveJoin(g.reqId); },
+        reject: () => { if (window.crtRejectJoin && g.reqId) window.crtRejectJoin(g.reqId); },
+      };
+    });
+    const teamTotal = CRT.teamTotal != null ? CRT.teamTotal : teams.length;
+    const claimedCount = CRT.claimedCount != null ? CRT.claimedCount : teams.filter(t => t.isMe).length;
+    const onlineCount = CRT.gmCount != null ? CRT.gmCount : gms.length;
+    return { seasonLabel: CRT.seasonLabel || (typeof window !== 'undefined' && __CRTD && __CRTD.seasonLabel) || 'Sala da Liga', teams, east, west, eastCount: east.length, westCount: west.length, sortLabel: this.state.sort === 'ovr' ? 'OVR' : 'Nome', toggleSort: () => this.setState(s => ({ sort: s.sort === 'ovr' ? 'name' : 'ovr' })), gms, claimedCount, teamTotal, readyGms: claimedCount, onlineCount,
+      cpuTeams: CRT.cpuTeams != null ? CRT.cpuTeams : Math.max(0, teamTotal - claimedCount),
+      meName: (CRT.me && CRT.me.name) || 'GM', meInit: (CRT.me && CRT.me.init) || 'GM', commissioner: CRT.commissioner || '—',
+      isCommish: !!CRT.iAmCommissioner, notCommish: !CRT.iAmCommissioner,
+      pendingApproval: !!CRT.pendingApproval,
+      eraLine: CRT.eraLine || 'NBA Real',
+      iniciar, startLabel: this.state.starting ? 'Iniciando…' : '▶ Iniciar liga', hasTeam: !!mine };
+  }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (CRT.teams) return this.realVals(CRT);
+    const claimed = this.state.claimed;
+    const tierBg = o => o >= 90 ? '#7c3aed' : o >= 84 ? '#2563eb' : o >= 78 ? '#0891b2' : '#334155';
+
+    // owner: null = available, {name,init,color} = taken, 'ME' handled via claimed
+    const raw = [
+      { tri: 'BOS', name: 'Celtics', conf: 'E', c1: '#007A33', c2: '#00340f', logoColor: '#fff', ovr: 91, owner: { name: 'Rafael A.', init: 'RA', color: 'linear-gradient(135deg,#8B5CF6,#6d28d9)' } },
+      { tri: 'NYK', name: 'Knicks', conf: 'E', c1: '#1D6FB8', c2: '#0d2a52', logoColor: '#F58426', ovr: 88, owner: 'ME' },
+      { tri: 'MIL', name: 'Bucks', conf: 'E', c1: '#00471B', c2: '#00250e', logoColor: '#EEE1C6', ovr: 89, owner: { name: 'Bruno C.', init: 'BC', color: 'linear-gradient(135deg,#22c55e,#15803d)' } },
+      { tri: 'CLE', name: 'Cavaliers', conf: 'E', c1: '#860038', c2: '#40001b', logoColor: '#FDBB30', ovr: 87, owner: null },
+      { tri: 'OKC', name: 'Thunder', conf: 'W', c1: '#007AC1', c2: '#003a5e', logoColor: '#EF3B24', ovr: 92, owner: { name: 'André M.', init: 'AM', color: 'linear-gradient(135deg,#F58426,#e0680f)' } },
+      { tri: 'DEN', name: 'Nuggets', conf: 'W', c1: '#0E2240', c2: '#050d1a', logoColor: '#FEC524', ovr: 90, owner: null },
+      { tri: 'DAL', name: 'Mavericks', conf: 'W', c1: '#00538C', c2: '#00294a', logoColor: '#B8C4CA', ovr: 86, owner: { name: 'Léo P.', init: 'LP', color: 'linear-gradient(135deg,#0891b2,#0e7490)' } },
+      { tri: 'PHX', name: 'Suns', conf: 'W', c1: '#1D1160', c2: '#0c0730', logoColor: '#E56020', ovr: 85, owner: null },
+      { tri: 'LAL', name: 'Lakers', conf: 'W', c1: '#552583', c2: '#2a1242', logoColor: '#FDB927', ovr: 87, owner: { name: 'Diego S.', init: 'DS', color: 'linear-gradient(135deg,#f87171,#dc2626)' } },
+      { tri: 'MIA', name: 'Heat', conf: 'E', c1: '#98002E', c2: '#4d0017', logoColor: '#F9A01B', ovr: 83, owner: null },
+      { tri: 'PHI', name: 'Sixers', conf: 'E', c1: '#006BB6', c2: '#00355a', logoColor: '#ED174C', ovr: 84, owner: { name: 'Thiago R.', init: 'TR', color: 'linear-gradient(135deg,#eab308,#a16207)' } },
+      { tri: 'GSW', name: 'Warriors', conf: 'W', c1: '#1D428A', c2: '#0e2144', logoColor: '#FFC72C', ovr: 85, owner: null },
+      { tri: 'MEM', name: 'Grizzlies', conf: 'W', c1: '#5D76A9', c2: '#2c3a55', logoColor: '#12173F', ovr: 84, owner: { name: 'Paulo H.', init: 'PH', color: 'linear-gradient(135deg,#14b8a6,#0f766e)' } },
+      { tri: 'MIN', name: 'Wolves', conf: 'W', c1: '#0C2340', c2: '#050f1c', logoColor: '#78BE20', ovr: 86, owner: null },
+      { tri: 'ORL', name: 'Magic', conf: 'E', c1: '#0077C0', c2: '#003a5e', logoColor: '#C4CED4', ovr: 82, owner: { name: 'Gabriel N.', init: 'GN', color: 'linear-gradient(135deg,#6366f1,#4338ca)' } },
+      { tri: 'SAC', name: 'Kings', conf: 'W', c1: '#5A2D81', c2: '#2c1540', logoColor: '#63727A', ovr: 81, owner: null },
+      { tri: 'IND', name: 'Pacers', conf: 'E', c1: '#002D62', c2: '#00152e', logoColor: '#FDBB30', ovr: 84, owner: { name: 'Vitor S.', init: 'VS', color: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' } },
+      { tri: 'ATL', name: 'Hawks', conf: 'E', c1: '#E03A3E', c2: '#7a1013', logoColor: '#C1D32F', ovr: 82, owner: null },
+      { tri: 'TOR', name: 'Raptors', conf: 'E', c1: '#753BBD', c2: '#3b1d70', logoColor: '#fff', ovr: 80, owner: { name: 'Caio F.', init: 'CF', color: 'linear-gradient(135deg,#a855f7,#7e22ce)' } },
+      { tri: 'CHI', name: 'Bulls', conf: 'E', c1: '#CE1141', c2: '#67081f', logoColor: '#fff', ovr: 78, owner: null },
+      { tri: 'DET', name: 'Pistons', conf: 'E', c1: '#1D428A', c2: '#0e2144', logoColor: '#C8102E', ovr: 79, owner: { name: 'Igor N.', init: 'IN', color: 'linear-gradient(135deg,#06b6d4,#0e7490)' } },
+      { tri: 'BKN', name: 'Nets', conf: 'E', c1: '#1a1a1a', c2: '#000', logoColor: '#fff', ovr: 76, owner: null },
+      { tri: 'WAS', name: 'Wizards', conf: 'E', c1: '#002B5C', c2: '#00132b', logoColor: '#E31837', ovr: 74, owner: null },
+      { tri: 'CHA', name: 'Hornets', conf: 'E', c1: '#1D1160', c2: '#0c0730', logoColor: '#00788C', ovr: 75, owner: { name: 'Renato B.', init: 'RB', color: 'linear-gradient(135deg,#0ea5e9,#0369a1)' } },
+      { tri: 'LAC', name: 'Clippers', conf: 'W', c1: '#C8102E', c2: '#640816', logoColor: '#1D428A', ovr: 84, owner: null },
+      { tri: 'NOP', name: 'Pelicans', conf: 'W', c1: '#0C2340', c2: '#050f1c', logoColor: '#C8102E', ovr: 82, owner: { name: 'Lucas D.', init: 'LD', color: 'linear-gradient(135deg,#f472b6,#be185d)' } },
+      { tri: 'SAS', name: 'Spurs', conf: 'W', c1: '#4A4A4A', c2: '#1f1f1f', logoColor: '#fff', ovr: 83, owner: null },
+      { tri: 'HOU', name: 'Rockets', conf: 'W', c1: '#CE1141', c2: '#67081f', logoColor: '#fff', ovr: 83, owner: null },
+      { tri: 'UTA', name: 'Jazz', conf: 'W', c1: '#002B5C', c2: '#00132b', logoColor: '#F9A01B', ovr: 77, owner: { name: 'Pedro V.', init: 'PV', color: 'linear-gradient(135deg,#facc15,#a16207)' } },
+      { tri: 'POR', name: 'Blazers', conf: 'W', c1: '#E03A3E', c2: '#7a1013', logoColor: '#fff', ovr: 76, owner: null },
+    ];
+
+    const teams = raw.map(t => {
+      const isMe = t.owner === 'ME' || t.tri === claimed;
+      const taken = t.owner !== null;
+      const available = !taken;
+      let gmName = '', gmInit = '', gmColor = '', takenLabel = 'GM';
+      if (isMe) { gmName = 'João Vitor'; gmInit = 'JV'; gmColor = 'linear-gradient(135deg,#1D6FB8,#0e4d86)'; takenLabel = 'Seu time'; }
+      else if (taken && t.owner !== 'ME') { gmName = t.owner.name; gmInit = t.owner.init; gmColor = t.owner.color; takenLabel = 'GM'; }
+      return {
+        ...t, taken: taken || isMe, available: available && !isMe, isMe,
+        ovrBg: tierBg(t.ovr),
+        gmName, gmInit, gmColor, takenLabel,
+        gmNameColor: isMe ? '#F58426' : '#e6ebf3',
+        cardBg: isMe ? 'linear-gradient(120deg,rgba(245,132,38,.12),#0b111c)' : 'linear-gradient(120deg,#0f1826,#0b111c)',
+        border: isMe ? '1.5px solid rgba(245,132,38,.6)' : (available ? '1px solid rgba(34,197,94,.25)' : '1px solid rgba(255,255,255,.07)'),
+        cursor: available && !isMe ? 'pointer' : 'default',
+        action: () => { if (available && !isMe) this.setState({ claimed: t.tri }); },
+      };
+    });
+
+    const S = { ready: { s: 'Pronto', c: '#22c55e', bg: 'rgba(34,197,94,.14)', dot: '#22c55e' },
+                picking: { s: 'Escolhendo', c: '#F5C542', bg: 'rgba(245,197,66,.14)', dot: '#F5C542' },
+                away: { s: 'Ausente', c: '#7e8da0', bg: 'rgba(255,255,255,.06)', dot: '#5a6a82' } };
+    const gmRaw = [
+      { name: 'João Vitor (você)', init: 'JV', color: 'linear-gradient(135deg,#1D6FB8,#0e4d86)', team: 'Knicks', st: 'ready', me: true },
+      { name: 'Rafael A.', init: 'RA', color: 'linear-gradient(135deg,#8B5CF6,#6d28d9)', team: 'Celtics', st: 'ready' },
+      { name: 'André M.', init: 'AM', color: 'linear-gradient(135deg,#F58426,#e0680f)', team: 'Thunder', st: 'ready' },
+      { name: 'Bruno C.', init: 'BC', color: 'linear-gradient(135deg,#22c55e,#15803d)', team: 'Bucks', st: 'picking' },
+      { name: 'Léo P.', init: 'LP', color: 'linear-gradient(135deg,#0891b2,#0e7490)', team: 'Mavericks', st: 'ready' },
+      { name: 'Diego S.', init: 'DS', color: 'linear-gradient(135deg,#f87171,#dc2626)', team: 'Lakers', st: 'ready' },
+      { name: 'Thiago R.', init: 'TR', color: 'linear-gradient(135deg,#eab308,#a16207)', team: 'Sixers', st: 'picking' },
+      { name: 'Paulo H.', init: 'PH', color: 'linear-gradient(135deg,#14b8a6,#0f766e)', team: 'Grizzlies', st: 'ready' },
+      { name: 'Gabriel N.', init: 'GN', color: 'linear-gradient(135deg,#6366f1,#4338ca)', team: 'Magic', st: 'away' },
+      { name: 'Marcelo T.', init: 'MT', color: 'linear-gradient(135deg,#ec4899,#be185d)', team: '—', st: 'picking' },
+      { name: 'Fernando L.', init: 'FL', color: 'linear-gradient(135deg,#f59e0b,#b45309)', team: '—', st: 'away' },
+    ];
+    const gms = gmRaw.map(g => {
+      const s = S[g.st];
+      return { name: g.name, init: g.init, color: g.color, dot: s.dot,
+        teamLabel: g.team === '—' ? 'Sem time ainda' : g.team,
+        status: s.s, stColor: s.c, stBg: s.bg,
+        rowBg: g.me ? 'rgba(245,132,38,.08)' : 'rgba(255,255,255,.02)',
+        rowBorder: g.me ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.04)' };
+    });
+
+    const sorter = this.state.sort === 'ovr'
+      ? (a, b) => b.ovr - a.ovr
+      : (a, b) => a.name.localeCompare(b.name);
+    const east = teams.filter(t => t.conf === 'E').sort(sorter);
+    const west = teams.filter(t => t.conf === 'W').sort(sorter);
+
+    return { seasonLabel: (typeof window !== 'undefined' && __CRTD && __CRTD.seasonLabel) || 'Sala da Liga', teams, east, west, eastCount: east.length, westCount: west.length, sortLabel: this.state.sort === 'ovr' ? 'OVR' : 'Nome', toggleSort: () => this.setState(s => ({ sort: s.sort === 'ovr' ? 'name' : 'ovr' })), gms,
+      meName: 'João Vitor', meInit: 'JV', commissioner: '@joaovitor', cpuTeams: 12, eraLine: 'Moderna · 2025-26 · NBA Real · Ritmo 30s',
+      isCommish: true, notCommish: false, pendingApproval: false, onlineCount: gms.length, iniciar: () => {}, startLabel: '▶ Iniciar liga',
+      claimedCount: teams.filter(t => t.isMe).length, teamTotal: teams.length, readyGms: gms.length };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- RAIL -->
+    <div style="width:84px;flex:0 0 84px;background:linear-gradient(180deg,#0c1220,#080c14);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:3">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:50px;width:auto;margin-bottom:12px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <a href="#crt-dashboard" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">INÍCIO</span>
+      </div></a>
+      <a href="#crt-elenco" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 14.4a5.5 5.5 0 0 1 3.5 5.1"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">ELENCO</span>
+      </div></a>
+      <a href="#crt-jogos" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">JOGOS</span>
+      </div></a>
+      <a href="#crt-premios" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;background:rgba(245,132,38,.14);border-left:3px solid #F58426">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0Z"/><path d="M6 5H3.5v2a3 3 0 0 0 3 3M18 5h2.5v2a3 3 0 0 1-3 3"/><path d="M9 15h6M10 20h4M12 15v5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:700;color:#F58426;letter-spacing:.06em">PRÊMIOS</span>
+      </div></a>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;width:60px;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">AJUSTES</span>
+      </div>
+      <a href="#crt-conta" data-usernav style="text-decoration:none;display:contents"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:6px">JV</div></a>
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative">
+      <!-- TOP BAR -->
+      <div style="height:64px;flex:0 0 64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07)">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+        <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonTitle }}</span>
+        <span class="cr-cond" style="margin-left:auto;display:flex;align-items:center;gap:7px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#F5C542"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F5C542"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.4 5.7 21 7 13.8 2 9l7.1-.7z"/></svg>Noite de Premiação</span>
+      </div>
+
+      <!-- SCREEN HEADER + TABS -->
+      <div style="flex:0 0 60px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,rgba(245,197,66,.12),rgba(245,197,66,.02));border-bottom:1px solid rgba(255,255,255,.06)">
+        <span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff;text-transform:uppercase;letter-spacing:.02em">{{ seasonTitle }}</span>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:8px">
+          <span class="cr-cond" onClick="{{ tI.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tI.color }};background:{{ tI.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Individuais</span>
+          <span class="cr-cond" onClick="{{ tT.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tT.color }};background:{{ tT.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Seleções</span>
+          <span class="cr-cond" onClick="{{ tC.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tC.color }};background:{{ tC.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Coletivos</span>
+        </div>
+      </div>
+
+      <div style="flex:1;overflow:hidden;position:relative">
+
+        <!-- ===== INDIVIDUAIS ===== -->
+        <sc-if value="{{ isI }}">
+        <div style="height:100%;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px">
+          <!-- MVP HERO -->
+          <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(245,197,66,.4);background:linear-gradient(115deg,#1a1206 0%,#0e1526 60%);box-shadow:0 20px 50px -24px rgba(245,197,66,.4);display:flex;align-items:stretch">
+            <div style="position:absolute;inset:0;background:radial-gradient(420px 220px at 90% 0%,rgba(245,197,66,.2),transparent)"></div>
+            <div style="width:150px;flex:0 0 150px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 6px,#16223a 6px,#16223a 12px);position:relative;display:flex;align-items:flex-end;justify-content:center"><span class="cr-cond" style="font-size:56px;font-weight:900;color:rgba(255,255,255,.12);margin-bottom:8px">11</span></div>
+            <div style="position:relative;flex:1;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+              <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#F5C542">MVP da Temporada</span>
+              <div style="line-height:.95"><span class="cr-cond" style="font-weight:900;font-size:48px;color:#fff;text-transform:uppercase">{{ mvpName }}</span></div>
+              <span style="font-size:14px;color:#9fb0c6">{{ mvpMeta }}<sc-if value="{{ mvpMine }}"><span style="color:#F58426"> · Você</span></sc-if></span>
+              <div style="display:flex;gap:26px;margin-top:4px">
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:28px;color:#F58426">{{ mvpPts }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Pts</span></div>
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:28px;color:#fff">{{ mvpAst }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Ast</span></div>
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:28px;color:#fff">{{ mvpReb }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Reb</span></div>
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:28px;color:#fff">{{ mvpRec }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Campanha</span></div>
+              </div>
+            </div>
+            <div style="width:220px;flex:0 0 220px;border-left:1px solid rgba(255,255,255,.08);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:9px">
+              <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7e8da0">Ordem do MVP</span>
+              <sc-for list="{{ mvpOrder }}" as="v">
+                <div style="display:flex;align-items:center;gap:9px"><span class="cr-cond" style="font-weight:900;font-size:13px;color:#F5C542;width:22px;flex:0 0 22px">{{ v.rank }}</span><span class="cr-cond" style="font-weight:700;font-size:13px;color:{{ v.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.name }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+          <!-- OTHER AWARDS -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <sc-for list="{{ awards }}" as="a">
+              <div style="border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,#101a2b,#0b111c)">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,{{ a.accent }}22,transparent);border-bottom:1px solid rgba(255,255,255,.05)"><span style="width:8px;height:8px;border-radius:2px;background:{{ a.accent }}"></span><span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e6ebf3">{{ a.title }}</span></div>
+                <div style="display:flex;align-items:center;gap:12px;padding:13px 14px">
+                  <div style="width:52px;height:52px;border-radius:11px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 52px;border:1px solid rgba(255,255,255,.1)"></div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:19px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.name }}</span><span style="font-size:11.5px;color:#8fa0ba;display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ a.c1 }},{{ a.c2 }});display:inline-flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ a.logo }}">{{ a.tri }}</span></span>{{ a.team }}</span></div>
+                  <div style="text-align:right;line-height:1"><span class="cr-cond" style="font-weight:900;font-size:26px;color:{{ a.accent }}">{{ a.stat }}</span><div style="font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#7e8da0">{{ a.statLabel }}</div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ===== SELEÇÕES ===== -->
+        <sc-if value="{{ isT }}">
+        <div style="height:100%;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ teams }}" as="grp">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:2px;background:{{ grp.accent }}"></span><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">{{ grp.title }}</span></div>
+              <sc-for list="{{ grp.rows }}" as="row">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span class="cr-cond" style="width:44px;flex:0 0 44px;font-weight:900;font-size:14px;color:{{ row.tierColor }};text-transform:uppercase">{{ row.tier }}</span>
+                  <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+                    <sc-for list="{{ row.players }}" as="p">
+                      <div style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;background:{{ p.bg }};border:{{ p.border }}">
+                        <div style="width:34px;height:34px;border-radius:9px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 4px,#16223a 4px,#16223a 8px);flex:0 0 34px;border:1px solid rgba(255,255,255,.08)"></div>
+                        <div style="min-width:0;display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:700;font-size:13px;color:{{ p.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:10px;color:#8fa0ba;display:flex;align-items:center;gap:4px"><span style="width:13px;height:13px;border-radius:3px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:inline-flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:6.5px;color:{{ p.logo }}">{{ p.tri }}</span></span>{{ p.pos }}</span></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <!-- ===== COLETIVOS ===== -->
+        <sc-if value="{{ isC }}">
+        <div style="height:100%;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px">
+          <!-- champion -->
+          <sc-if value="{{ hasChamp }}">
+          <div style="display:grid;grid-template-columns:1fr;gap:12px">
+            <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(245,197,66,.45);background:linear-gradient(120deg,#1a1206,#0d2a52);box-shadow:0 20px 50px -24px rgba(245,197,66,.4);padding:22px 24px;display:flex;align-items:center;gap:20px">
+              <div style="position:absolute;top:0;left:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:crShine 3.4s ease-in-out infinite 1s"></div>
+              <svg width="66" height="76" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 66px"><path d="M6 4h12v5a6 6 0 0 1-12 0Z" fill="rgba(245,197,66,.16)"/><path d="M6 5H3.2v2.2a3 3 0 0 0 3 3M18 5h2.8v2.2a3 3 0 0 1-3 3"/><path d="M9.2 15.2h5.6M9.8 20.4h4.4M12 15.2v5.2"/></svg>
+              <div style="position:relative;display:flex;flex-direction:column;gap:4px"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#F5C542">Campeão da Liga</span><span class="cr-cond" style="font-weight:900;font-size:44px;color:#fff;text-transform:uppercase;line-height:.9">{{ champName }}</span><span style="font-size:13px;color:#c9d3e2">{{ champNote }}</span></div>
+            </div>
+          </div>
+          </sc-if>
+          <!-- conference champs + best record -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <sc-for list="{{ collective }}" as="c">
+              <div style="border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,#101a2b,#0b111c)">
+                <div style="padding:9px 14px;background:linear-gradient(90deg,{{ c.accent }}22,transparent);border-bottom:1px solid rgba(255,255,255,.05)"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#e6ebf3">{{ c.title }}</span></div>
+                <div style="display:flex;align-items:center;gap:12px;padding:14px"><div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,{{ c.c1 }},{{ c.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 44px"><span class="cr-cond" style="font-weight:900;font-size:15px;color:{{ c.logo }}">{{ c.tri }}</span></div><div style="flex:1;line-height:1.15"><div class="cr-cond" style="font-weight:800;font-size:18px;color:#fff;text-transform:uppercase">{{ c.name }}</div><div style="font-size:11px;color:#8fa0ba">{{ c.note }}</div></div></div>
+              </div>
+            </sc-for>
+          </div>
+          <!-- division winners -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:2px;background:#1D6FB8"></span><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Campeões de Divisão</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <sc-for list="{{ divisions }}" as="d">
+                <div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)"><div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,{{ d.c1 }},{{ d.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 34px"><span class="cr-cond" style="font-weight:800;font-size:12px;color:{{ d.logo }}">{{ d.tri }}</span></div><div style="flex:1;line-height:1.1"><div class="cr-cond" style="font-weight:700;font-size:14px;color:#e6ebf3">{{ d.name }}</div><div style="font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#7e8da0">{{ d.div }}</div></div><span class="cr-cond" style="font-weight:800;font-size:13px;color:#9fb0c6">{{ d.rec }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { tab: 'ind' };
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._crt = () => this.forceUpdate();
+    window.addEventListener('crt:data', this._crt); // re-renderiza quando os dados reais chegam pelo WS
+  }
+  componentWillUnmount() {
+    if (this._crt && typeof window !== 'undefined') window.removeEventListener('crt:data', this._crt);
+  }
+
+  renderVals() {
+    const T = {
+      NY: { c1: '#1D6FB8', c2: '#0d2a52', logo: '#F58426', mine: true },
+      OKC: { c1: '#007AC1', c2: '#003a5e', logo: '#EF3B24' },
+      SAS: { c1: '#4A4A4A', c2: '#1f1f1f', logo: '#fff' },
+      MEM: { c1: '#5D76A9', c2: '#2c3a55', logo: '#12173F' },
+      IND: { c1: '#002D62', c2: '#00152e', logo: '#FDBB30' },
+      DEN: { c1: '#0E2240', c2: '#050d1a', logo: '#FEC524' },
+      MIN: { c1: '#0C2340', c2: '#050f1c', logo: '#78BE20' },
+      DAL: { c1: '#00538C', c2: '#00294a', logo: '#B8C4CA' },
+      MIL: { c1: '#00471B', c2: '#00250e', logo: '#EEE1C6' },
+      ATL: { c1: '#E03A3E', c2: '#7a1013', logo: '#C1D32F' },
+      BOS: { c1: '#007A33', c2: '#00340f', logo: '#fff' },
+      PHI: { c1: '#006BB6', c2: '#00355a', logo: '#ED174C' },
+      GSW: { c1: '#1D428A', c2: '#0e2144', logo: '#FFC72C' },
+      DET: { c1: '#1D428A', c2: '#0e2144', logo: '#C8102E' },
+      SAC: { c1: '#5A2D81', c2: '#2c1540', logo: '#fff' },
+      TOR: { c1: '#753BBD', c2: '#3b1d70', logo: '#fff' },
+      ORL: { c1: '#0077C0', c2: '#003a5e', logo: '#C4CED4' },
+      HOU: { c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+      CLE: { c1: '#860038', c2: '#40001b', logo: '#FDBB30' },
+      LAL: { c1: '#552583', c2: '#2a1242', logo: '#FDB927' },
+    };
+    const chip = (tri, name, pos, mine) => {
+      const t = T[tri] || { c1: '#334155', c2: '#1f2937', logo: '#fff' };
+      return { name, pos, tri, c1: t.c1, c2: t.c2, logo: t.logo,
+        nameColor: (mine || t.mine) ? '#F58426' : '#e6ebf3',
+        bg: (mine || t.mine) ? 'rgba(245,132,38,.08)' : 'rgba(255,255,255,.02)',
+        border: (mine || t.mine) ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.05)' };
+    };
+
+    const mvpVotes = [
+      { name: 'J. Brunson (NY)', pts: '746', pct: '100%', bar: 'linear-gradient(90deg,#F5C542,#e0a516)', nameColor: '#F58426' },
+      { name: 'N. Jokić (DEN)', pts: '681', pct: '86%', bar: 'linear-gradient(90deg,#94a3b8,#64748b)', nameColor: '#c9d3e2' },
+      { name: 'SGA (OKC)', pts: '590', pct: '73%', bar: 'linear-gradient(90deg,#94a3b8,#64748b)', nameColor: '#c9d3e2' },
+    ];
+
+    const awards = [
+      { title: 'Def. do Ano', accent: '#0891b2', name: 'V. Wembanyama', tri: 'SAS', team: 'Spurs', stat: '3.9', statLabel: 'Tocos/j', c1: T.SAS.c1, c2: T.SAS.c2, logo: T.SAS.logo },
+      { title: 'Mais Evoluído', accent: '#22c55e', name: 'A. Sengun', tri: 'HOU', team: 'Rockets', stat: '+6.4', statLabel: 'Pts/j', c1: T.HOU.c1, c2: T.HOU.c2, logo: T.HOU.logo },
+      { title: '6º Homem', accent: '#8B5CF6', name: 'M. McBride', tri: 'NY', team: 'Knicks', stat: '15.8', statLabel: 'Pts/j', c1: T.NY.c1, c2: T.NY.c2, logo: T.NY.logo },
+      { title: 'Novato do Ano', accent: '#F58426', name: 'Z. Risacher', tri: 'ATL', team: 'Hawks', stat: '17.2', statLabel: 'Pts/j', c1: T.ATL.c1, c2: T.ATL.c2, logo: T.ATL.logo },
+      { title: 'Técnico do Ano', accent: '#eab308', name: 'T. Thibodeau', tri: 'NY', team: 'Knicks', stat: '62', statLabel: 'Vitórias', c1: T.NY.c1, c2: T.NY.c2, logo: T.NY.logo },
+      { title: 'Jogador Clutch', accent: '#ef4444', name: 'SGA', tri: 'OKC', team: 'Thunder', stat: '39', statLabel: 'Clutch W', c1: T.OKC.c1, c2: T.OKC.c2, logo: T.OKC.logo },
+    ];
+
+    const teams = [
+      { title: 'All-League', accent: '#F5C542', rows: [
+        { tier: '1º', tierColor: '#F5C542', players: [chip('NY', 'J. Brunson', 'A', true), chip('DEN', 'N. Jokić', 'P'), chip('OKC', 'SGA', 'AL'), chip('DAL', 'L. Dončić', 'A'), chip('MIL', 'G. Antetokounmpo', 'AP')] },
+        { tier: '2º', tierColor: '#c9d3e2', players: [chip('MIN', 'A. Edwards', 'AL'), chip('BOS', 'J. Tatum', 'A'), chip('PHI', 'J. Embiid', 'P'), chip('IND', 'T. Haliburton', 'A'), chip('SAS', 'V. Wembanyama', 'P')] },
+        { tier: '3º', tierColor: '#b08d57', players: [chip('GSW', 'S. Curry', 'A'), chip('NY', 'KA Towns', 'P', true), chip('ATL', 'T. Young', 'A'), chip('CLE', 'D. Mitchell', 'AL'), chip('MEM', 'J. Morant', 'A')] },
+      ] },
+      { title: 'All-Defensive', accent: '#0891b2', rows: [
+        { tier: '1º', tierColor: '#0891b2', players: [chip('SAS', 'V. Wembanyama', 'P'), chip('NY', 'OG Anunoby', 'A', true), chip('MEM', 'J. Jackson Jr.', 'AP'), chip('OKC', 'L. Dort', 'AL'), chip('ORL', 'J. Suggs', 'A')] },
+        { tier: '2º', tierColor: '#c9d3e2', players: [chip('MIN', 'R. Gobert', 'P'), chip('CLE', 'E. Mobley', 'AP'), chip('NY', 'M. Bridges', 'A', true), chip('ATL', 'D. Daniels', 'AL'), chip('DET', 'A. Thompson', 'A')] },
+      ] },
+      { title: 'All-Rookie', accent: '#F58426', rows: [
+        { tier: '1º', tierColor: '#F58426', players: [chip('ATL', 'Z. Risacher', 'A'), chip('HOU', 'R. Sheppard', 'AL'), chip('WAS', 'A. Sarr', 'P'), chip('POR', 'D. Clingan', 'P'), chip('MEM', 'Z. Edey', 'P')] },
+        { tier: '2º', tierColor: '#c9d3e2', players: [chip('SAC', 'D. Carter', 'A'), chip('SAS', 'S. Castle', 'AL'), chip('DET', 'R. Holland', 'A'), chip('CHA', 'T. Salaün', 'A'), chip('OKC', 'N. Topić', 'A')] },
+      ] },
+    ];
+
+    const collective = [
+      { title: 'Campeão do Leste', accent: '#1D6FB8', name: 'New York Knicks', note: 'Playoffs: 12-4 · você', tri: 'NY', c1: T.NY.c1, c2: T.NY.c2, logo: T.NY.logo },
+      { title: 'Campeão do Oeste', accent: '#F58426', name: 'OKC Thunder', note: 'Playoffs: 12-7', tri: 'OKC', c1: T.OKC.c1, c2: T.OKC.c2, logo: T.OKC.logo },
+      { title: 'Melhor Campanha', accent: '#22c55e', name: 'OKC Thunder', note: '64-18 · Troféu dos Presidentes', tri: 'OKC', c1: T.OKC.c1, c2: T.OKC.c2, logo: T.OKC.logo },
+    ];
+
+    const divs = [
+      ['NY', 'Knicks', 'Atlântico', '62-20', true], ['MIL', 'Bucks', 'Central', '58-24'], ['ORL', 'Magic', 'Sudeste', '49-33'],
+      ['OKC', 'Thunder', 'Noroeste', '64-18'], ['DEN', 'Nuggets', 'Pacífico', '55-27'], ['DAL', 'Mavericks', 'Sudoeste', '52-30'],
+    ];
+    const divisions = divs.map(d => { const t = T[d[0]] || {}; return { tri: d[0], name: d[1], div: d[2], rec: d[3], c1: t.c1, c2: t.c2, logo: t.logo }; });
+
+    const tab = this.state.tab;
+    const ts = k => ({ bg: tab === k ? '#F58426' : 'transparent', color: tab === k ? '#0a0f1a' : '#9aa7bd', on: () => this.setState({ tab: k }) });
+    const base = { tI: ts('ind'), tT: ts('team'), tC: ts('col'), isI: tab === 'ind', isT: tab === 'team', isC: tab === 'col' };
+
+    // Dados reais (__CRTD via WS) têm prioridade; senão, mock de preview.
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (CRT.hasData) {
+      const m = CRT.mvp || {};
+      return { ...base,
+        seasonTitle: CRT.seasonLabel || 'Honrarias',
+        hasMvp: !!CRT.mvp, mvpName: m.name || '—',
+        mvpMeta: [m.pos, ((m.region || '') + ' ' + (m.teamName || '')).trim()].filter(Boolean).join(' · '),
+        mvpMine: !!m.isMine, mvpPts: m.pts || '0', mvpAst: m.ast || '0', mvpReb: m.reb || '0', mvpRec: m.rec || '—',
+        mvpOrder: CRT.mvpOrder || [],
+        awards: CRT.awards || [], teams: CRT.teams || [], collective: CRT.collective || [], divisions: CRT.divisions || [],
+        hasChamp: !!CRT.champion, champName: (CRT.champion || {}).name || '—', champNote: (CRT.champion || {}).note || '',
+      };
+    }
+    return { ...base,
+      seasonTitle: 'Honrarias 2025-26',
+      hasMvp: true, mvpName: 'Jalen Brunson', mvpMeta: 'PG · New York Knicks', mvpMine: true,
+      mvpPts: '28.9', mvpAst: '7.4', mvpReb: '4.1', mvpRec: '62-20',
+      mvpOrder: mvpVotes.map((v, i) => ({ rank: (i + 1) + 'º', name: v.name, team: '', nameColor: v.nameColor })),
+      awards, teams, collective, divisions,
+      hasChamp: true, champName: 'New York Knicks', champNote: 'Venceu OKC nas Finais por 4-2 · 1º título da era CRT Basquetebol',
+    };
+  }
+}
+</script>
+</body>
+</html>

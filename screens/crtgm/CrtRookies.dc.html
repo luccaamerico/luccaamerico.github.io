@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+  @keyframes crSlideIn{0%{transform:translateX(-14px);opacity:0}100%{transform:translateX(0);opacity:1}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;flex-direction:column;font-family:'Barlow',sans-serif">
+
+    <!-- TOP BAR -->
+    <div style="height:58px;flex:0 0 58px;display:flex;align-items:center;gap:16px;padding:0 22px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07)">
+      <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+      <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonLabel }}</span>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <div style="display:flex"><div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#1D6FB8,#0e4d86);border:2px solid #0a0f1a;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">JV</div><div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#6d28d9);border:2px solid #0a0f1a;margin-left:-7px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">RA</div><div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);border:2px solid #0a0f1a;margin-left:-7px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">+5</div></div>
+        <span style="font-size:11px;color:#8fa0ba">8 GMs online</span>
+      </div>
+    </div>
+
+    <!-- ON THE CLOCK STRIP -->
+    <div style="flex:0 0 96px;display:flex;align-items:center;gap:18px;padding:0 22px;background:linear-gradient(90deg,{{ clockBg }});border-bottom:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;width:32%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:crShine 4s ease-in-out infinite 1s"></div>
+      <!-- timer ring -->
+      <div style="position:relative;width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:conic-gradient({{ ringColor }} {{ ringPct }},rgba(255,255,255,.1) {{ ringPct }} 100%);display:flex;align-items:center;justify-content:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:#0a1220;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:20px;color:{{ ringColor }}">{{ clockSecs }}</span></div>
+      </div>
+      <!-- current pick -->
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="display:flex;flex-direction:column;line-height:1"><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:{{ ringColor }}">No relógio · Pick {{ curPickNum }}</span><span class="cr-cond" style="font-weight:900;font-size:30px;color:#fff;text-transform:uppercase;margin-top:3px">{{ curTeamName }}</span></div>
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,{{ curC1 }},{{ curC2 }});display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.16)"><span class="cr-cond" style="font-weight:900;font-size:17px;color:{{ curLogo }}">{{ curTri }}</span></div>
+        <sc-if value="{{ isYou }}"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:4px 12px;border-radius:7px">Sua vez</span></sc-if>
+      </div>
+      <!-- action -->
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+        <sc-if value="{{ hasSel }}">
+          <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.1"><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Selecionado</span><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff">{{ selName }}</span></div>
+        </sc-if>
+        <div onClick="{{ draftPick }}" style="display:flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;background:{{ draftBg }};cursor:{{ draftCursor }};box-shadow:0 12px 28px -12px rgba(34,197,94,.7)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span class="cr-cond" style="font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a">{{ draftLabel }}</span>
+        </div>
+        <div onClick="{{ cpuPick }}" style="display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;background:{{ cpuBg }};border:1px solid rgba(245,197,66,.35);cursor:{{ cpuCursor }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg>
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#F5C542">{{ cpuLabel }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div style="flex:1;display:grid;grid-template-columns:1fr 360px;min-height:0">
+
+      <!-- PROSPECT BOARD -->
+      <div style="display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid rgba(255,255,255,.06)">
+        <div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.06)">
+          <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Board de Prospectos</span>
+          <span style="font-size:11px;color:#8fa0ba">{{ availCount }} disponíveis · ordenado por OVR/POT</span>
+          <div style="margin-left:auto;display:flex;gap:4px">
+            <span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:5px 11px;border-radius:7px">Todos</span>
+            <span class="cr-cond" style="font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#9aa7bd;padding:5px 10px;border-radius:7px;cursor:pointer" style-hover="color:#fff;background:rgba(255,255,255,.05)">Guards</span>
+            <span class="cr-cond" style="font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#9aa7bd;padding:5px 10px;border-radius:7px;cursor:pointer" style-hover="color:#fff;background:rgba(255,255,255,.05)">Alas</span>
+            <span class="cr-cond" style="font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#9aa7bd;padding:5px 10px;border-radius:7px;cursor:pointer" style-hover="color:#fff;background:rgba(255,255,255,.05)">Pivôs</span>
+          </div>
+        </div>
+        <!-- col header -->
+        <div style="flex:0 0 30px;display:flex;align-items:center;padding:0 20px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.06);font-size:10px;color:#5a6a82;letter-spacing:.08em;text-transform:uppercase">
+          <span style="width:28px">#</span><span style="flex:1">Prospecto</span><span style="width:74px;text-align:center">Arquétipo</span><span style="width:48px;text-align:center">Idade</span><span style="width:46px;text-align:center">OVR</span><span style="width:46px;text-align:center">POT</span><span style="width:44px;text-align:center">Grau</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:6px 12px">
+          <sc-for list="{{ board }}" as="p">
+            <div onClick="{{ p.select }}" style="display:flex;align-items:center;padding:8px 8px;border-radius:10px;background:{{ p.bg }};border:{{ p.border }};margin-bottom:3px;cursor:pointer">
+              <span class="cr-cond" style="width:28px;font-weight:800;font-size:14px;color:{{ p.rankColor }}">{{ p.rank }}</span>
+              <div style="flex:1;display:flex;align-items:center;gap:11px;min-width:0">
+                <div style="width:38px;height:38px;border-radius:9px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 4px,#16223a 4px,#16223a 8px);flex:0 0 38px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-end;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:9px;color:#8fa0ba;margin-bottom:2px">{{ p.pos }}</span></div>
+                <div style="min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:11px;color:#8fa0ba">{{ p.origin }}</span></div>
+              </div>
+              <span class="cr-cond" style="width:74px;text-align:center;font-weight:700;font-size:11px;color:#c9d3e2">{{ p.arch }}</span>
+              <span class="cr-cond" style="width:48px;text-align:center;font-weight:700;font-size:13px;color:#9fb0c6">{{ p.age }}</span>
+              <span class="cr-cond" style="width:46px;text-align:center;font-weight:900;font-size:16px;color:{{ p.ovrColor }}">{{ p.ovr }}</span>
+              <span class="cr-cond" style="width:46px;text-align:center;font-weight:900;font-size:16px;color:{{ p.potColor }}">{{ p.pot }}</span>
+              <span class="cr-cond" style="width:44px;text-align:center;font-weight:800;font-size:12px;color:#0a0f1a;background:{{ p.gradeBg }};border-radius:6px;padding:2px 0">{{ p.grade }}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ boardEmpty }}">
+            <div style="padding:40px;text-align:center;color:#5a6a82;font-size:13px">Todos os prospectos foram draftados.</div>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- ORDER + HISTORY -->
+      <div style="display:flex;flex-direction:column;min-height:0;min-width:0;background:linear-gradient(180deg,#0d1420,#0a0f18)">
+        <div style="flex:0 0 auto;padding:12px 18px 8px;display:flex;align-items:center;gap:8px"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Ordem & Picks</span><span style="margin-left:auto;font-size:11px;color:#8fa0ba">{{ madeCount }}/14</span></div>
+        <div style="flex:1;overflow-y:auto;padding:0 12px 12px;display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ order }}" as="o">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:{{ o.bg }};border:{{ o.border }};{{ o.anim }}">
+              <span class="cr-cond" style="width:26px;flex:0 0 26px;text-align:center;font-weight:900;font-size:15px;color:{{ o.pickColor }}">{{ o.pick }}</span>
+              <sc-if value="{{ o.hasLogo }}"><img src="{{ o.logoUrl }}" alt="{{ o.tri }}" style="width:30px;height:30px;object-fit:contain;flex:0 0 30px;filter:drop-shadow(0 0 .8px rgba(255,255,255,.9)) drop-shadow(0 0 .8px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ o.noLogo }}"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,{{ o.c1 }},{{ o.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:800;font-size:11px;color:{{ o.logo }}">{{ o.tri }}</span></div></sc-if>
+              <sc-if value="{{ o.picked }}">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:800;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.playerName }}</span><span style="font-size:10px;color:#8fa0ba">{{ o.playerMeta }}</span></div>
+                <span class="cr-cond" style="font-weight:900;font-size:14px;color:{{ o.ovrColor }};flex:0 0 auto">{{ o.playerOvr }}</span>
+              </sc-if>
+              <sc-if value="{{ o.pending }}">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:700;font-size:13px;color:{{ o.teamColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.teamName }}</span><span style="font-size:10px;color:#7e8da0">{{ o.status }}</span></div>
+                <sc-if value="{{ o.onClock }}"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;animation:crPulse 1.2s infinite;flex:0 0 8px"></span></sc-if>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:0 0 auto;padding:11px 16px;border-top:1px solid rgba(255,255,255,.06)">
+          <div style="display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;background:rgba(245,132,38,.08);border:1px solid rgba(245,132,38,.25)">
+            <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1D6FB8,#0d2a52);display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:900;font-size:11px;color:#F58426">NY</span></div>
+            <div style="flex:1;line-height:1.1"><div class="cr-cond" style="font-weight:800;font-size:13px;color:#F58426">Suas escolhas</div><div style="font-size:10px;color:#8fa0ba">{{ yourPicksText }}</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"teams": {"UTA": {"tri": "UTA", "name": "Jazz", "c1": "#002B5C", "c2": "#00471B", "logo": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "mine": false}, "DAL": {"tri": "DAL", "name": "Mavericks", "c1": "#00538C", "c2": "#002B5E", "logo": "#B8C4CA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png", "mine": false}, "NOL": {"tri": "NOL", "name": "Pelicans", "c1": "#0C2340", "c2": "#C8102E", "logo": "#85714D", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "mine": false}, "MEM": {"tri": "MEM", "name": "Grizzlies", "c1": "#5D76A9", "c2": "#12173F", "logo": "#F5B112", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "mine": false}, "ATL": {"tri": "ATL", "name": "Hawks", "c1": "#E03A3E", "c2": "#C1D32F", "logo": "#26282A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "mine": false}, "SAC": {"tri": "SAC", "name": "Kings", "c1": "#5A2D81", "c2": "#63727A", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png", "mine": false}, "MIL": {"tri": "MIL", "name": "Bucks", "c1": "#00471B", "c2": "#EEE1C6", "logo": "#0077C0", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "mine": false}, "WAS": {"tri": "WAS", "name": "Wizards", "c1": "#002B5C", "c2": "#E31837", "logo": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "mine": false}, "CHI": {"tri": "CHI", "name": "Bulls", "c1": "#CE1141", "c2": "#000000", "logo": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "mine": false}, "PHI": {"tri": "PHI", "name": "76ers", "c1": "#006BB6", "c2": "#ED174C", "logo": "#002B5C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "mine": false}, "DET": {"tri": "DET", "name": "Pistons", "c1": "#C8102E", "c2": "#1D42BA", "logo": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "mine": false}, "CHA": {"tri": "CHA", "name": "Hornets", "c1": "#1D1160", "c2": "#00788C", "logo": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "mine": false}, "BKN": {"tri": "BKN", "name": "Nets", "c1": "#000000", "c2": "#FFFFFF", "logo": "#707271", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "mine": false}, "TOR": {"tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logo": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "mine": false}, "CLE": {"tri": "CLE", "name": "Cavaliers", "c1": "#860038", "c2": "#041E42", "logo": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "mine": false}, "IND": {"tri": "IND", "name": "Pacers", "c1": "#002D62", "c2": "#FDBB30", "logo": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "mine": false}, "BOS": {"tri": "BOS", "name": "Celtics", "c1": "#007A33", "c2": "#BA9653", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "mine": true}, "PHO": {"tri": "PHO", "name": "Suns", "c1": "#1D1160", "c2": "#E56020", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "mine": false}, "LAC": {"tri": "LAC", "name": "Clippers", "c1": "#C8102E", "c2": "#1D428A", "logo": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "mine": false}, "SA": {"tri": "SA", "name": "Spurs", "c1": "#C4CED4", "c2": "#000000", "logo": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "mine": false}, "MIA": {"tri": "MIA", "name": "Heat", "c1": "#98002E", "c2": "#F9A01B", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "mine": false}, "GS": {"tri": "GS", "name": "Warriors", "c1": "#1D428A", "c2": "#FFC72C", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "mine": false}, "MIN": {"tri": "MIN", "name": "Timberwolves", "c1": "#0C2340", "c2": "#236192", "logo": "#78BE20", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "mine": false}, "ORL": {"tri": "ORL", "name": "Magic", "c1": "#0077C0", "c2": "#C4CED4", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "mine": false}, "NYC": {"tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logo": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "mine": false}, "HOU": {"tri": "HOU", "name": "Rockets", "c1": "#CE1141", "c2": "#000000", "logo": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "mine": false}, "POR": {"tri": "POR", "name": "Trail Blazers", "c1": "#E03A3E", "c2": "#000000", "logo": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "mine": false}, "OKC": {"tri": "OKC", "name": "Thunder", "c1": "#007AC1", "c2": "#EF3B24", "logo": "#002D62", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "mine": false}, "LAL": {"tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "mine": false}, "DEN": {"tri": "DEN", "name": "Nuggets", "c1": "#0E2240", "c2": "#FEC524", "logo": "#8B2131", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "mine": false}}, "order": ["UTA", "DAL", "NOL", "MEM", "ATL", "SAC", "MIL", "WAS", "CHI", "PHI", "DET", "CHA", "BKN", "TOR"], "prospects": [{"id": "pr1004", "name": "Darryn Peterson", "pos": "SG", "origin": "Kansas · 19a", "arch": "SG", "age": 19, "ovr": 81, "pot": 99, "grade": "A+", "faceUrl": "/img/blank-face.png"}, {"id": "pr974", "name": "AJ Dybantsa", "pos": "SF", "origin": "BYU · 19a", "arch": "SF", "age": 19, "ovr": 81, "pot": 98, "grade": "A+", "faceUrl": "/img/blank-face.png"}, {"id": "pr1053", "name": "Rhys Eustace", "pos": "F", "origin": "Australia · 16a", "arch": "F", "age": 16, "ovr": 82, "pot": 95, "grade": "A+", "faceUrl": ""}, {"id": "pr1060", "name": "Ruben Ortiz", "pos": "PG", "origin": "Argentina · 16a", "arch": "PG", "age": 16, "ovr": 79, "pot": 98, "grade": "A+", "faceUrl": ""}, {"id": "pr735", "name": "Cameron Boozer", "pos": "PF", "origin": "Duke · 19a", "arch": "PF", "age": 19, "ovr": 78, "pot": 96, "grade": "A+", "faceUrl": "/img/blank-face.png"}, {"id": "pr1072", "name": "Xavier Rowley", "pos": "FC", "origin": "Australia · 17a", "arch": "FC", "age": 17, "ovr": 78, "pot": 96, "grade": "A+", "faceUrl": ""}, {"id": "pr1075", "name": "Max Patton", "pos": "F", "origin": "Australia · 17a", "arch": "F", "age": 17, "ovr": 81, "pot": 90, "grade": "A+", "faceUrl": ""}, {"id": "pr784", "name": "Bruce Branch III", "pos": "SF", "origin": "BYU · 17a", "arch": "SF", "age": 17, "ovr": 70, "pot": 97, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr964", "name": "Mohamed Dabone", "pos": "C", "origin": "Spain · 14a", "arch": "C", "age": 14, "ovr": 70, "pot": 97, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr883", "name": "Nathan Soliman", "pos": "F", "origin": "France · 17a", "arch": "F", "age": 17, "ovr": 70, "pot": 96, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr797", "name": "Hugo Yimga Moukouri", "pos": "SF", "origin": "France · 17a", "arch": "SF", "age": 17, "ovr": 69, "pot": 96, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr851", "name": "CJ Rosser", "pos": "PF", "origin": "Northern Nash HS · 17a", "arch": "PF", "age": 17, "ovr": 70, "pot": 95, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr928", "name": "Isaiah Hamilton", "pos": "F", "origin": "Canada · 16a", "arch": "F", "age": 16, "ovr": 70, "pot": 95, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr787", "name": "Caleb Holt", "pos": "GF", "origin": "Prolific Prep (FL) · 18a", "arch": "GF", "age": 18, "ovr": 70, "pot": 94, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr874", "name": "Lincoln Cosby", "pos": "PF", "origin": "Michigan · 17a", "arch": "PF", "age": 17, "ovr": 70, "pot": 94, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr877", "name": "Marcus Spears Jr.", "pos": "F", "origin": "Dynamic Prep HS · 17a", "arch": "F", "age": 17, "ovr": 70, "pot": 94, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr977", "name": "Kingston Flemings", "pos": "PG", "origin": "Houston · 19a", "arch": "PG", "age": 19, "ovr": 70, "pot": 94, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr989", "name": "Yaxel Lendeborg", "pos": "SF", "origin": "Michigan · 24a", "arch": "SF", "age": 24, "ovr": 79, "pot": 85, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr805", "name": "Jordan Smith Jr.", "pos": "SG", "origin": "Arkansas · 18a", "arch": "SG", "age": 18, "ovr": 69, "pot": 94, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr880", "name": "Miikka Muurinen", "pos": "F", "origin": "Serbia · 19a", "arch": "F", "age": 19, "ovr": 73, "pot": 90, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr923", "name": "Erick Dampier Jr.", "pos": "C", "origin": "Madison-Ridgeland Academy HS · 16a", "arch": "C", "age": 16, "ovr": 70, "pot": 93, "grade": "A", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/956.png"}, {"id": "pr967", "name": "Cameron Williams", "pos": "FC", "origin": "Duke · 18a", "arch": "FC", "age": 18, "ovr": 70, "pot": 93, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr782", "name": "Brandon McCoy", "pos": "PG", "origin": "St. John Bosco HS (CA) · 18a", "arch": "PG", "age": 18, "ovr": 69, "pot": 93, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr842", "name": "Baba Oladotun", "pos": "GF", "origin": "Maryland · 17a", "arch": "GF", "age": 17, "ovr": 70, "pot": 92, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr869", "name": "Joaquim Boumtje Boumtje", "pos": "FC", "origin": "Duke · 17a", "arch": "FC", "age": 17, "ovr": 70, "pot": 92, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr1018", "name": "Keaton Wagler", "pos": "SG", "origin": "Illinois · 19a", "arch": "SG", "age": 19, "ovr": 70, "pot": 92, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr739", "name": "Mikel Brown Jr.", "pos": "G", "origin": "Louisville · 20a", "arch": "G", "age": 20, "ovr": 71, "pot": 90, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr841", "name": "Anthony Thompson", "pos": "F", "origin": "Ohio State · 17a", "arch": "F", "age": 17, "ovr": 65, "pot": 96, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr849", "name": "Cheickh Niang", "pos": "GF", "origin": "Italy · 17a", "arch": "GF", "age": 17, "ovr": 66, "pot": 95, "grade": "A", "faceUrl": "/img/blank-face.png"}, {"id": "pr850", "name": "Christian Collins", "pos": "F", "origin": "Duke · 18a", "arch": "F", "age": 18, "ovr": 70, "pot": 91, "grade": "A", "faceUrl": "/img/blank-face.png"}], "odds": [{"seed": 1, "tri": "UTA", "name": "Jazz", "c1": "#002B5C", "c2": "#00471B", "logo": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "mine": false, "rec": "1-14", "top1": "14.0%", "top4": "44.8%"}, {"seed": 2, "tri": "DAL", "name": "Mavericks", "c1": "#00538C", "c2": "#002B5E", "logo": "#B8C4CA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png", "mine": false, "rec": "1-13", "top1": "14.0%", "top4": "44.8%"}, {"seed": 3, "tri": "NOL", "name": "Pelicans", "c1": "#0C2340", "c2": "#C8102E", "logo": "#85714D", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "mine": false, "rec": "2-12", "top1": "14.0%", "top4": "44.8%"}, {"seed": 4, "tri": "MEM", "name": "Grizzlies", "c1": "#5D76A9", "c2": "#12173F", "logo": "#F5B112", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "mine": false, "rec": "2-11", "top1": "12.5%", "top4": "40.0%"}, {"seed": 5, "tri": "ATL", "name": "Hawks", "c1": "#E03A3E", "c2": "#C1D32F", "logo": "#26282A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "mine": false, "rec": "4-9", "top1": "10.5%", "top4": "33.6%"}, {"seed": 6, "tri": "SAC", "name": "Kings", "c1": "#5A2D81", "c2": "#63727A", "logo": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png", "mine": false, "rec": "5-10", "top1": "9.0%", "top4": "28.8%"}, {"seed": 7, "tri": "MIL", "name": "Bucks", "c1": "#00471B", "c2": "#EEE1C6", "logo": "#0077C0", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "mine": false, "rec": "5-10", "top1": "7.5%", "top4": "24.0%"}, {"seed": 8, "tri": "WAS", "name": "Wizards", "c1": "#002B5C", "c2": "#E31837", "logo": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "mine": false, "rec": "5-9", "top1": "6.0%", "top4": "19.2%"}, {"seed": 9, "tri": "CHI", "name": "Bulls", "c1": "#CE1141", "c2": "#000000", "logo": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "mine": false, "rec": "5-9", "top1": "4.5%", "top4": "14.4%"}, {"seed": 10, "tri": "PHI", "name": "76ers", "c1": "#006BB6", "c2": "#ED174C", "logo": "#002B5C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "mine": false, "rec": "5-8", "top1": "3.0%", "top4": "9.6%"}, {"seed": 11, "tri": "DET", "name": "Pistons", "c1": "#C8102E", "c2": "#1D42BA", "logo": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "mine": false, "rec": "6-8", "top1": "2.0%", "top4": "6.4%"}, {"seed": 12, "tri": "CHA", "name": "Hornets", "c1": "#1D1160", "c2": "#00788C", "logo": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "mine": false, "rec": "7-8", "top1": "1.5%", "top4": "4.8%"}, {"seed": 13, "tri": "BKN", "name": "Nets", "c1": "#000000", "c2": "#FFFFFF", "logo": "#707271", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "mine": false, "rec": "7-7", "top1": "1.0%", "top4": "3.2%"}, {"seed": 14, "tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logo": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "mine": false, "rec": "7-7", "top1": "0.5%", "top4": "1.6%"}]};
+
+class Component extends DCLogic {
+  state = { picks: {}, selId: null, cur: 0, secs: 60 };
+
+  componentDidMount() {
+    this._iv = setInterval(() => {
+      this.setState(s => ({ secs: s.secs > 0 ? s.secs - 1 : 0 }));
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._iv); }
+
+  crt() { return (typeof window !== 'undefined' && __CRTD) || {}; }
+  order() {
+    if (this.crt().order) return this.crt().order;
+    return ['NY','CHA','WAS','HOU','UTA','POR','BKN','TOR','SAS','CHI','SAC','ATL','MEM','PHX'];
+  }
+  pool() {
+    if (this.crt().prospects) return this.crt().prospects;
+    return [
+      { id: 'a', name: 'Cooper Flagg', pos: 'AF', origin: 'Duke · Fr', arch: 'Two-Way F', age: 19, ovr: 78, pot: 96, grade: 'A+' },
+      { id: 'b', name: 'Dylan Harper', pos: 'AB', origin: 'Rutgers · Fr', arch: 'Combo Guard', age: 19, ovr: 75, pot: 92, grade: 'A' },
+      { id: 'c', name: 'VJ Edgecombe', pos: 'AB', origin: 'Baylor · Fr', arch: 'Slasher', age: 19, ovr: 72, pot: 90, grade: 'A' },
+      { id: 'd', name: 'Ace Bailey', pos: 'AL', origin: 'Rutgers · Fr', arch: 'Shot Creator', age: 18, ovr: 73, pot: 91, grade: 'A' },
+      { id: 'e', name: 'Kon Knueppel', pos: 'AL', origin: 'Duke · Fr', arch: 'Sharpshooter', age: 19, ovr: 71, pot: 86, grade: 'A-' },
+      { id: 'f', name: 'Tre Johnson', pos: 'AB', origin: 'Texas · Fr', arch: 'Scorer', age: 18, ovr: 70, pot: 88, grade: 'A-' },
+      { id: 'g', name: 'Jeremiah Fears', pos: 'AR', origin: 'Oklahoma · Fr', arch: 'Playmaker', age: 18, ovr: 68, pot: 87, grade: 'B+' },
+      { id: 'h', name: 'Khaman Maluach', pos: 'PV', origin: 'Duke · Fr', arch: 'Rim Protector', age: 18, ovr: 69, pot: 89, grade: 'A-' },
+      { id: 'i', name: 'Derik Queen', pos: 'PV', origin: 'Maryland · Fr', arch: 'Point Center', age: 20, ovr: 70, pot: 85, grade: 'B+' },
+      { id: 'j', name: 'Collin Murray-Boyles', pos: 'AL', origin: 'S. Carolina · So', arch: 'Two-Way F', age: 20, ovr: 69, pot: 83, grade: 'B+' },
+      { id: 'k', name: 'Egor Demin', pos: 'AB', origin: 'BYU · Fr', arch: 'Point Forward', age: 19, ovr: 67, pot: 84, grade: 'B+' },
+      { id: 'l', name: 'Noa Essengue', pos: 'AL', origin: 'Ulm · Intl', arch: 'Mobile Big', age: 18, ovr: 66, pot: 86, grade: 'B+' },
+      { id: 'm', name: 'Asa Newell', pos: 'PV', origin: 'Georgia · Fr', arch: 'Energy Big', age: 19, ovr: 67, pot: 82, grade: 'B' },
+      { id: 'n', name: 'Nolan Traore', pos: 'AB', origin: 'Saint-Quentin · Intl', arch: 'Speed PG', age: 19, ovr: 66, pot: 84, grade: 'B' },
+      { id: 'o', name: 'Liam McNeeley', pos: 'AL', origin: 'UConn · Fr', arch: 'Movement Shooter', age: 19, ovr: 66, pot: 81, grade: 'B' },
+      { id: 'p', name: 'Carter Bryant', pos: 'AL', origin: 'Arizona · Fr', arch: '3&D Wing', age: 19, ovr: 65, pot: 83, grade: 'B' },
+    ];
+  }
+  teams() {
+    if (this.crt().teams) return this.crt().teams;
+    return {
+      NY:{name:'Knicks',c1:'#1D6FB8',c2:'#0d2a52',logo:'#F58426',mine:true},
+      CHA:{name:'Hornets',c1:'#1D1160',c2:'#0c0730',logo:'#00788C'},
+      WAS:{name:'Wizards',c1:'#002B5C',c2:'#00132b',logo:'#E31837'},
+      HOU:{name:'Rockets',c1:'#CE1141',c2:'#67081f',logo:'#fff'},
+      UTA:{name:'Jazz',c1:'#002B5C',c2:'#00132b',logo:'#F9A01B'},
+      POR:{name:'Blazers',c1:'#E03A3E',c2:'#7a1013',logo:'#fff'},
+      BKN:{name:'Nets',c1:'#2b2b2b',c2:'#000',logo:'#fff'},
+      TOR:{name:'Raptors',c1:'#753BBD',c2:'#3b1d70',logo:'#fff'},
+      SAS:{name:'Spurs',c1:'#4A4A4A',c2:'#1f1f1f',logo:'#fff'},
+      CHI:{name:'Bulls',c1:'#CE1141',c2:'#67081f',logo:'#fff'},
+      SAC:{name:'Kings',c1:'#5A2D81',c2:'#2c1540',logo:'#fff'},
+      ATL:{name:'Hawks',c1:'#E03A3E',c2:'#7a1013',logo:'#C1D32F'},
+      MEM:{name:'Grizzlies',c1:'#5D76A9',c2:'#2c3a55',logo:'#12173F'},
+      PHX:{name:'Suns',c1:'#1D1160',c2:'#0c0730',logo:'#E56020'},
+    };
+  }
+
+  available() {
+    const taken = new Set(Object.values(this.state.picks).map(p => p.id));
+    return this.pool().filter(p => !taken.has(p.id)).sort((a, b) => (b.ovr + b.pot) - (a.ovr + a.pot));
+  }
+  makePick(id) {
+    const cur = this.state.cur;
+    if (cur >= 14) return;
+    const prospect = this.pool().find(p => p.id === id);
+    if (!prospect) return;
+    const picks = { ...this.state.picks, [cur]: prospect };
+    this.setState({ picks, cur: cur + 1, selId: null, secs: 60 });
+  }
+  draftPick() {
+    if (this.state.cur >= 14) return;
+    const id = this.state.selId || (this.available()[0] && this.available()[0].id);
+    if (id) this.makePick(id);
+  }
+  cpuPick() {
+    if (this.state.cur >= 14) return;
+    const best = this.available()[0];
+    if (best) this.makePick(best.id);
+  }
+
+  renderVals() {
+    const T = this.teams();
+    const ord = this.order();
+    const cur = this.state.cur, picks = this.state.picks, done = cur >= 14;
+    const curTri = ord[cur] || ord[13];
+    const curT = T[curTri] || {};
+    const isYou = !done && !!(curT && curT.mine);
+
+    const ovrColor = v => v >= 74 ? '#F5C542' : v >= 69 ? '#22c55e' : v >= 65 ? '#c9d3e2' : '#9fb0c6';
+    const potColor = v => v >= 90 ? '#F58426' : v >= 84 ? '#8B5CF6' : '#9fb0c6';
+    const gradeBg = g => g.startsWith('A') ? 'linear-gradient(135deg,#F5C542,#e0a516)' : g.startsWith('B') ? 'linear-gradient(135deg,#60a5fa,#3b82f6)' : 'linear-gradient(135deg,#94a3b8,#64748b)';
+
+    const avail = this.available();
+    const board = avail.map((p, i) => ({
+      ...p, rank: i + 1, hasFace: !!p.faceUrl, face: p.faceUrl || '',
+      select: () => this.setState({ selId: p.id }),
+      selected: this.state.selId === p.id,
+      bg: this.state.selId === p.id ? 'linear-gradient(160deg,rgba(245,132,38,.16),rgba(245,132,38,.03))' : (i === 0 ? 'rgba(245,197,66,.05)' : 'rgba(255,255,255,.02)'),
+      border: this.state.selId === p.id ? '1.5px solid rgba(245,132,38,.6)' : '1px solid rgba(255,255,255,.05)',
+      rankColor: i === 0 ? '#F5C542' : '#8fa0ba',
+      ovrColor: ovrColor(p.ovr), potColor: potColor(p.pot), gradeBg: gradeBg(p.grade),
+    }));
+
+    const order = ord.map((tri, i) => {
+      const t = T[tri] || {};
+      const picked = picks[i];
+      const onClock = i === cur;
+      return {
+        pick: i + 1, tri, c1: t.c1, c2: t.c2, logo: t.logo, logoUrl: t.logoUrl || '', hasLogo: !!t.logoUrl, noLogo: !t.logoUrl,
+        picked: !!picked, pending: !picked,
+        playerName: picked ? picked.name : '', playerMeta: picked ? (picked.pos + ' · ' + picked.arch) : '',
+        playerOvr: picked ? picked.ovr : '', ovrColor: picked ? ovrColor(picked.ovr) : '#fff',
+        teamName: t.name, teamColor: t.mine ? '#F58426' : '#e6ebf3',
+        status: onClock ? 'No relógio…' : (i < cur ? '—' : 'Aguardando'),
+        onClock,
+        pickColor: picked ? '#22c55e' : (onClock ? '#F5C542' : '#5a6a82'),
+        bg: onClock ? 'rgba(245,197,66,.08)' : (picked ? (t.mine ? 'rgba(245,132,38,.07)' : 'rgba(255,255,255,.025)') : 'rgba(255,255,255,.015)'),
+        border: onClock ? '1px solid rgba(245,197,66,.4)' : (t.mine && picked ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.05)'),
+        anim: picked && i === cur - 1 ? 'animation:crSlideIn .4s ease' : '',
+      };
+    });
+
+    const yourIdx = ord.map((tri, i) => (T[tri] && T[tri].mine) ? i : -1).filter(i => i >= 0);
+    const yourPicks = yourIdx.map(i => picks[i]).filter(Boolean);
+    const yourPicksText = yourPicks.length ? yourPicks.map(p => p.name).join(', ') : 'Pick #1 nesta rodada · no relógio';
+
+    const sel = this.state.selId ? this.pool().find(p => p.id === this.state.selId) : null;
+    const secs = this.state.secs;
+    const ringPct = Math.round((secs / 60) * 100) + '%';
+    const ringColor = done ? '#22c55e' : (secs <= 10 ? '#f87171' : isYou ? '#F58426' : '#F5C542');
+
+    return {
+      seasonLabel: (typeof window !== 'undefined' && __CRTD && __CRTD.seasonLabel) || 'Draft dos Rookies',
+      clockBg: done ? 'rgba(34,197,94,.14),rgba(34,197,94,.02)' : (isYou ? 'rgba(245,132,38,.16),rgba(245,132,38,.02)' : 'rgba(245,197,66,.1),rgba(245,197,66,.01)'),
+      ringColor, ringPct, clockSecs: done ? '✓' : (secs + 's'),
+      curPickNum: done ? 14 : cur + 1, curTeamName: done ? 'Draft encerrado' : curT.name,
+      curTri, curC1: curT.c1, curC2: curT.c2, curLogo: curT.logo, isYou,
+      hasSel: !!sel, selName: sel ? sel.name : '',
+      draftLabel: done ? 'Encerrado' : (isYou ? (sel ? 'Draftar' : 'Draftar melhor') : 'Draftar por GM'),
+      draftBg: done ? 'rgba(255,255,255,.12)' : 'linear-gradient(135deg,#22c55e,#16a34a)',
+      draftCursor: done ? 'default' : 'pointer',
+      cpuLabel: done ? 'Fim' : 'CPU seleciona',
+      cpuBg: done ? 'rgba(255,255,255,.05)' : 'rgba(245,197,66,.1)',
+      cpuCursor: done ? 'default' : 'pointer',
+      board, boardEmpty: board.length === 0, availCount: avail.length,
+      order, madeCount: cur, yourPicksText,
+      draftPick: () => this.draftPick(), cpuPick: () => this.cpuPick(),
+    };
+  }
+}
+</script>
+</body>
+</html>

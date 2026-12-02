@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  input{font-family:'Barlow',sans-serif}
+  input:focus{outline:none}
+  ::placeholder{color:#5a6a82}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- RAIL -->
+    <div style="width:84px;flex:0 0 84px;background:linear-gradient(180deg,#0c1220,#080c14);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:3">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:50px;width:auto;margin-bottom:12px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <a href="#crt-dashboard" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">INÍCIO</span>
+      </div></a>
+      <a href="#crt-elenco" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 14.4a5.5 5.5 0 0 1 3.5 5.1"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">ELENCO</span>
+      </div></a>
+      <a href="#crt-jogos" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">JOGOS</span>
+      </div></a>
+      <a href="#crt-liga" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0Z"/><path d="M6 5H3.5v2a3 3 0 0 0 3 3M18 5h2.5v2a3 3 0 0 1-3 3"/><path d="M9 15h6M10 20h4M12 15v5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">LIGA</span>
+      </div></a>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;width:60px;border-radius:13px;background:rgba(245,132,38,.14);border-left:3px solid #F58426">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:700;color:#F58426;letter-spacing:.06em">CONTA</span>
+      </div>
+      <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:6px">{{ initials }}</div>
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;position:relative">
+      <div style="height:64px;flex:0 0 64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07)">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+        <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">Configurações da conta</span>
+        <span class="cr-cond" style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:#8fa0ba"><span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff">{{ initials }}</span>{{ displayName }} · {{ roleLabel }}</span>
+      </div>
+
+      <!-- BODY: settings nav + panel -->
+      <div style="flex:1;display:grid;grid-template-columns:248px 1fr;min-height:0">
+
+        <!-- settings nav -->
+        <div style="border-right:1px solid rgba(255,255,255,.06);padding:18px 14px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.012)">
+          <span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5a6a82;padding:4px 12px 8px">Configurações</span>
+          <sc-for list="{{ navItems }}" as="n">
+            <div onClick="{{ n.on }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;background:{{ n.bg }};border-left:{{ n.accent }};cursor:pointer" style-hover="background:rgba(255,255,255,.04)">
+              <span style="color:{{ n.iconColor }};display:flex">{{ n.icon }}</span>
+              <div style="line-height:1.15"><div class="cr-cond" style="font-weight:700;font-size:14px;color:{{ n.titleColor }}">{{ n.title }}</div><div style="font-size:10.5px;color:#7e8da0">{{ n.sub }}</div></div>
+            </div>
+          </sc-for>
+          <div onClick="{{ logout }}" style="margin-top:auto;padding:10px 12px;display:flex;align-items:center;gap:9px;border-radius:10px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);cursor:pointer" style-hover="background:rgba(239,68,68,.1)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+            <span class="cr-cond" style="font-weight:700;font-size:13px;color:#f87171">Sair da conta</span>
+          </div>
+        </div>
+
+        <!-- panel -->
+        <div style="overflow-y:auto;min-height:0;padding:22px 26px">
+
+          <!-- ===== PERFIL ===== -->
+          <sc-if value="{{ isProfile }}">
+          <div style="display:flex;flex-direction:column;gap:18px;max-width:720px">
+            <div style="display:flex;flex-direction:column;gap:2px"><h2 class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase">Perfil de GM</h2><span style="font-size:13px;color:#8fa0ba">Como você aparece para os outros gerentes da liga</span></div>
+            <div style="display:flex;align-items:center;gap:18px;padding:18px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07)">
+              <div style="width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;flex:0 0 76px">{{ initials }}</div>
+              <div style="flex:1"><div class="cr-cond" style="font-weight:800;font-size:20px;color:#fff">{{ displayName }}</div><div style="font-size:12.5px;color:#8fa0ba">{{ profileSub }}</div></div>
+              <span class="cr-cond" style="font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#c9d3e2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:9px 16px;border-radius:9px;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">Trocar avatar</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Nome de exibição</span><input value="{{ displayName }}" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+              <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Usuário (@)</span><input value="{{ userHandle }}" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+              <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">País / fuso</span><input value="Brasil · GMT-3" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+              <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Meu time</span><input value="{{ teamName }}" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Bio</span><textarea style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3;font-family:Barlow,sans-serif;min-height:76px;resize:none" style-focus="border-color:#F58426">GM defensivo, apaixonado por reconstruções via draft.</textarea></label>
+            <div style="display:flex;gap:10px"><span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:11px 22px;border-radius:10px;cursor:pointer" style-hover="filter:brightness(1.07)">Salvar alterações</span><span class="cr-cond" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#9aa7bd;padding:11px 18px;border-radius:10px;cursor:pointer">Cancelar</span></div>
+          </div>
+          </sc-if>
+
+          <!-- ===== CONTA & SEGURANÇA ===== -->
+          <sc-if value="{{ isSecurity }}">
+          <div style="display:flex;flex-direction:column;gap:18px;max-width:720px">
+            <div style="display:flex;flex-direction:column;gap:2px"><h2 class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase">Conta & Segurança</h2><span style="font-size:13px;color:#8fa0ba">Credenciais de acesso e proteção da conta</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">E-mail</span><input value="{{ email }}" readonly style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+              <div style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Verificação</span><div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:10px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:13px;color:#22c55e;font-weight:600">E-mail verificado</span></div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:13px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07)">
+              <span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3;text-transform:uppercase">Alterar senha</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+                <input type="password" placeholder="Senha atual" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px;font-size:13px;color:#e6ebf3" style-focus="border-color:#F58426">
+                <input type="password" placeholder="Nova senha" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px;font-size:13px;color:#e6ebf3" style-focus="border-color:#F58426">
+                <input type="password" placeholder="Confirmar" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px;font-size:13px;color:#e6ebf3" style-focus="border-color:#F58426">
+              </div>
+              <span class="cr-cond" style="align-self:flex-start;font-weight:800;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:9px 18px;border-radius:9px;cursor:pointer">Atualizar senha</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:13px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07)">
+              <div style="flex:1"><div class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3;text-transform:uppercase">Autenticação em 2 fatores</div><div style="font-size:12.5px;color:#8fa0ba">Camada extra de segurança no login (app autenticador)</div></div>
+              <span onClick="{{ toggle2fa }}" style="width:48px;height:27px;border-radius:14px;background:{{ fa2Track }};border:1px solid {{ fa2Border }};position:relative;cursor:pointer;flex:0 0 48px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ fa2Knob }};width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s"></span></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3;text-transform:uppercase">Sessões ativas</span>
+              <sc-for list="{{ sessions }}" as="ss">
+                <div style="display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)">
+                  <span style="color:#8fa0ba;display:flex">{{ ss.icon }}</span>
+                  <div style="flex:1;line-height:1.2"><div class="cr-cond" style="font-weight:700;font-size:14px;color:#e6ebf3">{{ ss.device }}</div><div style="font-size:11px;color:#8fa0ba">{{ ss.meta }}</div></div>
+                  <sc-if value="{{ ss.current }}"><span class="cr-cond" style="font-weight:700;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#22c55e;background:rgba(34,197,94,.12);padding:3px 9px;border-radius:6px">Sessão atual</span></sc-if>
+                  <sc-if value="{{ ss.revocable }}"><span class="cr-cond" style="font-weight:700;font-size:11px;color:#f87171;cursor:pointer">Encerrar</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ===== PREFERÊNCIAS ===== -->
+          <sc-if value="{{ isPrefs }}">
+          <div style="display:flex;flex-direction:column;gap:18px;max-width:720px">
+            <div style="display:flex;flex-direction:column;gap:2px"><h2 class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase">Preferências</h2><span style="font-size:13px;color:#8fa0ba">Notificações e experiência da plataforma</span></div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ prefs }}" as="p">
+                <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)">
+                  <div style="flex:1"><div class="cr-cond" style="font-weight:700;font-size:14.5px;color:#e6ebf3">{{ p.title }}</div><div style="font-size:12px;color:#8fa0ba">{{ p.desc }}</div></div>
+                  <span onClick="{{ p.toggle }}" style="width:46px;height:26px;border-radius:13px;background:{{ p.track }};border:1px solid {{ p.border }};position:relative;cursor:pointer;flex:0 0 46px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ p.knob }};width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s"></span></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ===== PRIVACIDADE / LGPD ===== -->
+          <sc-if value="{{ isPrivacy }}">
+          <div style="display:flex;flex-direction:column;gap:18px;max-width:760px">
+            <div style="display:flex;flex-direction:column;gap:2px"><h2 class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase">Privacidade & Dados</h2><span style="font-size:13px;color:#8fa0ba">Seus direitos conforme a Lei Geral de Proteção de Dados (LGPD)</span></div>
+
+            <div style="display:flex;align-items:center;gap:13px;padding:15px 18px;border-radius:13px;background:linear-gradient(90deg,rgba(34,197,94,.08),transparent);border:1px solid rgba(34,197,94,.22)">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 26px"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div><div class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3">Seus dados estão protegidos</div><div style="font-size:12.5px;color:#8fa0ba">Tratamos apenas o necessário para o jogo funcionar. Você controla os consentimentos abaixo.</div></div>
+            </div>
+
+            <!-- consentimentos -->
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3;text-transform:uppercase">Consentimentos</span>
+              <sc-for list="{{ consents }}" as="c">
+                <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)">
+                  <div style="flex:1"><div style="display:flex;align-items:center;gap:8px"><span class="cr-cond" style="font-weight:700;font-size:14.5px;color:#e6ebf3">{{ c.title }}</span><sc-if value="{{ c.required }}"><span class="cr-cond" style="font-weight:700;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#F5C542;background:rgba(245,197,66,.14);padding:2px 7px;border-radius:5px">Obrigatório</span></sc-if></div><div style="font-size:12px;color:#8fa0ba;line-height:1.45;margin-top:3px">{{ c.desc }}</div></div>
+                  <span onClick="{{ c.toggle }}" style="width:46px;height:26px;border-radius:13px;background:{{ c.track }};border:1px solid {{ c.border }};position:relative;cursor:{{ c.cursor }};flex:0 0 46px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ c.knob }};width:20px;height:20px;border-radius:50%;background:{{ c.knobBg }};transition:left .2s"></span></span>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- direitos do titular -->
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3;text-transform:uppercase">Seus direitos (titular dos dados)</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <sc-for list="{{ rights }}" as="r">
+                  <div style="display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid {{ r.border }}">
+                    <div style="width:38px;height:38px;border-radius:10px;background:{{ r.iconBg }};display:flex;align-items:center;justify-content:center;flex:0 0 38px;color:{{ r.iconColor }}">{{ r.icon }}</div>
+                    <div style="flex:1;min-width:0"><div class="cr-cond" style="font-weight:700;font-size:14px;color:{{ r.titleColor }}">{{ r.title }}</div><div style="font-size:11.5px;color:#8fa0ba">{{ r.desc }}</div></div>
+                    <span style="color:{{ r.arrowColor }};font-size:16px">→</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="font-size:11.5px;color:#7e8da0;line-height:1.5;padding:4px 2px">Encarregado de dados (DPO): <a href="#">dpo@crtbasquetebol.com</a> · Você pode revogar consentimentos a qualquer momento. Solicitações de exportação/exclusão são atendidas em até 15 dias, conforme a LGPD (Lei 13.709/2018).</div>
+          </div>
+          </sc-if>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = {
+    tab: 'profile', fa2: false,
+    prefs: { push: true, email: true, turnAlert: true, tradeAlert: true, sound: false },
+    consents: { essential: true, analytics: true, personalization: true, thirdparty: false },
+  };
+
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._u = () => this.forceUpdate();
+    window.addEventListener('crt:role', this._u);
+    window.addEventListener('crt:data', this._u);
+    window.addEventListener('crt:turn', this._u);
+    // CRTGM_EMAIL pode ser preenchido logo após o mount (restauração de sessão).
+    this._t = setTimeout(this._u, 400);
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._t) clearTimeout(this._t);
+    if (this._u) { window.removeEventListener('crt:role', this._u); window.removeEventListener('crt:data', this._u); window.removeEventListener('crt:turn', this._u); }
+  }
+
+  ico(paths, opts) {
+    const o = opts || {};
+    return React.createElement('svg', { width: o.size || 18, height: o.size || 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: o.sw || 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      ...paths.map((d, i) => React.createElement('path', { key: i, d })));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const tab = s.tab;
+
+    // Perfil do GM logado derivado do CLIENTE (sem servidor) — igual ao mobile.
+    const email = (typeof window !== 'undefined' && window.CRTGM_EMAIL) || '';
+    const handle = email ? email.split('@')[0] : 'gm';
+    const displayName = handle ? (handle.charAt(0).toUpperCase() + handle.slice(1)) : 'GM';
+    const initials = (handle.slice(0, 2) || 'GM').toUpperCase();
+    const role = (typeof window !== 'undefined' && window.__CRT_ROLE) || null;
+    const roleLabel = role && role.commissioner ? 'Comissário' : 'Gerente Geral';
+    const teamName = (typeof window !== 'undefined' && __CRTD && __CRTD.teamName) || '';
+    const profileSub = '@' + handle + (teamName ? (' · ' + teamName) : '') + ' · ' + roleLabel;
+    const logout = () => { if (typeof window !== 'undefined' && window.crtLogout) window.crtLogout(); };
+
+    const navDefs = [
+      { key: 'profile', title: 'Perfil', sub: 'Identidade de GM', paths: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21a8 8 0 0 1 16 0'] },
+      { key: 'security', title: 'Conta & Segurança', sub: 'Senha, 2FA, sessões', paths: ['M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'] },
+      { key: 'prefs', title: 'Preferências', sub: 'Notificações e UX', paths: ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7'] },
+      { key: 'privacy', title: 'Privacidade & Dados', sub: 'LGPD, consentimentos', paths: ['M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z', 'M9 12l2 2 4-4'] },
+    ];
+    const navItems = navDefs.map(n => {
+      const active = tab === n.key;
+      return { title: n.title, sub: n.sub, on: () => this.setState({ tab: n.key }),
+        icon: this.ico(n.paths, { size: 19 }),
+        bg: active ? 'rgba(245,132,38,.12)' : 'transparent',
+        accent: active ? '3px solid #F58426' : '3px solid transparent',
+        iconColor: active ? '#F58426' : '#8fa0ba',
+        titleColor: active ? '#fff' : '#c9d3e2' };
+    });
+
+    const sessions = [
+      { device: 'Chrome · Windows', meta: 'São Paulo, BR · agora', current: true, revocable: false, icon: this.ico(['M3 5h18v11H3z', 'M8 20h8M12 16v4'], { size: 18 }) },
+      { device: 'App iOS · iPhone 15', meta: 'São Paulo, BR · há 2h', current: false, revocable: true, icon: this.ico(['M7 3h10v18H7z', 'M11 18h2'], { size: 18 }) },
+      { device: 'Firefox · macOS', meta: 'Rio de Janeiro, BR · há 3 dias', current: false, revocable: true, icon: this.ico(['M3 5h18v11H3z', 'M8 20h8M12 16v4'], { size: 18 }) },
+    ];
+
+    const prefDefs = [
+      { key: 'push', title: 'Notificações push', desc: 'Alertas no navegador e no app' },
+      { key: 'email', title: 'Resumo por e-mail', desc: 'Digest semanal da sua liga' },
+      { key: 'turnAlert', title: 'Alerta de turno', desc: 'Avisar quando um novo turno abrir' },
+      { key: 'tradeAlert', title: 'Propostas de troca', desc: 'Avisar sobre ofertas recebidas' },
+      { key: 'sound', title: 'Sons da interface', desc: 'Efeitos sonoros em ações e simulação' },
+    ];
+    const swatch = (on) => ({ track: on ? '#22c55e' : 'rgba(255,255,255,.1)', border: on ? '#22c55e' : 'rgba(255,255,255,.18)', knob: on ? '24px' : '2px' });
+    const prefs = prefDefs.map(p => {
+      const w = swatch(s.prefs[p.key]);
+      return { title: p.title, desc: p.desc, track: w.track, border: w.border, knob: w.knob,
+        toggle: () => this.setState(st => ({ prefs: { ...st.prefs, [p.key]: !st.prefs[p.key] } })) };
+    });
+
+    const consentDefs = [
+      { key: 'essential', title: 'Dados essenciais da conta', desc: 'E-mail, credenciais e dados de jogo. Base legal: execução de contrato.', required: true },
+      { key: 'analytics', title: 'Análise de uso', desc: 'Métricas agregadas para melhorar a plataforma.', required: false },
+      { key: 'personalization', title: 'Personalização', desc: 'Recomendações e ajustes de experiência.', required: false },
+      { key: 'thirdparty', title: 'Compartilhamento com parceiros', desc: 'Uso de dados por serviços de terceiros para marketing.', required: false },
+    ];
+    const consents = consentDefs.map(c => {
+      const on = s.consents[c.key];
+      const w = swatch(on);
+      return { title: c.title, desc: c.desc, required: c.required,
+        track: c.required ? 'rgba(245,197,66,.5)' : w.track, border: c.required ? 'rgba(245,197,66,.5)' : w.border,
+        knob: c.required ? '24px' : w.knob, knobBg: '#fff', cursor: c.required ? 'not-allowed' : 'pointer',
+        toggle: () => { if (c.required) return; this.setState(st => ({ consents: { ...st.consents, [c.key]: !st.consents[c.key] } })); } };
+    });
+
+    const rights = [
+      { title: 'Exportar meus dados', desc: 'Baixe tudo em JSON', border: 'rgba(255,255,255,.08)', iconBg: 'rgba(29,111,184,.14)', iconColor: '#5aa9f2', titleColor: '#e6ebf3', arrowColor: '#5a6a82', icon: this.ico(['M12 3v12', 'M7 10l5 5 5-5', 'M5 21h14'], { size: 18 }) },
+      { title: 'Corrigir dados', desc: 'Solicitar retificação', border: 'rgba(255,255,255,.08)', iconBg: 'rgba(34,197,94,.14)', iconColor: '#22c55e', titleColor: '#e6ebf3', arrowColor: '#5a6a82', icon: this.ico(['M11 4H4v16h16v-7', 'M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z'], { size: 18 }) },
+      { title: 'Histórico de tratamento', desc: 'Ver como usamos seus dados', border: 'rgba(255,255,255,.08)', iconBg: 'rgba(139,92,246,.14)', iconColor: '#a78bfa', titleColor: '#e6ebf3', arrowColor: '#5a6a82', icon: this.ico(['M12 8v4l3 2', 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z'], { size: 18 }) },
+      { title: 'Excluir minha conta', desc: 'Apaga dados permanentemente', border: 'rgba(239,68,68,.28)', iconBg: 'rgba(239,68,68,.14)', iconColor: '#f87171', titleColor: '#f87171', arrowColor: '#f87171', icon: this.ico(['M3 6h18', 'M8 6V4h8v2', 'M6 6l1 14h10l1-14'], { size: 18 }) },
+    ];
+
+    const w2 = swatch(s.fa2);
+    return {
+      navItems,
+      isProfile: tab === 'profile', isSecurity: tab === 'security', isPrefs: tab === 'prefs', isPrivacy: tab === 'privacy',
+      sessions, prefs, consents, rights,
+      fa2Track: w2.track, fa2Border: w2.border, fa2Knob: s.fa2 ? '23px' : '2px',
+      toggle2fa: () => this.setState({ fa2: !s.fa2 }),
+      email, displayName, initials, roleLabel, teamName, profileSub, userHandle: handle, logout,
+    };
+  }
+}
+</script>
+</body>
+</html>

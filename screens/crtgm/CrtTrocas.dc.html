@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- LEFT ICON RAIL -->
+    <div style="width:84px;flex:0 0 84px;background:linear-gradient(180deg,#0c1220,#080c14);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:3">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:50px;width:auto;margin-bottom:12px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <a href="#crt-dashboard" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">INÍCIO</span>
+      </div></a>
+      <a href="#crt-elenco" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 14.4a5.5 5.5 0 0 1 3.5 5.1"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">ELENCO</span>
+      </div></a>
+      <a href="#crt-mercado" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;background:rgba(245,132,38,.14);border-left:3px solid #F58426;position:relative">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:700;color:#F58426;letter-spacing:.06em">TROCAS</span>
+      </div></a>
+      <a href="#crt-jogos" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">JOGOS</span>
+      </div></a>
+      <a href="#crt-liga" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0Z"/><path d="M6 5H3.5v2a3 3 0 0 0 3 3M18 5h2.5v2a3 3 0 0 1-3 3"/><path d="M9 15h6M10 20h4M12 15v5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">LIGA</span>
+      </div></a>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;width:60px;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">AJUSTES</span>
+      </div>
+      <a href="#crt-conta" data-usernav title="{{ meTitle }}" style="text-decoration:none;display:contents"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:6px">{{ meInitials }}</div></a>
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative">
+
+      <!-- TOP BAR -->
+      <div style="position:relative;height:92px;flex:0 0 92px;display:flex;align-items:center;gap:20px;padding:0 22px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:6;overflow:visible">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+        <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonLabel }}</span>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+          <sc-if value="{{ hasOnline }}"><div style="display:flex;align-items:center;gap:7px;background:rgba(4,7,12,.5);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px 5px 10px"><span style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span><span class="cr-cond" style="font-weight:700;font-size:11.5px;color:#c9d3e2;letter-spacing:.04em">{{ onlineCount }} GM online</span></div></sc-if>
+          <div data-crt-native-hud="1" style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:flex-end;background:rgba(4,7,12,.62);border:1px solid rgba(34,197,94,.4);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)">
+            <div style="display:flex;align-items:center;gap:11px;padding:6px 14px 6px 6px">
+              <div style="position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(#22c55e 0 {{ hudPct }}%,rgba(255,255,255,.12) {{ hudPct }}% 100%);display:flex;align-items:center;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#0a1830;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:12px;color:#eafff1">{{ hudClock }}</span></div></div>
+              <div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#22c55e;font-weight:700;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span>{{ hudTurnLabel }}</span><span style="font-size:11.5px;color:#e6ebf3;font-weight:600">{{ hudSub }}</span></div>
+            </div>
+            <sc-if value="{{ isCommissioner }}">
+            <div style="display:flex;align-items:center;gap:8px;padding:5px 12px;width:100%;background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(245,197,66,.04));border-top:1px solid rgba(245,197,66,.22)">
+              <span class="cr-cond" style="font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#F5C542;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F5C542"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.4 5.7 21 7 13.8 2 9l7.1-.7z"/></svg>Comissário</span>
+              <span onClick="{{ hudTogglePace }}" class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">{{ hudPaceLabel }} ▾</span>
+              <sc-if value="{{ hudIsTimed }}"><span onClick="{{ hudCycleDur }}" class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;cursor:pointer">{{ hudDurLabel }} ▾</span></sc-if>
+              <span onClick="{{ hudAdvance }}" class="cr-cond" style="font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:3px 10px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:4px"><svg width="8" height="8" viewBox="0 0 24 24" fill="#0a0f1a"><path d="M6 4l14 8-14 8z"/></svg>Avançar</span>
+            </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN HEADER -->
+      <div style="position:relative;z-index:1;flex:0 0 62px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,rgba(29,111,184,.16),rgba(29,111,184,.02));border-bottom:1px solid rgba(255,255,255,.06)">
+        <span class="cr-cond" style="font-weight:900;font-size:21px;color:#fff;text-transform:uppercase;letter-spacing:.02em">Central de Mercado</span>
+        <div style="position:relative">
+          <div onClick="{{ toggleTeamPicker }}" style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:9px;cursor:pointer" style-hover="border-color:rgba(29,111,184,.6)">
+            <span style="font-size:11px;color:#8fa0ba;text-transform:uppercase;letter-spacing:.08em">Negociar com</span>
+            <sc-if value="{{ theirHasLogo }}"><img src="{{ theirLogo }}" alt="{{ theirTri }}" style="width:22px;height:22px;object-fit:contain"></sc-if><sc-if value="{{ theirNoLogo }}"><div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#00471B,#003514);display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:10px;color:#EEE1C6">{{ theirTri }}</span></div></sc-if>
+            <span class="cr-cond" style="font-weight:800;font-size:15px;color:#fff">{{ theirName }}</span>
+            <span style="color:#5a6a82;font-size:12px">▾</span>
+          </div>
+          <sc-if value="{{ teamPickerOpen }}">
+            <div style="position:absolute;top:46px;left:0;z-index:40;width:250px;max-height:340px;overflow-y:auto;background:#0d1626;border:1px solid rgba(255,255,255,.14);border-radius:11px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);padding:6px">
+              <sc-for list="{{ teamsPicker }}" as="t">
+                <div onClick="{{ t.pick }}" style="display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;background:{{ t.rowBg }}" style-hover="background:rgba(255,255,255,.06)">
+                  <sc-if value="{{ t.hasLogo }}"><img src="{{ t.logoUrl }}" alt="{{ t.tri }}" style="width:24px;height:24px;object-fit:contain;flex:0 0 24px"></sc-if><sc-if value="{{ t.noLogo }}"><div style="width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,{{ t.c1 }},{{ t.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 24px"><span class="cr-cond" style="font-weight:800;font-size:9px;color:{{ t.logoColor }}">{{ t.tri }}</span></div></sc-if>
+                  <span class="cr-cond" style="font-weight:700;font-size:14px;color:#e6ebf3;flex:1">{{ t.name }}</span>
+                  <span class="cr-cond" style="font-size:11px;color:#5a6a82;font-weight:700">{{ t.tri }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:8px">
+          <span class="cr-cond" onClick="{{ tPropor.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tPropor.color }};background:{{ tPropor.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Trocar</span>
+          <span class="cr-cond" onClick="{{ tReceb.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tReceb.color }};background:{{ tReceb.bg }};padding:7px 13px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:7px">Recebidas <sc-if value="{{ hasInbox }}"><span style="background:#F58426;color:#0a0f1a;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px">{{ inboxCount }}</span></sc-if></span>
+          <span class="cr-cond" onClick="{{ tOfer.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tOfer.color }};background:{{ tOfer.bg }};padding:7px 13px;border-radius:8px;cursor:pointer">Ofertas da IA</span>
+          <span class="cr-cond" onClick="{{ tFree.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tFree.color }};background:{{ tFree.bg }};padding:7px 13px;border-radius:8px;cursor:pointer">Free Agency</span>
+        </div>
+      </div>
+
+      <!-- TOAST FLUTUANTE (visível em qualquer aba: assinatura de FA, aceite de oferta, etc.) -->
+      <sc-if value="{{ hasToast }}">
+        <div style="position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:9999;background:linear-gradient(120deg,#111a2b,#0b1017);border:1px solid {{ tradeMsgColor }};color:{{ tradeMsgColor }};font-weight:800;font-size:13.5px;letter-spacing:.02em;padding:11px 22px;border-radius:11px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8)">{{ tradeMsg }}</div>
+      </sc-if>
+
+      <!-- BODY -->
+      <sc-if value="{{ isPropor }}">
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 380px;gap:0;overflow:hidden">
+
+        <!-- MY TEAM -->
+        <div style="display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06);overflow:hidden;background:linear-gradient(180deg,rgba(29,111,184,.07),transparent 240px)">
+          <div style="flex:0 0 auto;padding:14px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.05)">
+            <sc-if value="{{ mineHasLogo }}"><img src="{{ mineLogo }}" alt="{{ mineTri }}" style="width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ mineNoLogo }}"><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#1D6FB8,#0d4a80);display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:16px;color:#F58426">{{ mineTri }}</span></div></sc-if>
+            <div style="display:flex;flex-direction:column;line-height:1.1">
+              <span class="cr-cond" style="font-weight:900;font-size:18px;color:#fff;text-transform:uppercase">{{ mineName }} <span style="font-size:12px;color:#7e8da0;font-weight:600">· você</span></span>
+              <span style="font-size:11px;color:#8fa0ba">{{ mineCapLabel }}<b style="color:{{ mineCapColor }}">{{ mineCapValue }}</b> · Salário: {{ mineSalary }}</span>
+            </div>
+            <span class="cr-cond" style="margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#F58426;font-weight:700">Enviando</span>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:0 4px">Jogadores</div>
+            <sc-for list="{{ mine.players }}" as="p">
+              <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:11px;cursor:pointer;background:{{ p.rowBg }};border:1px solid {{ p.rowBorder }}">
+                <div style="width:38px;height:38px;border-radius:9px;overflow:hidden;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 38px;border:1px solid rgba(255,255,255,.08)"><sc-if value="{{ p.hasFace }}"><img src="{{ p.face }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></sc-if></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:15px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:11px;color:#8fa0ba">{{ p.pos }} · {{ p.age }}a · {{ p.salary }}</span></div>
+                <span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff;background:{{ p.tierColor }};padding:1px 8px;border-radius:6px;min-width:34px;text-align:center">{{ p.ovr }}</span>
+                <span style="width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:{{ p.tglBg }};color:{{ p.tglColor }};font-weight:800;font-size:14px">{{ p.tglIcon }}</span>
+              </div>
+            </sc-for>
+            <div style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 4px 0">Picks de draft</div>
+            <sc-for list="{{ mine.picks }}" as="p">
+              <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:11px;cursor:pointer;background:{{ p.rowBg }};border:1px solid {{ p.rowBorder }}">
+                <div style="width:38px;height:38px;border-radius:9px;background:rgba(245,132,38,.12);flex:0 0 38px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5 22 9.5l-5 4.7L18.2 21 12 17.5 5.8 21 7 14.2 2 9.5 9 8.5z"/></svg></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:15px;color:#fff;text-transform:uppercase">{{ p.name }}</span><span style="font-size:11px;color:#8fa0ba">{{ p.detail }}</span></div>
+                <span style="width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:{{ p.tglBg }};color:{{ p.tglColor }};font-weight:800;font-size:14px">{{ p.tglIcon }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- THEIR TEAM -->
+        <div style="display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06);overflow:hidden;background:linear-gradient(180deg,rgba(0,71,27,.14),transparent 240px)">
+          <div style="flex:0 0 auto;padding:14px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.05)">
+            <sc-if value="{{ theirHasLogo }}"><img src="{{ theirLogo }}" alt="{{ theirTri }}" style="width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ theirNoLogo }}"><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#00471B,#003514);display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:16px;color:#EEE1C6">{{ theirTri }}</span></div></sc-if>
+            <div style="display:flex;flex-direction:column;line-height:1.1">
+              <span class="cr-cond" style="font-weight:900;font-size:18px;color:#fff;text-transform:uppercase">{{ theirName }} <span style="font-size:12px;color:#7e8da0;font-weight:600">· CPU</span></span>
+              <span style="font-size:11px;color:#8fa0ba">{{ theirCapLabel }}Salário: {{ theirSalary }}</span>
+            </div>
+            <span class="cr-cond" style="margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#22c55e;font-weight:700">Recebendo</span>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:0 4px">Jogadores</div>
+            <sc-for list="{{ theirs.players }}" as="p">
+              <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:11px;cursor:pointer;background:{{ p.rowBg }};border:1px solid {{ p.rowBorder }}">
+                <div style="width:38px;height:38px;border-radius:9px;overflow:hidden;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 38px;border:1px solid rgba(255,255,255,.08)"><sc-if value="{{ p.hasFace }}"><img src="{{ p.face }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></sc-if></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:15px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:11px;color:#8fa0ba">{{ p.pos }} · {{ p.age }}a · {{ p.salary }}</span></div>
+                <span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff;background:{{ p.tierColor }};padding:1px 8px;border-radius:6px;min-width:34px;text-align:center">{{ p.ovr }}</span>
+                <span style="width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:{{ p.tglBg }};color:{{ p.tglColor }};font-weight:800;font-size:14px">{{ p.tglIcon }}</span>
+              </div>
+            </sc-for>
+            <div style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 4px 0">Picks de draft</div>
+            <sc-for list="{{ theirs.picks }}" as="p">
+              <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:11px;cursor:pointer;background:{{ p.rowBg }};border:1px solid {{ p.rowBorder }}">
+                <div style="width:38px;height:38px;border-radius:9px;background:rgba(245,132,38,.12);flex:0 0 38px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5 22 9.5l-5 4.7L18.2 21 12 17.5 5.8 21 7 14.2 2 9.5 9 8.5z"/></svg></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:15px;color:#fff;text-transform:uppercase">{{ p.name }}</span><span style="font-size:11px;color:#8fa0ba">{{ p.detail }}</span></div>
+                <span style="width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:{{ p.tglBg }};color:{{ p.tglColor }};font-weight:800;font-size:14px">{{ p.tglIcon }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- EVALUATION -->
+        <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);overflow-y:auto">
+          <div style="padding:16px 18px 12px;border-bottom:1px solid rgba(255,255,255,.06)">
+            <span class="cr-cond" style="font-weight:900;font-size:17px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Avaliação da troca</span>
+          </div>
+
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:14px">
+            <!-- salary matching -->
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba">Casamento salarial</span>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:#c9d3e2">Você envia</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#F58426">{{ salaryOut }}</span></div>
+                <div style="height:8px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden"><div style="width:{{ outPct }};height:100%;background:linear-gradient(90deg,#F58426,#e0680f);border-radius:5px"></div></div>
+                <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:#c9d3e2">Você recebe</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#22c55e">{{ salaryIn }}</span></div>
+                <div style="height:8px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden"><div style="width:{{ inPct }};height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:5px"></div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:{{ matchBg }};border:1px solid {{ matchBorder }}">
+                <span style="font-size:13px">{{ matchIcon }}</span>
+                <span style="font-size:12px;color:{{ matchColor }};font-weight:600">{{ matchText }}</span>
+              </div>
+            </div>
+
+            <!-- approval meter -->
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba">{{ approvalHeader }}</span>
+              <div style="display:flex;align-items:baseline;gap:8px"><span class="cr-cond" style="font-weight:900;font-size:38px;color:{{ approvalColor }};line-height:1">{{ approvalPct }}</span><span class="cr-cond" style="font-weight:800;font-size:16px;color:{{ approvalColor }};text-transform:uppercase">{{ approvalLabel }}</span></div>
+              <div style="height:12px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden;position:relative"><div style="width:{{ approvalWidth }};height:100%;background:{{ approvalBar }};border-radius:7px"></div><div style="position:absolute;left:70%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)"></div></div>
+              <span style="font-size:11.5px;color:#8fa0ba;line-height:1.4">{{ approvalReason }}</span>
+            </div>
+
+            <!-- AI note -->
+            <div style="display:flex;gap:10px;padding:11px 12px;border-radius:11px;background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.28)">
+              <span style="width:26px;height:26px;border-radius:7px;background:rgba(139,92,246,.3);display:flex;align-items:center;justify-content:center;flex:0 0 26px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#c4b5fd">Scout da IA</span><span style="font-size:12px;color:#d8dde6;line-height:1.4">{{ aiNote }}</span></div>
+            </div>
+
+            <!-- actions -->
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:2px">
+              <div style="text-align:center;min-height:16px;font-size:12.5px;font-weight:700;color:{{ tradeMsgColor }}">{{ tradeMsg }}</div>
+              <div onClick="{{ propose }}" style="text-align:center;cursor:pointer;font-family:'Saira Condensed',sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.04em;color:{{ proposeColor }};background:{{ proposeBg }};padding:13px;border-radius:11px;box-shadow:{{ proposeShadow }}">{{ proposeLabel }}</div>
+              <div style="display:flex;gap:9px">
+                <div onClick="{{ counter }}" style="flex:1;text-align:center;cursor:pointer;font-weight:700;font-size:12.5px;color:#c9d3e2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:10px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em" style-hover="border-color:rgba(139,92,246,.5)">{{ counterLabel }}</div>
+                <div onClick="{{ clear }}" style="flex:0 0 auto;text-align:center;cursor:pointer;font-weight:700;font-size:12.5px;color:#f87171;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);padding:10px 16px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em" style-hover="background:rgba(248,113,113,.15)">Limpar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- RECEBIDAS -->
+      <sc-if value="{{ isRecebidas }}">
+      <div style="flex:1;min-height:0;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px">
+        <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Propostas recebidas · {{ inboxCount }} pendentes</span>
+        <sc-for list="{{ inbox }}" as="o">
+          <div style="flex:0 0 auto;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(120deg,#0f1826,#0b111c)">
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.05)">
+              <sc-if value="{{ o.hasLogo }}"><img src="{{ o.logoUrl }}" alt="{{ o.tri }}" style="width:40px;height:40px;object-fit:contain;flex:0 0 40px;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 0 1px rgba(255,255,255,.5))"></sc-if><sc-if value="{{ o.noLogo }}"><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,{{ o.c1 }},{{ o.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 40px"><span class="cr-cond" style="font-weight:900;font-size:14px;color:{{ o.logoColor }}">{{ o.tri }}</span></div></sc-if>
+              <div style="display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:17px;color:#fff;text-transform:uppercase">{{ o.from }} · {{ o.team }}</span><span style="font-size:11.5px;color:#8fa0ba">{{ o.age }}</span></div>
+              <span class="cr-cond" style="margin-left:auto;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:{{ o.apprColor }};border:1px solid {{ o.apprColor }};padding:4px 11px;border-radius:999px">{{ o.appr }}</span>
+            </div>
+            <div style="display:flex;align-items:stretch;padding:16px 18px;gap:16px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase">Você recebe</span><span class="cr-cond" style="font-weight:800;font-size:18px;color:#22c55e">{{ o.give }}</span></div>
+              <div style="display:flex;align-items:center;color:#4a5870"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase">Você envia</span><span class="cr-cond" style="font-weight:800;font-size:18px;color:#F58426">{{ o.get }}</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015)">
+              <span style="font-size:12px;color:#9fb0c6;flex:1">{{ o.note }}</span>
+              <span onClick="{{ o.counter }}" class="cr-cond" style="font-weight:700;font-size:12.5px;color:#c9d3e2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:8px 15px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer" style-hover="border-color:rgba(139,92,246,.5)">Contrapropor</span>
+              <span onClick="{{ o.reject }}" class="cr-cond" style="font-weight:700;font-size:12.5px;color:#f87171;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);padding:8px 15px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer" style-hover="background:rgba(248,113,113,.15)">Recusar</span>
+              <span onClick="{{ o.accept }}" class="cr-cond" style="font-weight:800;font-size:12.5px;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:8px 18px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;box-shadow:0 8px 20px -10px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">Aceitar</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <!-- OFERTAS DA IA -->
+      <sc-if value="{{ isOfertas }}">
+      <div style="flex:1;min-height:0;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Ofertas sugeridas pela IA</span>
+          <span style="font-size:11.5px;color:#7e8da0">geradas a partir das necessidades do seu elenco</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <sc-for list="{{ aiOffers }}" as="o">
+          <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(139,92,246,.22);background:linear-gradient(140deg,#131024,#0b111c)">
+            <div style="display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.05)">
+              <sc-if value="{{ o.hasLogo }}"><img src="{{ o.logoUrl }}" alt="{{ o.tri }}" style="width:36px;height:36px;object-fit:contain;flex:0 0 36px;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 0 1px rgba(255,255,255,.5))"></sc-if><sc-if value="{{ o.noLogo }}"><div style="width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,{{ o.c1 }},{{ o.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 36px"><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ o.logoColor }}">{{ o.tri }}</span></div></sc-if>
+              <span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;text-transform:uppercase">{{ o.team }}</span>
+              <span class="cr-cond" style="margin-left:auto;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:{{ o.fitColor }};border:1px solid {{ o.fitColor }};padding:3px 9px;border-radius:999px">{{ o.fit }}</span>
+            </div>
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;gap:12px">
+                <div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.12em;text-transform:uppercase">Recebe</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#22c55e">{{ o.get }}</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.12em;text-transform:uppercase">Envia</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#F58426">{{ o.give }}</span></div>
+              </div>
+              <span style="font-size:11.5px;color:#9fb0c6;line-height:1.4">{{ o.note }}</span>
+              <div style="display:flex;gap:8px">
+                <span onClick="{{ o.accept }}" class="cr-cond" style="font-weight:800;font-size:12px;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:7px 18px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;box-shadow:0 8px 20px -10px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">Aceitar troca</span>
+                <span onClick="{{ o.counter }}" class="cr-cond" style="font-weight:700;font-size:12px;color:#c9d3e2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:7px 16px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer" style-hover="border-color:rgba(139,92,246,.5)">Contrapropor</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- FREE AGENCY -->
+      <sc-if value="{{ isFree }}">
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden">
+        <div style="flex:0 0 auto;display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(90deg,rgba(34,197,94,.08),transparent)">
+          <span class="cr-cond" style="font-weight:900;font-size:18px;color:#fff;text-transform:uppercase">Free Agents disponíveis</span>
+          <div style="display:flex;gap:8px">
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#0a0f1a;background:#F58426;padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">Todos</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Armadores</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Alas</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Pivôs</span>
+          </div>
+          <span style="margin-left:auto;font-size:12px;color:#8fa0ba">Espaço salarial: <b style="color:{{ mineCapColor }}">{{ mineCapValue }}</b> · Vagas no elenco: <b style="color:#c9d3e2">{{ rosterSpots }}</b></span>
+        </div>
+        <div style="flex:0 0 32px;display:flex;align-items:center;padding:0 24px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.06);font-size:10px;color:#5a6a82;letter-spacing:.1em;text-transform:uppercase">
+          <span style="flex:1">Jogador</span><span style="width:60px;text-align:center">OVR</span><span style="width:52px;text-align:center">Idade</span><span style="width:96px;text-align:right">Pedido</span><span style="width:96px;text-align:center">Exige</span><span style="width:150px;text-align:center">Interesse em vir</span><span style="width:104px"></span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:8px 14px;display:flex;flex-direction:column;gap:7px">
+          <sc-for list="{{ freeAgents }}" as="f">
+            <div style="display:flex;align-items:center;padding:8px 10px;border-radius:11px;background:linear-gradient(180deg,#111a2b,#0c1320);border:1px solid rgba(255,255,255,.06)" style-hover="border-color:rgba(34,197,94,.35)">
+              <div style="flex:1;display:flex;align-items:center;gap:11px;min-width:0">
+                <div style="width:40px;height:40px;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 40px;border:1px solid rgba(255,255,255,.08)"><sc-if value="{{ f.hasFace }}"><img src="{{ f.face }}" alt="{{ f.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></sc-if></div>
+                <div style="display:flex;flex-direction:column;line-height:1.15;min-width:0"><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.name }}</span><span style="font-size:11px;color:#8fa0ba">{{ f.pos }} · agente livre</span></div>
+              </div>
+              <div style="width:60px;display:flex;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;background:{{ f.tierColor }};padding:1px 8px;border-radius:6px;min-width:34px;text-align:center">{{ f.ovr }}</span></div>
+              <span class="cr-cond" style="width:52px;text-align:center;font-weight:700;font-size:14px;color:#c9d3e2">{{ f.age }}</span>
+              <div style="width:96px;text-align:right;line-height:1.1"><span class="cr-cond" style="font-weight:800;font-size:14px;color:#F58426">{{ f.ask }}</span><span style="display:block;font-size:10.5px;color:#7e8da0">{{ f.years }}</span></div>
+              <div style="width:96px;display:flex;justify-content:center"><span class="cr-cond" style="font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:{{ f.dmdColor }};border:1px solid {{ f.dmdColor }};padding:3px 9px;border-radius:999px">{{ f.dmd }}</span></div>
+              <div style="width:150px;display:flex;align-items:center;gap:9px;padding:0 8px"><div style="flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ f.interestPct }};height:100%;background:{{ f.interestBar }};border-radius:4px"></div></div><span class="cr-cond" style="font-weight:800;font-size:13px;color:{{ f.interestColor }};width:34px;text-align:right">{{ f.interestPct }}</span></div>
+              <div style="width:104px;display:flex;justify-content:flex-end"><span onClick="{{ f.sign }}" class="cr-cond" style="font-weight:800;font-size:12px;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:7px 15px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 18px -10px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">Contratar</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"mine": {"tid": 0, "tri": "BOS", "name": "Celtics", "region": "Boston", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "colors": ["#007A33", "#BA9653", "#000000"], "salary": "$236.7M", "capSpace": "$86.7M", "overCap": true, "players": [{"id": "p708", "name": "J. Tatum", "pos": "SF/PF", "age": 29, "ovr": 94, "sal": 64.95, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png"}, {"id": "p776", "name": "D. White", "pos": "PG/SG", "age": 33, "ovr": 91, "sal": 32.6, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628401.png"}, {"id": "p607", "name": "N. Queta", "pos": "C", "age": 28, "ovr": 86, "sal": 14, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629674.png"}, {"id": "p260", "name": "P. George", "pos": "SG/SF", "age": 37, "ovr": 85, "sal": 55.36, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202331.png"}, {"id": "p302", "name": "S. Hauser", "pos": "SF/PF", "age": 30, "ovr": 85, "sal": 11.65, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630573.png"}, {"id": "p601", "name": "P. Pritchard", "pos": "PG/SG", "age": 29, "ovr": 84, "sal": 8.04, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630202.png"}, {"id": "p257", "name": "L. Garza", "pos": "C", "age": 29, "ovr": 82, "sal": 2.8, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630568.png"}, {"id": "p631", "name": "M. Robinson", "pos": "C", "age": 29, "ovr": 82, "sal": 15.8, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629011.png"}, {"id": "p759", "name": "J. Walsh", "pos": "SF/PF", "age": 23, "ovr": 80, "sal": 5, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641775.png"}, {"id": "p654", "name": "B. Scheierman", "pos": "SG", "age": 27, "ovr": 79, "sal": 4.95, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631248.png"}, {"id": "p139", "name": "M. Conley", "pos": "PG", "age": 40, "ovr": 74, "sal": 2.45, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201144.png"}, {"id": "p271", "name": "H. González", "pos": "SG/SF", "age": 21, "ovr": 73, "sal": 5.53, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642864.png"}, {"id": "p781", "name": "A. Williams", "pos": "PF/C", "age": 25, "ovr": 70, "sal": 2.19, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642873.png"}, {"id": "p296", "name": "R. Harper Jr.", "pos": "SF/PF", "age": 27, "ovr": 69, "sal": 3.43, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631199.png"}, {"id": "p509", "name": "D. Mitchell", "pos": "SF", "age": 24, "ovr": 69, "sal": 2.05, "faceUrl": "/img/blank-face.png"}, {"id": "p117", "name": "C. Cenac Jr.", "pos": "PF", "age": 20, "ovr": 63, "sal": 5.93, "faceUrl": "/img/blank-face.png"}], "picks": [{"id": "dp2", "name": "1ª rodada 2027", "detail": "BOS · próprio", "val": 82}, {"id": "dp62", "name": "1ª rodada 2028", "detail": "BOS · próprio", "val": 80}, {"id": "dp92", "name": "2ª rodada 2028", "detail": "BOS · próprio", "val": 58}, {"id": "dp107", "name": "2ª rodada 2028", "detail": "via MIL", "val": 58}]}, "theirs": {"tid": 1, "tri": "NYC", "name": "Knicks", "region": "New York", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "colors": ["#006BB6", "#F58426", "#BEC0C2"], "salary": "$237.9M", "capSpace": "$88.0M", "overCap": true, "players": [{"id": "p19", "name": "O. Anunoby", "pos": "SF/PF", "age": 30, "ovr": 91, "sal": 45.43, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628384.png"}, {"id": "p91", "name": "J. Brunson", "pos": "PG/SG", "age": 31, "ovr": 91, "sal": 40.54, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628973.png"}, {"id": "p733", "name": "K. Towns", "pos": "PF/C", "age": 32, "ovr": 91, "sal": 59.05, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626157.png"}, {"id": "p77", "name": "M. Bridges", "pos": "SG/SF", "age": 31, "ovr": 91, "sal": 37.5, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628969.png"}, {"id": "p300", "name": "J. Hart", "pos": "SG/SF", "age": 32, "ovr": 88, "sal": 21.65, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628404.png"}, {"id": "p478", "name": "M. McBride", "pos": "PG/SG", "age": 27, "ovr": 87, "sal": 3.96, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630540.png"}, {"id": "p662", "name": "L. Shamet", "pos": "SG", "age": 30, "ovr": 81, "sal": 6, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629013.png"}, {"id": "p11", "name": "J. Alvarado", "pos": "PG", "age": 29, "ovr": 80, "sal": 4.86, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630631.png"}, {"id": "p128", "name": "J. Clarkson", "pos": "PG/SG", "age": 35, "ovr": 78, "sal": 2.45, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203903.png"}, {"id": "p211", "name": "A. Drummond", "pos": "C", "age": 34, "ovr": 75, "sal": 2.45, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203083.png"}, {"id": "p413", "name": "T. Kolek", "pos": "PG", "age": 26, "ovr": 73, "sal": 2.39, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642278.png"}, {"id": "p157", "name": "P. Dadiet", "pos": "SG", "age": 22, "ovr": 69, "sal": 5.37, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642359.png"}, {"id": "p171", "name": "M. Diawara", "pos": "SF", "age": 22, "ovr": 69, "sal": 2.5, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642885.png"}, {"id": "p544", "name": "T. Nickel", "pos": "SF/PF", "age": 24, "ovr": 63, "sal": 1.7, "faceUrl": "/img/blank-face.png"}, {"id": "p397", "name": "J. Kayil", "pos": "PG", "age": 21, "ovr": 61, "sal": 2.1, "faceUrl": "/img/blank-face.png"}], "picks": [{"id": "dp41", "name": "2ª rodada 2027", "detail": "via HOU", "val": 60}, {"id": "dp42", "name": "2ª rodada 2027", "detail": "via IND", "val": 60}, {"id": "dp50", "name": "2ª rodada 2027", "detail": "NYC · próprio", "val": 60}, {"id": "dp60", "name": "2ª rodada 2027", "detail": "via WAS", "val": 60}]}, "teamsList": [{"tid": 6, "tri": "PHI", "name": "76ers", "region": "Philadelphia", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "colors": ["#006BB6", "#ED174C", "#002B5C"]}, {"tid": 12, "tri": "MIL", "name": "Bucks", "region": "Milwaukee", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "colors": ["#00471B", "#EEE1C6", "#0077C0"]}, {"tid": 9, "tri": "CHI", "name": "Bulls", "region": "Chicago", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "colors": ["#CE1141", "#000000", "#FFFFFF"]}, {"tid": 15, "tri": "CLE", "name": "Cavaliers", "region": "Cleveland", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "colors": ["#860038", "#041E42", "#FDBB30"]}, {"tid": 14, "tri": "LAC", "name": "Clippers", "region": "Los Angeles", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "colors": ["#C8102E", "#1D428A", "#BEC0C2"]}, {"tid": 28, "tri": "MEM", "name": "Grizzlies", "region": "Memphis", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "colors": ["#5D76A9", "#12173F", "#F5B112"]}, {"tid": 7, "tri": "ATL", "name": "Hawks", "region": "Atlanta", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "colors": ["#E03A3E", "#C1D32F", "#26282A"]}, {"tid": 24, "tri": "MIA", "name": "Heat", "region": "Miami", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "colors": ["#98002E", "#F9A01B", "#000000"]}, {"tid": 29, "tri": "CHA", "name": "Hornets", "region": "Charlotte", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "colors": ["#1D1160", "#00788C", "#A1A1A4"]}, {"tid": 17, "tri": "UTA", "name": "Jazz", "region": "Utah", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "colors": ["#002B5C", "#00471B", "#F9A01B"]}, {"tid": 3, "tri": "SAC", "name": "Kings", "region": "Sacramento", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png", "colors": ["#5A2D81", "#63727A", "#000000"]}, {"tid": 1, "tri": "NYC", "name": "Knicks", "region": "New York", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "colors": ["#006BB6", "#F58426", "#BEC0C2"]}, {"tid": 4, "tri": "LAL", "name": "Lakers", "region": "Los Angeles", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "colors": ["#552583", "#FDB927", "#000000"]}, {"tid": 25, "tri": "ORL", "name": "Magic", "region": "Orlando", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "colors": ["#0077C0", "#C4CED4", "#000000"]}, {"tid": 22, "tri": "DAL", "name": "Mavericks", "region": "Dallas", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png", "colors": ["#00538C", "#002B5E", "#B8C4CA"]}, {"tid": 18, "tri": "BKN", "name": "Nets", "region": "Brooklyn", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "colors": ["#000000", "#FFFFFF", "#707271"]}, {"tid": 20, "tri": "DEN", "name": "Nuggets", "region": "Denver", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "colors": ["#0E2240", "#FEC524", "#8B2131"]}, {"tid": 21, "tri": "IND", "name": "Pacers", "region": "Indiana", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "colors": ["#002D62", "#FDBB30", "#BEC0C2"]}, {"tid": 23, "tri": "NOL", "name": "Pelicans", "region": "New Orleans", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "colors": ["#0C2340", "#C8102E", "#85714D"]}, {"tid": 5, "tri": "DET", "name": "Pistons", "region": "Detroit", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "colors": ["#C8102E", "#1D42BA", "#BEC0C2"]}, {"tid": 27, "tri": "TOR", "name": "Raptors", "region": "Toronto", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "colors": ["#CE1141", "#000000", "#A1A1A4"]}, {"tid": 11, "tri": "HOU", "name": "Rockets", "region": "Houston", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "colors": ["#CE1141", "#000000", "#C4CED4"]}, {"tid": 19, "tri": "SA", "name": "Spurs", "region": "San Antonio", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "colors": ["#C4CED4", "#000000", "#FFFFFF"]}, {"tid": 13, "tri": "PHO", "name": "Suns", "region": "Phoenix", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "colors": ["#1D1160", "#E56020", "#000000"]}, {"tid": 10, "tri": "OKC", "name": "Thunder", "region": "Oklahoma City", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "colors": ["#007AC1", "#EF3B24", "#002D62"]}, {"tid": 26, "tri": "MIN", "name": "Timberwolves", "region": "Minnesota", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "colors": ["#0C2340", "#236192", "#78BE20"]}, {"tid": 16, "tri": "POR", "name": "Trail Blazers", "region": "Portland", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "colors": ["#E03A3E", "#000000", "#FFFFFF"]}, {"tid": 2, "tri": "GS", "name": "Warriors", "region": "Golden State", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "colors": ["#1D428A", "#FFC72C", "#000000"]}, {"tid": 8, "tri": "WAS", "name": "Wizards", "region": "Washington", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "colors": ["#002B5C", "#E31837", "#C4CED4"]}], "freeAgents": [{"id": "fa217", "name": "Jalen Duren", "pos": "C", "age": 24, "ovr": 84, "ask": "$3.9M", "years": "1a", "dmd": "Titular", "interest": 83, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631105.png"}, {"id": "fa714", "name": "Cam Thomas", "pos": "SG", "age": 26, "ovr": 79, "ask": "$2.1M", "years": "2a", "dmd": "Rotação", "interest": 85, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630560.png"}, {"id": "fa35", "name": "Dominick Barlow", "pos": "SF/PF", "age": 24, "ovr": 73, "ask": "$3.4M", "years": "1a", "dmd": "Reserva", "interest": 84, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631230.png"}, {"id": "fa82", "name": "Bruce Brown", "pos": "SG/SF", "age": 31, "ovr": 73, "ask": "$1.2M", "years": "1a", "dmd": "Reserva", "interest": 82, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628971.png"}, {"id": "fa630", "name": "Jeremiah Robinson-Earl", "pos": "PF/C", "age": 27, "ovr": 73, "ask": "$1.2M", "years": "2a", "dmd": "Reserva", "interest": 86, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630526.png"}, {"id": "fa758", "name": "Keaton Wallace", "pos": "PG", "age": 28, "ovr": 73, "ask": "$1.3M", "years": "2a", "dmd": "Reserva", "interest": 85, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630811.png"}, {"id": "fa34", "name": "Dalano Banton", "pos": "PG", "age": 28, "ovr": 71, "ask": "$1.2M", "years": "2a", "dmd": "Reserva", "interest": 85, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630625.png"}, {"id": "fa457", "name": "Kyle Mangas", "pos": "PG", "age": 28, "ovr": 71, "ask": "$1.2M", "years": "1a", "dmd": "Reserva", "interest": 85, "faceUrl": "/img/blank-face.png"}, {"id": "fa480", "name": "Mac McClung", "pos": "PG/SG", "age": 28, "ovr": 71, "ask": "$1.2M", "years": "2a", "dmd": "Reserva", "interest": 85, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630644.png"}, {"id": "fa794", "name": "Vince Williams Jr.", "pos": "PG/SG", "age": 27, "ovr": 71, "ask": "$1.2M", "years": "2a", "dmd": "Reserva", "interest": 86, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631246.png"}, {"id": "fa30", "name": "Lonzo Ball", "pos": "PG", "age": 30, "ovr": 70, "ask": "$1.2M", "years": "2a", "dmd": "Reserva", "interest": 83, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628366.png"}, {"id": "fa68", "name": "James Bouknight", "pos": "SG", "age": 27, "ovr": 70, "ask": "$1.2M", "years": "1a", "dmd": "Reserva", "interest": 86, "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630547.png"}], "seasonLabel": "Preview · 2026-27"};
+
+class Component extends DCLogic {
+  state = {
+    tab: 'propor',
+    selMine: ['ny_anunoby', 'ny_pick26'],
+    selTheirs: ['mil_kuzma', 'mil_portis'],
+    evalResult: null, proposing: false, tradeMsg: '', tradeOk: false,
+    teamPickerOpen: false, aiProposals: null, aiLoading: false,
+    inboxOffers: null,
+  };
+
+  respondOffer(id, accept) {
+    if (window.crtTradeRespond) window.crtTradeRespond(id, accept);
+    // Remove da caixa localmente (o servidor confirma via tradeResult).
+    this.setState(s => ({ inboxOffers: (s.inboxOffers || []).filter(o => o.id !== id) }));
+  }
+
+  // Contrapropor: carrega a oferta recebida no editor (aba Trocar), negociando com o GM
+  // que a enviou, com os mesmos ativos pré-selecionados — o GM ajusta e propõe de volta.
+  counterFromInbox(o) {
+    if (!o) return;
+    const selM = (o.getPids || []).map(p => 'p' + p).concat((o.getDp || []).map(d => 'dp' + d));   // o que EU cedo
+    const selT = (o.givePids || []).map(p => 'p' + p).concat((o.giveDp || []).map(d => 'dp' + d)); // o que EU recebo
+    if (window.crtMarketWith) window.crtMarketWith(o.fromTid); // recarrega o mercado com o time deles
+    this.setState(s => ({ tab: 'propor', selMine: selM, selTheirs: selT, inboxOffers: (s.inboxOffers || []).filter(x => x.id !== o.id) }));
+    this.flash('Oferta carregada — ajuste e proponha sua contraproposta.', true);
+    setTimeout(() => { if (this.evaluate) this.evaluate(); }, 900);
+  }
+
+  // Seletor "Negociar com": recarrega o Mercado com o time-alvo escolhido.
+  pickTeam(tid) {
+    this.setState({ teamPickerOpen: false, selMine: [], selTheirs: [], evalResult: null, tradeMsg: '' });
+    if (window.crtMarketWith) window.crtMarketWith(tid);
+  }
+  loadAiProposals() {
+    if (this.state.aiLoading || !window.crtAiProposals) return;
+    this.setState({ aiLoading: true });
+    window.crtAiProposals();
+  }
+  acceptAiProposal(p) {
+    if (!window.crtProposeTrade || !p) return;
+    this.setState({ tradeMsg: 'Enviando…', tradeOk: false });
+    window.crtProposeTrade({ toTid: p.aiTid, give: p.givePids || [], get: p.getPids || [], giveDp: p.giveDpids || [], getDp: p.getDpids || [] });
+  }
+  // Contrapropor a partir de uma oferta da IA: carrega o pacote no construtor (aba Trocar)
+  // negociando com a MESMA CPU, para o usuário ajustar antes de propor. Na oferta da IA,
+  // givePids = o que EU cedo / getPids = o que EU recebo (perspectiva do meu time).
+  counterAiProposal(p) {
+    if (!p) return;
+    const selM = (p.givePids || []).map(x => 'p' + x).concat((p.giveDpids || []).map(x => 'dp' + x));
+    const selT = (p.getPids || []).map(x => 'p' + x).concat((p.getDpids || []).map(x => 'dp' + x));
+    if (window.crtMarketWith) window.crtMarketWith(p.aiTid);
+    this.setState({ tab: 'propor', selMine: selM, selTheirs: selT });
+    this.flash('Oferta da IA carregada — ajuste e proponha sua contraproposta.', true);
+    setTimeout(() => { if (this.evaluate) this.evaluate(); }, 900);
+  }
+
+  toggle(side, id) {
+    const key = side === 'mine' ? 'selMine' : 'selTheirs';
+    this.setState(s => {
+      const set = s[key];
+      return { [key]: set.includes(id) ? set.filter(x => x !== id) : [...set, id], tradeMsg: '' };
+    }, () => this.evaluate());
+  }
+
+  // Ids da seleção → pids/dpids reais (player 'p123', pick 'dp45').
+  pidsOf(ids) { return (ids || []).filter(x => /^p\d+$/.test(x)).map(x => Number(x.slice(1))); }
+  dpidsOf(ids) { return (ids || []).filter(x => /^dp\d+$/.test(x)).map(x => Number(x.slice(2))); }
+
+  // Pede a avaliação REAL da troca ao servidor (medidor de aceite da CPU).
+  evaluate() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (!CRT.theirs || CRT.theirs.tid == null || !window.crtEvaluateTrade) return;
+    const selM = this.state.selMine, selT = this.state.selTheirs;
+    if (!selM.length || !selT.length) { this.setState({ evalResult: null }); return; }
+    window.crtEvaluateTrade({ toTid: CRT.theirs.tid, give: this.pidsOf(selM), get: this.pidsOf(selT), giveDp: this.dpidsOf(selM), getDp: this.dpidsOf(selT) });
+  }
+
+  componentDidMount() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    // Pré-seleciona 1 ativo de cada lado quando há dados reais (medidor preenchido).
+    if (CRT.mine && CRT.mine.players && CRT.mine.players.length && this.state.selMine.length && !CRT.mine.players.some(p => this.state.selMine.includes(p.id))) {
+      const mp = CRT.mine.players, tp = (CRT.theirs && CRT.theirs.players) || [];
+      this.setState({ selMine: mp[Math.min(3, mp.length - 1)] ? [mp[Math.min(3, mp.length - 1)].id] : [], selTheirs: tp[2] ? [tp[2].id] : [] }, () => this.evaluate());
+    }
+    if (typeof window === 'undefined') return;
+    this._crtData = () => this.forceUpdate();
+    window.addEventListener('crt:data', this._crtData);
+    window.addEventListener('crt:turn', this._crtData);
+    window.addEventListener('crt:role', this._crtData);
+    // Tique do relógio do HUD enquanto a janela está aberta e cronometrada.
+    this._tick = setInterval(() => { const t = window.__CRT_TURN; if (t && t.status === 'open' && t.pace !== 'free') this.forceUpdate(); }, 1000);
+    // Medidor real (resposta do evaluateTrade).
+    this._onEval = (e) => this.setState({ evalResult: e.detail || null });
+    window.addEventListener('crt:tradeEval', this._onEval);
+    // Resultado da proposta (CPU aceita/recusa; ou oferta enviada a um GM humano).
+    this._onResult = (e) => {
+      const d = e.detail || {};
+      this.setState({ proposing: false });
+      this.flash(d.accepted ? 'Troca aceita!' : ('Recusada: ' + (d.reason || 'a CPU não quis')), !!d.accepted);
+      if (d.accepted) { this.setState({ selMine: [], selTheirs: [], evalResult: null }); if (window.crtRefresh) setTimeout(() => window.crtRefresh(), 400); }
+    };
+    window.addEventListener('crt:tradeResult', this._onResult);
+    this._onProposed = () => { this.setState({ proposing: false }); this.flash('Oferta enviada ao outro GM.', true); };
+    window.addEventListener('crt:tradeProposed', this._onProposed);
+    // Ofertas da IA.
+    this._onAi = (e) => this.setState({ aiProposals: (e.detail && e.detail.proposals) || [], aiLoading: false });
+    window.addEventListener('crt:aiProposals', this._onAi);
+    // Contraproposta da IA: aplica o pacote sugerido na seleção e reavalia.
+    this._onCounter = (e) => {
+      const c = e.detail || {};
+      if (!c.ok && !c.givePids) { this.flash('A IA não achou uma contraproposta viável.', false); return; }
+      const selM = (c.givePids || []).map(x => 'p' + x).concat((c.giveDpids || []).map(x => 'dp' + x));
+      const selT = (c.getPids || []).map(x => 'p' + x).concat((c.getDpids || []).map(x => 'dp' + x));
+      this.setState({ selMine: selM, selTheirs: selT }, () => this.evaluate());
+      // Item 4: só diz "a CPU aceitaria" quando o gate real aceita (valid); senão é
+      // uma APROXIMAÇÃO (a CPU segura o alvo — reforce a oferta).
+      this.flash(c.valid ? 'Contraproposta pronta — a CPU aceitaria. Avalie e proponha.' : 'Aproximação aplicada — a CPU ainda segura esse alvo; reforce a oferta.', !!c.valid);
+    };
+    window.addEventListener('crt:counterOffer', this._onCounter);
+    // Item 3: resposta da consulta "o que a CPU quer" por um jogador → carrega o pacote pedido.
+    this._onAiWants = (e) => {
+      const c = e.detail || {};
+      if (!c.ok && !c.givePids) { this.flash('A CPU não indicou um pacote por esse jogador.', false); return; }
+      const selM = (c.givePids || []).map(x => 'p' + x).concat((c.giveDpids || []).map(x => 'dp' + x));
+      const selT = (c.getPids || []).map(x => 'p' + x).concat((c.getDpids || []).map(x => 'dp' + x));
+      this.setState({ tab: 'propor', selMine: selM, selTheirs: selT }, () => this.evaluate());
+      this.flash('É isso que a CPU pediria por ele — ajuste e proponha.', true);
+    };
+    window.addEventListener('crt:aiWants', this._onAiWants);
+    // Assinatura de agente livre.
+    this._onSign = (e) => {
+      const d = e.detail || {};
+      this.flash(d.ok ? ((d.name || 'Jogador') + ' contratado!') : ('Não deu: ' + (d.reason || 'erro')), !!d.ok);
+      if (d.ok && window.crtRefresh) setTimeout(() => window.crtRefresh(), 400);
+    };
+    window.addEventListener('crt:signResult', this._onSign);
+    // Recebidas: uma oferta de troca de outro GM chegou.
+    this._onOffer = (e) => {
+      const o = e.detail && e.detail.offer;
+      if (!o) return;
+      this.setState(s => ({ inboxOffers: [o].concat((s.inboxOffers || []).filter(x => x.id !== o.id)) }));
+    };
+    window.addEventListener('crt:tradeOffer', this._onOffer);
+    // Recebidas: lista completa de ofertas pendentes (busca ao carregar + sobrevive a reload).
+    this._onOffers = (e) => {
+      const list = (e.detail && e.detail.offers) || [];
+      this.setState({ inboxOffers: list });
+    };
+    window.addEventListener('crt:offers', this._onOffers);
+    if (window.crtGetOffers) setTimeout(() => window.crtGetOffers(), 600);
+  }
+  // Toast: mensagens de progresso terminam com "…" e ficam; terminais somem após 3,5s.
+  flash(msg, ok) {
+    clearTimeout(this._toastT);
+    this.setState({ tradeMsg: msg, tradeOk: !!ok });
+    if (msg && !/…$/.test(msg)) this._toastT = setTimeout(() => this.setState({ tradeMsg: '' }), 3500);
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._toastT) clearTimeout(this._toastT);
+    if (this._tick) clearInterval(this._tick);
+    if (this._crtData) { window.removeEventListener('crt:data', this._crtData); window.removeEventListener('crt:turn', this._crtData); window.removeEventListener('crt:role', this._crtData); }
+    if (this._onEval) window.removeEventListener('crt:tradeEval', this._onEval);
+    if (this._onResult) window.removeEventListener('crt:tradeResult', this._onResult);
+    if (this._onProposed) window.removeEventListener('crt:tradeProposed', this._onProposed);
+    if (this._onAi) window.removeEventListener('crt:aiProposals', this._onAi);
+    if (this._onCounter) window.removeEventListener('crt:counterOffer', this._onCounter);
+    if (this._onAiWants) window.removeEventListener('crt:aiWants', this._onAiWants);
+    if (this._onSign) window.removeEventListener('crt:signResult', this._onSign);
+    if (this._onOffer) window.removeEventListener('crt:tradeOffer', this._onOffer);
+    if (this._onOffers) window.removeEventListener('crt:offers', this._onOffers);
+  }
+
+  // HUD de turno ao vivo (relógio + comandos do comissário), a partir de __CRT_TURN/__CRT_ROLE.
+  _hud() {
+    const lt = (typeof window !== 'undefined' && window.__CRT_TURN) || null;
+    const lr = (typeof window !== 'undefined' && window.__CRT_ROLE) || null;
+    const fmt = (x) => { x = Math.max(0, Math.round(x)); const m = Math.floor(x / 60), r = x % 60; return m + ':' + (r < 10 ? '0' : '') + r; };
+    const DURS = [30, 60, 90, 120]; const LBL = { 30: '30s', 60: '60s', 90: '90s', 120: '2min' };
+    const isComm = !!(lr && lr.commissioner);
+    const setPace = (p) => { if (window.crtSetPace) window.crtSetPace(p); };
+    const advance = () => { if (window.crtAdvance) window.crtAdvance(); };
+    const ST = { open: 'Aberto', simulating: 'Simulando', watching: 'Assistindo', locked: 'Trancado', done: '—' };
+    if (!lt) {
+      return {
+        hudClock: '—', hudPct: 0, hudTurnLabel: 'Turno —', hudSub: 'Aguardando turno',
+        isCommissioner: isComm, hudIsTimed: true, hudPaceLabel: '⏱ Cronometrado', hudDurLabel: '30s',
+        hudTogglePace: () => setPace('free'), hudCycleDur: () => { if (window.crtSetDuration) window.crtSetDuration(60); }, hudAdvance: advance,
+        hasOnline: false, onlineCount: 0,
+      };
+    }
+    const open = lt.status === 'open', free = lt.pace === 'free';
+    let secs = 0, pct = 0;
+    if (open && lt.deadline && !free) { secs = Math.max(0, (lt.deadline - Date.now()) / 1000); const total = (lt.turnMs || 30000) / 1000; pct = Math.max(0, Math.min(100, secs / total * 100)); }
+    else if (free && open) pct = 100;
+    const durSecs = Math.round((lt.turnMs || 30000) / 1000);
+    const nextDur = DURS[(DURS.indexOf(durSecs) + 1) % DURS.length] || 30;
+    const clients = lt.clients || 0;
+    return {
+      hudClock: (open && !free && lt.deadline) ? fmt(secs) : (free ? '∞' : '—'),
+      hudPct: Math.round(pct),
+      hudTurnLabel: 'Turno ' + (lt.turn != null ? lt.turn : '—') + ' · ' + (ST[lt.status] || lt.status),
+      hudSub: open ? (free ? 'Aguardando o Comissário' : 'Faça suas jogadas') : (lt.status === 'simulating' ? 'Simulando a rodada…' : lt.status === 'watching' ? 'Assistindo aos jogos…' : 'Intervalo'),
+      isCommissioner: isComm, hudIsTimed: !free,
+      hudPaceLabel: free ? '∞ Livre' : '⏱ Cronometrado',
+      hudDurLabel: LBL[durSecs] || (durSecs + 's'),
+      hudTogglePace: () => setPace(free ? 'timed' : 'free'),
+      hudCycleDur: () => { if (window.crtSetDuration) window.crtSetDuration(nextDur); },
+      hudAdvance: advance,
+      hasOnline: clients > 0, onlineCount: clients,
+    };
+  }
+
+  renderVals() {
+    const T90 = '#7c3aed', T80 = '#2563eb', T70 = '#0891b2', T60 = '#334155';
+    const tierOf = o => o >= 90 ? T90 : o >= 80 ? T80 : o >= 70 ? T70 : T60;
+    const money = n => '$' + n.toFixed(1) + 'M';
+
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    const hasReal = !!(CRT.mine && Array.isArray(CRT.mine.players) && CRT.mine.players.length);
+
+    const minePlayers = hasReal ? CRT.mine.players : [
+      { id: 'ny_brunson', name: 'J. Brunson', pos: 'PG', age: 27, ovr: 94, sal: 24.9 },
+      { id: 'ny_towns', name: 'KA Towns', pos: 'C', age: 30, ovr: 90, sal: 49.2 },
+      { id: 'ny_bridges', name: 'M. Bridges', pos: 'SG', age: 29, ovr: 85, sal: 23.3 },
+      { id: 'ny_anunoby', name: 'OG Anunoby', pos: 'SF', age: 28, ovr: 84, sal: 36.6 },
+      { id: 'ny_hart', name: 'J. Hart', pos: 'PF', age: 30, ovr: 80, sal: 19.5 },
+      { id: 'ny_robinson', name: 'M. Robinson', pos: 'C', age: 27, ovr: 78, sal: 13.0 },
+      { id: 'ny_mcbride', name: 'D. McBride', pos: 'PG', age: 25, ovr: 76, sal: 4.3 },
+      { id: 'ny_achiuwa', name: 'P. Achiuwa', pos: 'PF', age: 26, ovr: 72, sal: 6.0 },
+    ];
+    const minePicks = hasReal ? CRT.mine.picks : [
+      { id: 'ny_pick26', name: '1ª rodada 2026', detail: 'NYK · próprio · desprotegido', val: 78 },
+      { id: 'ny_pick31', name: '1ª rodada 2031', detail: 'NYK · próprio', val: 74 },
+      { id: 'ny_pick28b', name: '2ª rodada 2028', detail: 'via DAL', val: 60 },
+    ];
+    const theirPlayers = hasReal ? CRT.theirs.players : [
+      { id: 'mil_giannis', name: 'G. Antetokounmpo', pos: 'PF', age: 30, ovr: 96, sal: 48.8 },
+      { id: 'mil_lillard', name: 'D. Lillard', pos: 'PG', age: 34, ovr: 89, sal: 48.8 },
+      { id: 'mil_portis', name: 'B. Portis', pos: 'PF', age: 29, ovr: 79, sal: 13.4 },
+      { id: 'mil_lopez', name: 'B. Lopez', pos: 'C', age: 37, ovr: 78, sal: 12.5 },
+      { id: 'mil_kuzma', name: 'K. Kuzma', pos: 'SF', age: 29, ovr: 78, sal: 23.0 },
+      { id: 'mil_trent', name: 'G. Trent Jr.', pos: 'SG', age: 26, ovr: 74, sal: 3.9 },
+      { id: 'mil_green', name: 'AJ Green', pos: 'SG', age: 25, ovr: 70, sal: 2.4 },
+      { id: 'mil_beau', name: 'MarJon Beauchamp', pos: 'SF', age: 24, ovr: 68, sal: 2.6 },
+    ];
+    const theirPicks = hasReal ? CRT.theirs.picks : [
+      { id: 'mil_pick27', name: '1ª rodada 2027', detail: 'MIL · prot. top-4', val: 72 },
+      { id: 'mil_pick29', name: '2ª rodada 2029', detail: 'MIL · próprio', val: 58 },
+    ];
+
+    const selM = this.state.selMine, selT = this.state.selTheirs;
+    const decorate = (side, isPick) => (a) => {
+      const sel = (side === 'mine' ? selM : selT).includes(a.id);
+      return {
+        ...a,
+        salary: isPick ? '' : money(a.sal),
+        face: a.faceUrl || '', hasFace: !!a.faceUrl,
+        tierColor: isPick ? T70 : tierOf(a.ovr),
+        rowBg: sel ? (side === 'mine' ? 'rgba(245,132,38,.14)' : 'rgba(34,197,94,.12)') : 'rgba(255,255,255,.02)',
+        rowBorder: sel ? (side === 'mine' ? 'rgba(245,132,38,.55)' : 'rgba(34,197,94,.5)') : 'rgba(255,255,255,.05)',
+        tglIcon: sel ? '✓' : '+',
+        tglBg: sel ? (side === 'mine' ? '#F58426' : '#22c55e') : 'rgba(255,255,255,.08)',
+        tglColor: sel ? '#0a0f1a' : '#8fa0ba',
+        toggle: () => this.toggle(side, a.id),
+      };
+    };
+
+    const salaryOut = minePlayers.filter(p => selM.includes(p.id)).reduce((s, p) => s + p.sal, 0);
+    const salaryIn = theirPlayers.filter(p => selT.includes(p.id)).reduce((s, p) => s + p.sal, 0);
+    const valOut = minePlayers.filter(p => selM.includes(p.id)).reduce((s, p) => s + p.ovr, 0)
+      + minePicks.filter(p => selM.includes(p.id)).reduce((s, p) => s + p.val, 0);
+    const valIn = theirPlayers.filter(p => selT.includes(p.id)).reduce((s, p) => s + p.ovr, 0)
+      + theirPicks.filter(p => selT.includes(p.id)).reduce((s, p) => s + p.val, 0);
+
+    const maxS = Math.max(salaryOut, salaryIn, 1);
+    const diff = Math.abs(salaryOut - salaryIn);
+    const salaryOk = diff <= maxS * 0.25 + 0.1;
+    const empty = selM.length === 0 || selT.length === 0;
+
+    // approval from Bucks POV: they receive valOut, give valIn
+    const theirGain = valOut - valIn;
+    let approval = Math.round(72 + theirGain * 1.15);
+    if (!salaryOk) approval -= 45;
+    approval = Math.max(3, Math.min(97, approval));
+
+    let approvalLabel, approvalColor, approvalBar, approvalReason;
+    if (empty) {
+      approval = 0; approvalLabel = 'Aguardando'; approvalColor = '#8fa0ba'; approvalBar = 'rgba(255,255,255,.2)';
+      approvalReason = 'Selecione ativos dos dois lados para avaliar a troca.';
+    } else if (approval >= 70) {
+      approvalLabel = 'Provável'; approvalColor = '#22c55e'; approvalBar = 'linear-gradient(90deg,#22c55e,#16a34a)';
+      approvalReason = 'Os Bucks veem valor positivo neste pacote e aceitariam.';
+    } else if (approval >= 45) {
+      approvalLabel = 'Incerta'; approvalColor = '#F5C542'; approvalBar = 'linear-gradient(90deg,#F5C542,#e0a516)';
+      approvalReason = 'Está perto. Um ativo extra (pick ou jovem) pode fechar o acordo.';
+    } else {
+      approvalLabel = 'Recusa provável'; approvalColor = '#f87171'; approvalBar = 'linear-gradient(90deg,#f87171,#dc2626)';
+      approvalReason = salaryOk ? 'Os Bucks perdem valor — reforce a sua oferta.' : 'Salários fora da regra do teto — ajuste os valores.';
+    }
+
+    // Medidor REAL: com dados reais, a avaliação do SERVIDOR (evaluateTrade) manda.
+    const ev = this.state.evalResult;
+    const theirNm = (CRT.theirs && CRT.theirs.name) || 'CPU';
+    if (hasReal && !empty && ev) {
+      if (!ev.valid) {
+        approval = 4; approvalLabel = 'Inválida'; approvalColor = '#f87171';
+        approvalBar = 'linear-gradient(90deg,#f87171,#dc2626)';
+        approvalReason = 'Os ativos mudaram de time — refaça a seleção.';
+      } else if (ev.warning) {
+        approval = 6; approvalLabel = 'Fora do teto'; approvalColor = '#f87171';
+        approvalBar = 'linear-gradient(90deg,#f87171,#dc2626)';
+        approvalReason = 'Regra salarial: ' + ev.warning;
+      } else if (ev.aiAccept) {
+        approval = 86; approvalLabel = 'Aceita'; approvalColor = '#22c55e';
+        approvalBar = 'linear-gradient(90deg,#22c55e,#16a34a)';
+        approvalReason = theirNm + ' aceita esta troca — boa para os dois lados.';
+      } else {
+        const dv = typeof ev.dv === 'number' ? ev.dv : 0;
+        approval = Math.max(8, Math.min(44, Math.round(44 + dv * 4)));
+        approvalLabel = 'Recusa'; approvalColor = '#f87171';
+        approvalBar = 'linear-gradient(90deg,#f87171,#dc2626)';
+        if (ev.reason === 'protege') {
+          approvalReason = theirNm + ' protege seu jovem em ascensão / estrela — só troca por retorno de calibre equivalente.';
+        } else if (ev.reason === 'fase') {
+          approvalReason = theirNm + ' está competindo agora e quer ajuda pronta (jogador), não apenas picks futuras.';
+        } else {
+          approvalReason = theirNm + ' perde valor na troca — anexe um pick ou jovem para melhorar.';
+        }
+      }
+    } else if (hasReal && !empty && !ev) {
+      approvalLabel = 'Avaliando…'; approvalColor = '#8fa0ba';
+      approvalBar = 'rgba(255,255,255,.2)'; approvalReason = 'Calculando a resposta de ' + theirNm + '…';
+    }
+
+    const tab = this.state.tab;
+    const tabStyle = k => ({
+      bg: tab === k ? '#F58426' : 'transparent',
+      color: tab === k ? '#0a0f1a' : '#9aa7bd',
+      on: () => { this.setState({ tab: k }); if (k === 'ofertas' && !this.state.aiProposals && !this.state.aiLoading) this.loadAiProposals(); if (k === 'recebidas' && window.crtGetOffers) window.crtGetOffers(); },
+    });
+
+    // ---- Recebidas (inbox) ----
+    const inbox = [
+      { id: 'in1', from: 'Rafael', team: 'Bucks', tri: 'MIL', c1: '#00471B', c2: '#003514', logoColor: '#EEE1C6',
+        give: 'B. Portis + 1ª/2027', get: 'OG Anunoby', appr: 'Justa', apprColor: '#F5C542',
+        note: 'Rafael quer profundidade nas alas antes do jogo-chave.', age: 'há 4 min' },
+      { id: 'in2', from: 'André', team: 'Raptors', tri: 'TOR', c1: '#753BBD', c2: '#4b2585', logoColor: '#fff',
+        give: 'RJ Barrett', get: 'M. Bridges + D. McBride', appr: 'A seu favor', apprColor: '#22c55e',
+        note: 'Toronto reconstruindo o backcourt — oferta generosa.', age: 'há 22 min' },
+    ];
+    // ---- Ofertas da IA ----
+    const aiOffers = [
+      { id: 'ai1', team: 'Jazz', tri: 'UTA', c1: '#002B5C', c2: '#00132b', logoColor: '#F9A01B',
+        give: 'J. Hart', get: 'C. Sexton', fit: 'Encaixe alto', fitColor: '#22c55e',
+        note: 'Utah busca energia no garrafão; libera criação de jogo para você.' },
+      { id: 'ai2', team: 'Wizards', tri: 'WAS', c1: '#002B5C', c2: '#C8102E', logoColor: '#fff',
+        give: 'M. Robinson + 2ª/2028', get: 'J. Poole', fit: 'Especulativo', fitColor: '#F5C542',
+        note: 'Reforço de pontuação no banco, mas piora a defesa.' },
+      { id: 'ai3', team: 'Pistons', tri: 'DET', c1: '#1D428A', c2: '#0e2144', logoColor: '#C8102E',
+        give: 'P. Achiuwa', get: 'I. Stewart', fit: 'Encaixe médio', fitColor: '#0ea5e9',
+        note: 'Troca de alas-pivô de perfil parecido; ajuste fino de rotação.' },
+    ];
+    // ---- Free Agency ----
+    const freeAgents = hasReal && Array.isArray(CRT.freeAgents) && CRT.freeAgents.length ? CRT.freeAgents : [
+      { id: 'fa1', name: 'Russell Westbrook', pos: 'PG', age: 37, ovr: 75, ask: '$3.4M', years: '1a', dmd: 'Titular', dmdColor: '#f87171', interest: 62 },
+      { id: 'fa2', name: 'Gary Harris', pos: 'SG', age: 31, ovr: 72, ask: '$2.9M', years: '2a', dmd: 'Rotação', dmdColor: '#F5C542', interest: 78 },
+      { id: 'fa3', name: 'Kelly Olynyk', pos: 'C', age: 34, ovr: 74, ask: '$5.1M', years: '1a', dmd: 'Reserva', dmdColor: '#22c55e', interest: 71 },
+      { id: 'fa4', name: 'Markelle Fultz', pos: 'PG', age: 28, ovr: 73, ask: '$4.0M', years: '2a', dmd: 'Rotação', dmdColor: '#F5C542', interest: 66 },
+      { id: 'fa5', name: 'Kevin Love', pos: 'PF', age: 37, ovr: 71, ask: '$3.1M', years: '1a', dmd: 'Reserva', dmdColor: '#22c55e', interest: 80 },
+      { id: 'fa6', name: 'Alex Caruso', pos: 'SG', age: 32, ovr: 79, ask: '$9.8M', years: '3a', dmd: 'Titular', dmdColor: '#f87171', interest: 41 },
+      { id: 'fa7', name: 'Bruce Brown', pos: 'SF', age: 29, ovr: 76, ask: '$6.5M', years: '2a', dmd: 'Rotação', dmdColor: '#F5C542', interest: 58 },
+      { id: 'fa8', name: 'Precious Achiuwa', pos: 'C', age: 26, ovr: 72, ask: '$4.2M', years: '2a', dmd: 'Rotação', dmdColor: '#F5C542', interest: 69 },
+    ];
+    const dmdColorOf = d => d === 'Titular' ? '#f87171' : d === 'Rotação' ? '#F5C542' : '#22c55e';
+    const faDecor = freeAgents.map(f => ({
+      ...f, tierColor: tierOf(f.ovr),
+      dmdColor: f.dmdColor || dmdColorOf(f.dmd),
+      face: f.faceUrl || '', hasFace: !!f.faceUrl,
+      interestPct: f.interest + '%',
+      interestColor: f.interest >= 70 ? '#22c55e' : f.interest >= 50 ? '#F5C542' : '#f87171',
+      interestBar: f.interest >= 70 ? 'linear-gradient(90deg,#22c55e,#16a34a)' : f.interest >= 50 ? 'linear-gradient(90deg,#F5C542,#e0a516)' : 'linear-gradient(90deg,#f87171,#dc2626)',
+      // Assinar (Free Agency): id do FA é 'fa<pid>'.
+      sign: () => {
+        if (!window.crtSignFreeAgent || !/^fa\d+$/.test(f.id)) return;
+        this.setState({ tradeMsg: 'Assinando ' + f.name + '…', tradeOk: true });
+        window.crtSignFreeAgent(Number(f.id.slice(2)));
+      },
+    }));
+
+    // ---- Seletor "Negociar com" (times reais) ----
+    const teamsList = (hasReal && Array.isArray(CRT.teamsList)) ? CRT.teamsList : [];
+    const teamByTid = {}; teamsList.forEach(t => { teamByTid[t.tid] = t; });
+    const teamsPicker = teamsList.map(t => ({
+      tid: t.tid, tri: t.tri, name: t.name,
+      logoUrl: t.logoUrl || '', hasLogo: !!t.logoUrl, noLogo: !t.logoUrl,
+      c1: (t.colors && t.colors[0]) || '#334155', c2: (t.colors && t.colors[1]) || '#1f2937', logoColor: (t.colors && t.colors[2]) || '#fff',
+      active: CRT.theirs && t.tid === CRT.theirs.tid,
+      rowBg: (CRT.theirs && t.tid === CRT.theirs.tid) ? 'rgba(245,132,38,.14)' : 'transparent',
+      pick: () => this.pickTeam(t.tid),
+    }));
+
+    // ---- Ofertas da IA (reais quando carregadas) ----
+    const nameList = (arr, dps) => {
+      const names = (arr || []).map(x => x.name || x.shortName || '').filter(Boolean);
+      // Detalha as picks (ex.: "1ª rodada 2027") em vez de só contar — o jogador precisa
+      // ver o que a IA está mandando para não aceitar às cegas.
+      const picks = (dps || []).map(d => d.name || d.desc || d.detail || '').filter(Boolean);
+      const all = names.concat(picks);
+      if (!all.length) return '—';
+      let s = all.slice(0, 4).join(' + ');
+      if (all.length > 4) s += ' +' + (all.length - 4);
+      return s;
+    };
+    const aiReal = this.state.aiProposals;
+    const aiOffersReal = (aiReal || []).map((p, i) => {
+      const t = teamByTid[p.aiTid] || {};
+      return {
+        id: 'ai' + i, team: t.name || p.aiName || 'CPU', tri: t.tri || '',
+        logoUrl: t.logoUrl || '', hasLogo: !!t.logoUrl, noLogo: !t.logoUrl,
+        c1: (t.colors && t.colors[0]) || '#7c3aed', c2: (t.colors && t.colors[1]) || '#3b1d70', logoColor: (t.colors && t.colors[2]) || '#fff',
+        get: nameList(p.get, p.getDp), give: nameList(p.give, p.giveDp),
+        fit: p.valid ? 'Favorável' : 'Especulativo', fitColor: p.valid ? '#22c55e' : '#F5C542',
+        note: 'A ' + (t.name || 'CPU') + ' toparia esta troca. Aceite ou contraproponha.',
+        accept: () => this.acceptAiProposal(p),
+        counter: () => this.counterAiProposal(p),
+      };
+    });
+
+    // ---- Recebidas (ofertas GM↔GM reais) ----
+    const inboxReal = (this.state.inboxOffers || []).map(o => {
+      const t = teamByTid[o.fromTid] || {};
+      const nm = arr => (arr || []).map(x => x.name).join(' + ') || '—';
+      return {
+        id: o.id, from: o.fromName || 'GM', team: t.name || o.fromTri || '',
+        tri: o.fromTri || t.tri || '',
+        logoUrl: t.logoUrl || '', hasLogo: !!t.logoUrl, noLogo: !t.logoUrl,
+        c1: (t.colors && t.colors[0]) || '#334155', c2: (t.colors && t.colors[1]) || '#1f2937', logoColor: (t.colors && t.colors[2]) || '#fff',
+        give: nm(o.receives), get: nm(o.gives),
+        appr: 'Nova oferta', apprColor: '#F5C542',
+        note: 'Oferta de ' + (o.fromName || 'outro GM') + ' — aceite, recuse ou contraproponha.', age: 'agora',
+        accept: () => this.respondOffer(o.id, true),
+        reject: () => this.respondOffer(o.id, false),
+        counter: () => this.counterFromInbox(o),
+      };
+    });
+
+    const M = CRT.mine || {}, TH = CRT.theirs || {};
+    const counter = () => {
+      if (TH.tid == null) return;
+      const myPids = this.pidsOf(selM), myDps = this.dpidsOf(selM);
+      const theirPids = this.pidsOf(selT);
+      // CONSULTA (Item 3): nada meu selecionado + 1 jogador da IA → "o que a CPU quer por ele?".
+      if (myPids.length === 0 && myDps.length === 0 && theirPids.length === 1 && window.crtAiWants) {
+        this.setState({ tradeMsg: 'Consultando o que a CPU pede por esse jogador…', tradeOk: true });
+        window.crtAiWants({ targetTid: TH.tid, targetPid: theirPids[0] });
+        return;
+      }
+      if (empty || !window.crtCounterOffer) return;
+      this.setState({ tradeMsg: 'Buscando contraproposta da IA…', tradeOk: true });
+      window.crtCounterOffer({ toTid: TH.tid, give: myPids, get: theirPids, giveDp: myDps, getDp: this.dpidsOf(selT) });
+    };
+    const propose = () => {
+      if (empty || this.state.proposing) return;
+      if (TH.tid == null || !window.crtProposeTrade) return;
+      this.setState({ proposing: true, tradeMsg: 'Enviando proposta…', tradeOk: false });
+      window.crtProposeTrade({ toTid: TH.tid, give: this.pidsOf(selM), get: this.pidsOf(selT), giveDp: this.dpidsOf(selM), getDp: this.dpidsOf(selT) });
+    };
+
+    // Perfil do GM logado (derivado do cliente, sem depender do servidor).
+    const email = (typeof window !== 'undefined' && window.CRTGM_EMAIL) || '';
+    const handle = email ? email.split('@')[0] : '';
+    const meInitials = handle ? handle.slice(0, 2).toUpperCase() : 'GM';
+    const meName = handle ? handle.charAt(0).toUpperCase() + handle.slice(1) : 'Gerente';
+    const meTeam = (typeof window !== 'undefined' && __CRTD && __CRTD.teamName) || M.name || '';
+    const meRole = (typeof window !== 'undefined' && window.__CRT_ROLE && window.__CRT_ROLE.commissioner) ? 'Comissário' : 'Gerente Geral';
+    const meTitle = meName + (meTeam ? ' · ' + meTeam : '') + ' · ' + meRole;
+
+    // Temporada: usa o rótulo injetado; se só houver o ano cru, formata "AAAA-AA".
+    let seasonLabel = CRT.seasonLabel || '';
+    if (!seasonLabel && CRT.season) { const y = Number(CRT.season); seasonLabel = (y - 1) + '-' + String(y).slice(2); }
+
+    // Vagas no elenco: 15 (máximo padrão) menos o tamanho real do elenco.
+    const rosterSpots = Math.max(0, 15 - minePlayers.length);
+
+    return {
+      ...this._hud(),
+      meInitials, meTitle,
+      rosterSpots,
+      approvalHeader: 'Aprovação · ' + theirNm,
+      isPropor: tab === 'propor', isRecebidas: tab === 'recebidas', isOfertas: tab === 'ofertas', isFree: tab === 'free',
+      tPropor: tabStyle('propor'), tReceb: tabStyle('recebidas'), tOfer: tabStyle('ofertas'), tFree: tabStyle('free'),
+      // Cabeçalhos dos dois times (reais).
+      mineName: M.name || 'Knicks', mineTri: M.tri || 'NY',
+      mineLogo: M.logoUrl || '', mineHasLogo: !!M.logoUrl, mineNoLogo: !M.logoUrl,
+      mineSalary: M.salary || '$171.2M',
+      mineCapLabel: M.overCap ? 'Acima do teto: ' : 'Folga do teto: ',
+      mineCapValue: M.capSpace || '$3.1M', mineCapColor: M.overCap ? '#f87171' : '#22c55e',
+      theirName: TH.name || 'Bucks', theirTri: TH.tri || 'MIL', theirRegion: TH.region || '',
+      theirLogo: TH.logoUrl || '', theirHasLogo: !!TH.logoUrl, theirNoLogo: !TH.logoUrl,
+      theirSalary: TH.salary || '$184.6M',
+      theirCapLabel: TH.overCap ? 'Acima do teto · ' : 'Folga · ',
+      theirCapValue: TH.capSpace || '$0.0M',
+      inbox: this.state.inboxOffers ? inboxReal : inbox,
+      inboxCount: (this.state.inboxOffers || []).length,
+      hasInbox: (this.state.inboxOffers || []).length > 0,
+      freeAgents: faDecor,
+      aiOffers: aiReal ? aiOffersReal : aiOffers.map(o => ({ ...o, hasLogo: false, noLogo: true })),
+      aiLoading: this.state.aiLoading,
+      aiEmpty: !!aiReal && aiOffersReal.length === 0,
+      // Seletor "Negociar com".
+      teamsPicker, teamPickerOpen: this.state.teamPickerOpen,
+      toggleTeamPicker: () => this.setState(s => ({ teamPickerOpen: !s.teamPickerOpen })),
+      counter,
+      // Rótulo dinâmico: consulta quando só há 1 alvo da IA selecionado (nada meu).
+      counterLabel: (selM.length === 0 && selT.length >= 1) ? 'O que a CPU quer?' : 'Contraproposta IA',
+      mine: { players: minePlayers.map(decorate('mine', false)), picks: minePicks.map(decorate('mine', true)) },
+      theirs: { players: theirPlayers.map(decorate('theirs', false)), picks: theirPicks.map(decorate('theirs', true)) },
+      salaryOut: money(salaryOut), salaryIn: money(salaryIn),
+      outPct: Math.round(salaryOut / maxS * 100) + '%', inPct: Math.round(salaryIn / maxS * 100) + '%',
+      matchIcon: '',
+      matchText: empty ? 'Nenhum ativo selecionado' : (salaryOk ? 'Salários compatíveis · diferença ' + money(diff) : 'Diferença ' + money(diff) + ' — fora da regra do teto'),
+      matchColor: empty ? '#8fa0ba' : (salaryOk ? '#22c55e' : '#f87171'),
+      matchBg: empty ? 'rgba(255,255,255,.03)' : (salaryOk ? 'rgba(34,197,94,.10)' : 'rgba(248,113,113,.10)'),
+      matchBorder: empty ? 'rgba(255,255,255,.08)' : (salaryOk ? 'rgba(34,197,94,.3)' : 'rgba(248,113,113,.3)'),
+      approvalPct: empty ? '—' : approval + '%',
+      approvalLabel, approvalColor, approvalBar, approvalReason,
+      approvalWidth: (empty ? 0 : approval) + '%',
+      aiNote: 'A ' + theirNm + ' valoriza rotação de pivôs e alívio do teto de luxo. Anexar uma 1ª rodada aumenta bastante a chance de aceite.',
+      propose, clear: () => this.setState({ selMine: [], selTheirs: [], evalResult: null, tradeMsg: '' }),
+      proposeLabel: this.state.proposing ? 'Enviando…' : (empty ? 'Selecione ativos' : 'Propor troca'),
+      proposeColor: empty ? '#5a6a82' : '#0a0f1a',
+      proposeBg: empty ? 'rgba(255,255,255,.05)' : 'linear-gradient(135deg,#22c55e,#16a34a)',
+      proposeShadow: empty ? 'none' : '0 12px 26px -12px rgba(34,197,94,.7)',
+      tradeMsg: this.state.tradeMsg || '',
+      tradeMsgColor: this.state.tradeOk ? '#22c55e' : '#f87171',
+      hasToast: !!this.state.tradeMsg,
+      seasonLabel,
+    };
+  }
+}
+</script>
+</body>
+</html>

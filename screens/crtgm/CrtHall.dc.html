@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- RAIL -->
+    <div style="width:84px;flex:0 0 84px;background:linear-gradient(180deg,#0c1220,#080c14);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:3">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:50px;width:auto;margin-bottom:12px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <a href="#crt-dashboard" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">INÍCIO</span>
+      </div></a>
+      <a href="#crt-elenco" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 14.4a5.5 5.5 0 0 1 3.5 5.1"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">ELENCO</span>
+      </div></a>
+      <a href="#crt-jogos" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">JOGOS</span>
+      </div></a>
+      <a href="#crt-legado" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;background:rgba(245,132,38,.14);border-left:3px solid #F58426">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0Z"/><path d="M6 5H3.5v2a3 3 0 0 0 3 3M18 5h2.5v2a3 3 0 0 1-3 3"/><path d="M9 15h6M10 20h4M12 15v5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:700;color:#F58426;letter-spacing:.06em">LEGADO</span>
+      </div></a>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;width:60px;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">AJUSTES</span>
+      </div>
+      <a href="#crt-conta" data-usernav style="text-decoration:none;display:contents"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:6px">JV</div></a>
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;position:relative">
+      <div style="height:64px;flex:0 0 64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07)">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+        <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonLabel }}</span>
+        <span class="cr-cond" style="margin-left:auto;display:flex;align-items:center;gap:7px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#F5C542"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F5C542"><path d="M6 3h12v3a6 6 0 0 1-4 5.7V15h3v3H7v-3h3v-3.3A6 6 0 0 1 6 6z"/></svg>Cerimônia de Legado</span>
+      </div>
+
+      <div style="flex:0 0 60px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,rgba(245,197,66,.12),rgba(245,197,66,.02));border-bottom:1px solid rgba(255,255,255,.06)">
+        <span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff;text-transform:uppercase;letter-spacing:.02em">Legados 2025-26</span>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:8px">
+          <span class="cr-cond" onClick="{{ tR.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tR.color }};background:{{ tR.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Aposentadorias</span>
+          <span class="cr-cond" onClick="{{ tH.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tH.color }};background:{{ tH.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Hall da Fama</span>
+        </div>
+        <span style="margin-left:auto;font-size:11.5px;color:#8fa0ba">{{ headerNote }}</span>
+      </div>
+
+      <div style="flex:1;overflow:hidden;position:relative;min-height:0">
+
+        <!-- ===== APOSENTADORIAS ===== -->
+        <sc-if value="{{ isR }}">
+        <div style="height:100%;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:16px">
+          <!-- headliner retirement -->
+          <sc-if value="{{ hasFeat }}">
+          <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(245,197,66,.35);background:linear-gradient(115deg,#1a1206 0%,#0d1526 62%);box-shadow:0 20px 50px -24px rgba(245,197,66,.35);display:flex;align-items:stretch">
+            <div style="position:absolute;inset:0;background:radial-gradient(420px 220px at 88% 0%,rgba(245,197,66,.18),transparent)"></div>
+            <div style="width:150px;flex:0 0 150px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 6px,#16223a 6px,#16223a 12px);position:relative;display:flex;align-items:flex-end;justify-content:center"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5" style="margin-bottom:10px"><path d="M6 4h12v5a6 6 0 0 1-12 0Z"/><path d="M6 5H3.2v2.2a3 3 0 0 0 3 3M18 5h2.8v2.2a3 3 0 0 1-3 3"/><path d="M9.2 15.2h5.6M12 15.2v5.2"/></svg></div>
+            <div style="position:relative;flex:1;padding:20px 24px;display:flex;flex-direction:column;gap:8px">
+              <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#F5C542">Adeus às quadras</span>
+              <span class="cr-cond" style="font-weight:900;font-size:44px;color:#fff;text-transform:uppercase;line-height:.9">{{ featName }}</span>
+              <span style="font-size:13px;color:#9fb0c6">{{ featMeta }}</span>
+              <div style="display:flex;gap:24px;margin-top:6px">
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:26px;color:#F58426">{{ featPpg }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Pts (carr.)</span></div>
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:26px;color:#fff">{{ featTitles }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Campeão</span></div>
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:26px;color:#fff">{{ featMvp }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">MVP</span></div>
+                <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:26px;color:#fff">{{ featAsg }}</span><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">All-Star</span></div>
+              </div>
+            </div>
+            <div style="width:150px;flex:0 0 150px;border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7e8da0">Último clube</span><div style="width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,{{ featC1 }},{{ featC2 }});display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:18px;color:{{ featLogo }}">{{ featTri }}</span></div><span class="cr-cond" style="font-weight:700;font-size:13px;color:#c9d3e2">{{ featTeam }}</span></div>
+          </div>
+          </sc-if>
+          <sc-if value="{{ noRet }}"><div style="padding:40px;text-align:center;color:#7e8da0;font-size:14px">Nenhuma aposentadoria registrada ainda nesta liga.</div></sc-if>
+          <!-- other retirements grid -->
+          <sc-if value="{{ hasGrid }}">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:2px;background:#8fa0ba"></span><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Outras aposentadorias</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <sc-for list="{{ retirees }}" as="r">
+              <div style="border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,#101a2b,#0b111c);display:flex;flex-direction:column">
+                <div style="display:flex;align-items:center;gap:12px;padding:13px 14px">
+                  <div style="width:48px;height:48px;border-radius:11px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 48px;border:1px solid rgba(255,255,255,.1)"></div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:18px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:11px;color:#8fa0ba;display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ r.c1 }},{{ r.c2 }});display:inline-flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ r.logo }}">{{ r.tri }}</span></span>{{ r.pos }} · {{ r.seasons }} temp.</span></div>
+                </div>
+                <div style="display:flex;border-top:1px solid rgba(255,255,255,.05)">
+                  <div style="flex:1;padding:9px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.05)"><div class="cr-cond" style="font-weight:900;font-size:18px;color:#e6ebf3">{{ r.ppg }}</div><div style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7e8da0">PPG carr.</div></div>
+                  <div style="flex:1;padding:9px 12px;text-align:center"><div class="cr-cond" style="font-weight:900;font-size:18px;color:{{ r.accentColor }}">{{ r.accolade }}</div><div style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7e8da0">{{ r.accoladeLabel }}</div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- ===== HALL DA FAMA ===== -->
+        <sc-if value="{{ isH }}">
+        <div style="height:100%;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="cr-cond" style="font-weight:900;font-size:17px;color:#F5C542;text-transform:uppercase;letter-spacing:.03em">{{ classLabel }}</span>
+            <span style="font-size:12px;color:#8fa0ba">{{ classSub }}</span>
+          </div>
+          <!-- inductee cards -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <sc-for list="{{ inductees }}" as="h">
+              <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(245,197,66,.3);background:linear-gradient(120deg,#14100a,#0c1320);display:flex;align-items:stretch">
+                <div style="position:absolute;top:0;left:0;width:32%;height:100%;background:linear-gradient(90deg,transparent,rgba(245,197,66,.18),transparent);animation:crShine 3.6s ease-in-out infinite {{ h.delay }}"></div>
+                <div style="width:120px;flex:0 0 120px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 6px,#16223a 6px,#16223a 12px);position:relative;display:flex;align-items:flex-end;justify-content:center;border-right:1px solid rgba(245,197,66,.2)"><sc-if value="{{ h.hasFace }}"><img src="{{ h.faceUrl }}" alt="{{ h.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center"></sc-if><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(245,197,66,.16))"></div><span class="cr-cond" style="position:relative;font-size:46px;font-weight:900;color:rgba(255,255,255,.13);margin-bottom:6px">{{ h.num }}</span></div>
+                <div style="position:relative;flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+                  <span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#F5C542">{{ h.tag }}</span>
+                  <span class="cr-cond" style="font-weight:900;font-size:28px;color:#fff;text-transform:uppercase;line-height:.95">{{ h.name }}</span>
+                  <span style="font-size:11.5px;color:#9fb0c6">{{ h.meta }}</span>
+                  <div style="display:flex;gap:16px;margin-top:4px">
+                    <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:20px;color:#F58426">{{ h.s1 }}</span><span style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7e8da0">{{ h.l1 }}</span></div>
+                    <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff">{{ h.s2 }}</span><span style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7e8da0">{{ h.l2 }}</span></div>
+                    <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff">{{ h.s3 }}</span><span style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7e8da0">{{ h.l3 }}</span></div>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ noInd }}"><div style="padding:26px;text-align:center;color:#7e8da0;font-size:14px">Ainda não há imortais no Hall da Fama desta liga — eles surgem após anos de carreiras lendárias.</div></sc-if>
+          <!-- all-time records (real) -->
+          <sc-if value="{{ hasRecords }}">
+          <div style="display:flex;align-items:center;gap:9px;margin-top:6px"><span style="width:9px;height:9px;border-radius:2px;background:#F5C542"></span><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Recordes históricos da NBA</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <sc-for list="{{ records }}" as="rec">
+              <div style="border-radius:13px;overflow:hidden;border:1px solid rgba(245,197,66,.22);background:linear-gradient(120deg,#14100a,#0c1320);display:flex;align-items:center;gap:11px;padding:12px 14px">
+                <div style="width:46px;height:46px;border-radius:10px;overflow:hidden;flex:0 0 46px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);position:relative"><sc-if value="{{ rec.hasFace }}"><img src="{{ rec.faceUrl }}" alt="{{ rec.holder }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center"></sc-if></div>
+                <div style="min-width:0;line-height:1.25">
+                  <div style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#F5C542;font-weight:700">{{ rec.label }}</div>
+                  <div class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ rec.holder }}</div>
+                  <div class="cr-cond" style="font-weight:900;font-size:13px;color:#F58426">{{ rec.value }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+          <!-- retired numbers -->
+          <sc-if value="{{ hasJer }}">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:2px;background:#F58426"></span><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Camisas aposentadas</span></div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+            <sc-for list="{{ jerseys }}" as="j">
+              <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,{{ j.c1 }}2e,#0b111c);display:flex;flex-direction:column;align-items:center;padding:14px 8px;gap:7px">
+                <div style="position:relative;width:58px;height:58px;border-radius:12px;background:linear-gradient(135deg,{{ j.c1 }},{{ j.c2 }});display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.16)"><span class="cr-cond" style="font-weight:900;font-size:26px;color:{{ j.logo }}">{{ j.num }}</span></div>
+                <div style="text-align:center;line-height:1.1"><div class="cr-cond" style="font-weight:800;font-size:13px;color:#e6ebf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ j.name }}</div><div style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#8fa0ba">{{ j.team }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { tab: 'ret' };
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._crt = () => this.forceUpdate();
+    window.addEventListener('crt:data', this._crt);
+  }
+  componentWillUnmount() {
+    if (this._crt && typeof window !== 'undefined') window.removeEventListener('crt:data', this._crt);
+  }
+
+  renderVals() {
+    const T = {
+      OKC: { c1: '#007AC1', c2: '#003a5e', logo: '#EF3B24' },
+      GSW: { c1: '#1D428A', c2: '#0e2144', logo: '#FFC72C' },
+      LAL: { c1: '#552583', c2: '#2a1242', logo: '#FDB927' },
+      MIA: { c1: '#98002E', c2: '#4d0017', logo: '#F9A01B' },
+      NY:  { c1: '#1D6FB8', c2: '#0d2a52', logo: '#F58426' },
+      BOS: { c1: '#007A33', c2: '#00340f', logo: '#fff' },
+      PHI: { c1: '#006BB6', c2: '#00355a', logo: '#ED174C' },
+      DAL: { c1: '#00538C', c2: '#00294a', logo: '#B8C4CA' },
+      HOU: { c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+    };
+    const retirees = [
+      { name: 'Chris Paul', tri: 'GSW', pos: 'Armador', seasons: 21, ppg: '17.6', accolade: '12×', accoladeLabel: 'All-Star', accentColor: '#F58426' },
+      { name: 'Jimmy Butler', tri: 'MIA', pos: 'Ala', seasons: 15, ppg: '18.2', accolade: '6×', accoladeLabel: 'All-Star', accentColor: '#F58426' },
+      { name: 'Kyrie Irving', tri: 'DAL', pos: 'Armador', seasons: 15, ppg: '23.0', accolade: '1×', accoladeLabel: 'Campeão', accentColor: '#F5C542' },
+      { name: 'Rudy Gobert', tri: 'BOS', pos: 'Pivô', seasons: 14, ppg: '12.4', accolade: '4×', accoladeLabel: 'DPOY', accentColor: '#0891b2' },
+      { name: 'Al Horford', tri: 'BOS', pos: 'Pivô', seasons: 19, ppg: '13.1', accolade: '1×', accoladeLabel: 'Campeão', accentColor: '#F5C542' },
+      { name: 'Klay Thompson', tri: 'DAL', pos: 'Ala-armador', seasons: 14, ppg: '19.2', accolade: '4×', accoladeLabel: 'Campeão', accentColor: '#F5C542' },
+    ].map(r => ({ ...r, c1: T[r.tri].c1, c2: T[r.tri].c2, logo: T[r.tri].logo }));
+
+    const inductees = [
+      { name: 'Dwyane Wade', num: '3', tag: 'Primeira chamada', meta: 'Ala-armador · Heat · 16 temporadas', s1: '22.0', l1: 'PPG', s2: '3×', l2: 'Campeão', s3: '13×', l3: 'All-Star', delay: '0s' },
+      { name: 'Dirk Nowitzki', num: '41', tag: 'Primeira chamada', meta: 'Ala-pivô · Mavericks · 21 temporadas', s1: '20.7', l1: 'PPG', s2: '1×', l2: 'MVP', s3: '14×', l3: 'All-Star', delay: '.6s' },
+      { name: 'Pau Gasol', num: '16', tag: 'Induzido', meta: 'Pivô · Lakers/Grizzlies · 18 temporadas', s1: '17.0', l1: 'PPG', s2: '2×', l2: 'Campeão', s3: '6×', l3: 'All-Star', delay: '1.2s' },
+      { name: 'Tony Parker', num: '9', tag: 'Induzido', meta: 'Armador · Spurs · 18 temporadas', s1: '15.5', l1: 'PPG', s2: '4×', l2: 'Campeão', s3: '6×', l3: 'All-Star', delay: '1.8s' },
+    ];
+
+    const jerseys = [
+      { num: '3', name: 'D. Wade', team: 'Heat', tri: 'MIA' },
+      { num: '41', name: 'D. Nowitzki', team: 'Mavericks', tri: 'DAL' },
+      { num: '9', name: 'T. Parker', team: 'Spurs', tri: 'OKC' },
+      { num: '35', name: 'K. Durant', team: 'Thunder', tri: 'OKC' },
+      { num: '11', name: 'K. Irving', team: 'Mavericks', tri: 'DAL' },
+      { num: '16', name: 'P. Gasol', team: 'Lakers', tri: 'LAL' },
+    ].map(j => ({ ...j, c1: T[j.tri].c1, c2: T[j.tri].c2, logo: T[j.tri].logo }));
+
+    const tab = this.state.tab;
+    const ts = k => ({ bg: tab === k ? '#F58426' : 'transparent', color: tab === k ? '#0a0f1a' : '#9aa7bd', on: () => this.setState({ tab: k }) });
+
+    const base = { tR: ts('ret'), tH: ts('hof'), isR: tab === 'ret', isH: tab === 'hof',
+      seasonLabel: (typeof window !== 'undefined' && __CRTD && __CRTD.seasonLabel) || 'Cerimônia de Legado' };
+    // Dados reais (__CRTD via WS) têm prioridade; senão, mock de preview.
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (CRT.hasData) {
+      // Item 7: a galeria usa as LENDAS reais (CRT.legends) como base; imortais DA liga
+      // (quando surgem) já vêm no começo da lista. Recordes all-time reais em CRT.records.
+      const ind = (CRT.legends && CRT.legends.length ? CRT.legends : (CRT.inductees || [])).slice(0, 10);
+      const ret = CRT.retirees || [], jer = CRT.jerseys || [], rec = CRT.records || [];
+      const f = CRT.feature || {};
+      const totalRet = (CRT.feature ? 1 : 0) + ret.length;
+      return { ...base,
+        retirees: ret, inductees: ind, jerseys: jer,
+        records: rec, hasRecords: rec.length > 0,
+        hasFeat: !!CRT.feature,
+        featName: f.name || '—', featMeta: [f.pos, (f.seasons != null ? f.seasons + ' temporadas' : '')].filter(Boolean).join(' · '),
+        featPpg: f.ppg || '0', featTitles: (f.titles || 0) + '×', featMvp: (f.mvps || 0) + '×', featAsg: (f.asg || 0) + '×',
+        featTri: f.tri || '', featTeam: f.teamName || '', featC1: f.c1 || '#334155', featC2: f.c2 || '#1f2937', featLogo: f.logo || '#fff',
+        noRet: totalRet === 0, hasGrid: ret.length > 0, noInd: ind.length === 0, hasInd: ind.length > 0, noJer: jer.length === 0, hasJer: jer.length > 0,
+        classLabel: 'Galeria dos Imortais', classSub: ind.length + (ind.length === 1 ? ' lenda' : ' lendas'),
+        headerNote: tab === 'ret'
+          ? (totalRet + (totalRet === 1 ? ' jogador aposentado' : ' jogadores aposentados'))
+          : (ind.length + (ind.length === 1 ? ' imortal' : ' imortais')),
+      };
+    }
+    return { ...base,
+      retirees, inductees, jerseys, noRet: false, hasGrid: true, noInd: false, hasInd: true, noJer: false, hasJer: true,
+      classLabel: 'Classe de 2026', classSub: '4 induzidos · votação dos GMs e veteranos',
+      hasFeat: true, featName: 'Kevin Durant', featMeta: 'SF · 19 temporadas', featPpg: '27.1',
+      featTitles: '2×', featMvp: '1×', featAsg: '15×', featTri: 'OKC', featTeam: 'Thunder',
+      featC1: '#007AC1', featC2: '#003a5e', featLogo: '#EF3B24',
+      headerNote: tab === 'ret' ? '7 jogadores penduraram as chuteiras' : 'Classe de 2026 · 4 imortais',
+    };
+  }
+}
+</script>
+</body>
+</html>

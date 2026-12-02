@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtm,.crtm *{box-sizing:border-box;margin:0;padding:0}
+  .crtm a{color:#F58426;text-decoration:none}
+  .crtm a:hover{color:#ffa155}
+  input,textarea{font-family:'Barlow',sans-serif}
+  input:focus,textarea:focus{outline:none}
+  .crtm ::placeholder{color:#5a6a82}
+  .crtm ::-webkit-scrollbar{width:0;height:0}
+  .mscroll{scrollbar-width:none}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+
+<div class="crtm" style="width:100%;max-width:560px;margin:0 auto;height:calc(100svh - var(--dock,0px));min-height:600px;overflow:hidden;background:#06090f;position:relative;font-family:'Barlow',sans-serif">
+
+    <!-- status bar -->
+    <div style="position:absolute;top:0;left:0;right:0;height:34px;z-index:30;display:none;align-items:center;justify-content:space-between;padding:0 24px;background:#0b0f18">
+      <span class="cr-cond" style="font-weight:700;font-size:13px;color:#e6ebf3;letter-spacing:.02em">9:41</span>
+      <div style="display:flex;align-items:center;gap:6px;color:#e6ebf3">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2 0 3.9.8 5.3 2.1l1.2-1.3A9.5 9.5 0 0 0 8 .3 9.5 9.5 0 0 0 1.5 3l1.2 1.3A7.5 7.5 0 0 1 8 2.2zm0 3.1c1.1 0 2.2.4 3 1.2l1.2-1.3A6 6 0 0 0 8 3.4a6 6 0 0 0-4.2 1.8L5 6.5c.8-.8 1.9-1.2 3-1.2zM8 8l1.7-1.8a2.4 2.4 0 0 0-3.4 0z"/></svg>
+        <div style="display:flex;align-items:center;gap:2px"><div style="width:22px;height:11px;border:1px solid #e6ebf3;border-radius:3px;padding:1.5px"><div style="width:70%;height:100%;background:#e6ebf3;border-radius:1px"></div></div><div style="width:1.5px;height:4px;background:#e6ebf3;border-radius:0 1px 1px 0"></div></div>
+      </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div style="position:absolute;top:34px;left:0;right:0;height:52px;z-index:25;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(11,15,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)">
+      <a href="#crt-dashboard" data-railnav style="display:flex;align-items:center;color:#9fb0c6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase">Minha Conta</span>
+    </div>
+
+    <!-- PROFILE HEADER + SUBTABS -->
+    <div style="position:absolute;top:86px;left:0;right:0;z-index:20;background:#080c14;border-bottom:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px 8px">
+        <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex:0 0 48px">{{ initials }}</div>
+        <div style="flex:1;line-height:1.25"><div class="cr-cond" style="font-weight:800;font-size:18px;color:#fff">{{ displayName }}</div><div style="font-size:11px;color:#8fa0ba">{{ profileSub }}</div></div>
+      </div>
+      <div class="mscroll" style="display:flex;gap:6px;padding:2px 14px 10px;overflow-x:auto">
+        <sc-for list="{{ subtabs }}" as="st">
+          <span class="cr-cond" onClick="{{ st.on }}" style="flex:0 0 auto;font-weight:800;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:{{ st.color }};background:{{ st.bg }};border:{{ st.border }};padding:7px 14px;border-radius:9px;cursor:pointer">{{ st.label }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- SCROLL CONTENT -->
+    <div class="mscroll" style="position:absolute;top:190px;left:0;right:0;bottom:0;overflow-y:auto;padding:14px 14px 26px;display:block">
+
+      <!-- PERFIL -->
+      <sc-if value="{{ isProfile }}">
+      <label style="display:block;margin-bottom:12px"><span class="cr-cond" style="display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Nome de exibição</span><input value="{{ displayName }}" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:13px 14px;font-size:15px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+      <label style="display:block;margin-bottom:12px"><span class="cr-cond" style="display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Usuário</span><input value="{{ userHandle }}" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:13px 14px;font-size:15px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+      <label style="display:block;margin-bottom:12px"><span class="cr-cond" style="display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">País / fuso</span><input value="Brasil · GMT-3" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:13px 14px;font-size:15px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+      <label style="display:block;margin-bottom:14px"><span class="cr-cond" style="display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Bio</span><textarea style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:13px 14px;font-size:15px;color:#e6ebf3;min-height:76px;resize:none" style-focus="border-color:#F58426">GM defensivo, apaixonado por reconstruções via draft.</textarea></label>
+      <div class="cr-cond" style="text-align:center;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:14px;border-radius:12px;cursor:pointer">Salvar alterações</div>
+      <div onClick="{{ logout }}" class="cr-cond" style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#f87171;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);padding:13px;border-radius:12px;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Sair da conta</div>
+      </sc-if>
+
+      <!-- SEGURANÇA -->
+      <sc-if value="{{ isSecurity }}">
+      <label style="display:block;margin-bottom:12px"><span class="cr-cond" style="display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">E-mail</span><input value="{{ email }}" readonly style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:13px 14px;font-size:15px;color:#e6ebf3" style-focus="border-color:#F58426"></label>
+      <div style="margin-bottom:14px;display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:11px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:13px;color:#22c55e;font-weight:600">E-mail verificado</span></div>
+      <div style="margin-bottom:14px;border-radius:13px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);padding:14px">
+        <span class="cr-cond" style="display:block;font-weight:800;font-size:14px;color:#e6ebf3;text-transform:uppercase;margin-bottom:10px">Alterar senha</span>
+        <input type="password" placeholder="Senha atual" style="width:100%;margin-bottom:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426">
+        <input type="password" placeholder="Nova senha" style="width:100%;margin-bottom:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426">
+        <div class="cr-cond" style="text-align:center;font-weight:800;font-size:13px;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:11px;border-radius:10px;cursor:pointer">Atualizar senha</div>
+      </div>
+      <div style="margin-bottom:14px;display:flex;align-items:center;gap:12px;padding:14px;border-radius:13px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07)"><div style="flex:1"><div class="cr-cond" style="font-weight:800;font-size:14px;color:#e6ebf3;text-transform:uppercase">2FA</div><div style="font-size:11.5px;color:#8fa0ba">Camada extra no login</div></div><span onClick="{{ toggle2fa }}" style="width:48px;height:27px;border-radius:14px;background:{{ fa2Track }};border:1px solid {{ fa2Border }};position:relative;cursor:pointer;flex:0 0 48px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ fa2Knob }};width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s"></span></span></div>
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:14px;color:#e6ebf3;text-transform:uppercase;margin-bottom:8px">Sessões ativas</span>
+      <sc-for list="{{ sessions }}" as="ss">
+        <div style="margin-bottom:6px;display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)"><span style="color:#8fa0ba;display:flex">{{ ss.icon }}</span><div style="flex:1;line-height:1.25"><div class="cr-cond" style="font-weight:700;font-size:13.5px;color:#e6ebf3">{{ ss.device }}</div><div style="font-size:10.5px;color:#8fa0ba">{{ ss.meta }}</div></div><sc-if value="{{ ss.current }}"><span class="cr-cond" style="font-weight:700;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:#22c55e;background:rgba(34,197,94,.12);padding:3px 8px;border-radius:6px">Atual</span></sc-if><sc-if value="{{ ss.revocable }}"><span class="cr-cond" style="font-weight:700;font-size:11px;color:#f87171;cursor:pointer">Encerrar</span></sc-if></div>
+      </sc-for>
+      </sc-if>
+
+      <!-- PREFERÊNCIAS -->
+      <sc-if value="{{ isPrefs }}">
+      <sc-for list="{{ prefs }}" as="p">
+        <div style="margin-bottom:8px;display:flex;align-items:center;gap:13px;padding:14px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)"><div style="flex:1"><div class="cr-cond" style="font-weight:700;font-size:14.5px;color:#e6ebf3">{{ p.title }}</div><div style="font-size:11.5px;color:#8fa0ba">{{ p.desc }}</div></div><span onClick="{{ p.toggle }}" style="width:46px;height:26px;border-radius:13px;background:{{ p.track }};border:1px solid {{ p.border }};position:relative;cursor:pointer;flex:0 0 46px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ p.knob }};width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s"></span></span></div>
+      </sc-for>
+      </sc-if>
+
+      <!-- PRIVACIDADE / LGPD -->
+      <sc-if value="{{ isPrivacy }}">
+      <div style="margin-bottom:14px;display:flex;align-items:center;gap:12px;padding:14px;border-radius:13px;background:linear-gradient(90deg,rgba(34,197,94,.08),transparent);border:1px solid rgba(34,197,94,.22)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 24px"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><div class="cr-cond" style="font-weight:800;font-size:14px;color:#e6ebf3">Seus dados protegidos</div><div style="font-size:11.5px;color:#8fa0ba">Você controla os consentimentos (LGPD).</div></div></div>
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:13px;color:#e6ebf3;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Consentimentos</span>
+      <sc-for list="{{ consents }}" as="c">
+        <div style="margin-bottom:6px;display:flex;align-items:flex-start;gap:12px;padding:13px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:7px"><span class="cr-cond" style="font-weight:700;font-size:14px;color:#e6ebf3">{{ c.title }}</span><sc-if value="{{ c.required }}"><span class="cr-cond" style="font-weight:700;font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;color:#F5C542;background:rgba(245,197,66,.14);padding:2px 6px;border-radius:5px">Obrigatório</span></sc-if></div><div style="font-size:11.5px;color:#8fa0ba;line-height:1.4;margin-top:3px">{{ c.desc }}</div></div><span onClick="{{ c.toggle }}" style="width:46px;height:26px;border-radius:13px;background:{{ c.track }};border:1px solid {{ c.border }};position:relative;cursor:{{ c.cursor }};flex:0 0 46px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ c.knob }};width:20px;height:20px;border-radius:50%;background:{{ c.knobBg }};transition:left .2s"></span></span></div>
+      </sc-for>
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:13px;color:#e6ebf3;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px">Seus direitos</span>
+      <sc-for list="{{ rights }}" as="r">
+        <div style="margin-bottom:6px;display:flex;align-items:center;gap:12px;padding:13px;border-radius:12px;background:rgba(255,255,255,.02);border:{{ r.border }};cursor:pointer"><div style="width:36px;height:36px;border-radius:10px;background:{{ r.iconBg }};display:flex;align-items:center;justify-content:center;flex:0 0 36px;color:{{ r.iconColor }}">{{ r.icon }}</div><div style="flex:1;min-width:0"><div class="cr-cond" style="font-weight:700;font-size:14px;color:{{ r.titleColor }}">{{ r.title }}</div><div style="font-size:11px;color:#8fa0ba">{{ r.desc }}</div></div><span style="color:{{ r.arrowColor }};font-size:16px">→</span></div>
+      </sc-for>
+      <div style="margin-top:10px;font-size:11px;color:#7e8da0;line-height:1.5">DPO: <a href="#">dpo@crtgm.online</a> · export/exclusão em até 15 dias (LGPD 13.709/2018).</div>
+      </sc-if>
+
+    </div>
+
+  </div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { tab: 'profile', fa2: false, prefs: { push: true, email: true, turnAlert: true, tradeAlert: true, sound: false }, consents: { essential: true, analytics: true, personalization: true, thirdparty: false } };
+
+  ico(paths, o) { o = o || {}; return React.createElement('svg', { width: o.s || 18, height: o.s || 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: o.sw || 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, ...paths.map((d, i) => React.createElement('path', { key: i, d }))); }
+
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._u = () => this.forceUpdate();
+    window.addEventListener('crt:role', this._u);
+    window.addEventListener('crt:data', this._u);
+    // CRTGM_EMAIL pode ser preenchido logo após o mount (restauração de sessão).
+    this._t = setTimeout(this._u, 400);
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._t) clearTimeout(this._t);
+    if (this._u) { window.removeEventListener('crt:role', this._u); window.removeEventListener('crt:data', this._u); }
+  }
+
+  renderVals() {
+    const s = this.state, tab = s.tab;
+    const email = (typeof window !== 'undefined' && window.CRTGM_EMAIL) || '';
+    const handle = email ? email.split('@')[0] : 'gm';
+    const displayName = handle ? (handle.charAt(0).toUpperCase() + handle.slice(1)) : 'GM';
+    const initials = (handle.slice(0, 2) || 'GM').toUpperCase();
+    const role = (typeof window !== 'undefined' && window.__CRT_ROLE) || null;
+    const roleLabel = role && role.commissioner ? 'Comissário' : 'Gerente Geral';
+    const teamNm = (typeof window !== 'undefined' && __CRTD && __CRTD.teamName) || '';
+    const profileSub = '@' + handle + (teamNm ? (' · ' + teamNm) : '') + ' · ' + roleLabel;
+    const logout = () => { if (typeof window !== 'undefined' && window.crtLogout) window.crtLogout(); };
+    const st = k => ({ color: tab === k ? '#0a0f1a' : '#9aa7bd', bg: tab === k ? '#F58426' : 'rgba(255,255,255,.04)', border: tab === k ? 'none' : '1px solid rgba(255,255,255,.1)', on: () => this.setState({ tab: k }) });
+    const subtabs = [{ label: 'Perfil', ...st('profile') }, { label: 'Segurança', ...st('security') }, { label: 'Preferências', ...st('prefs') }, { label: 'Privacidade', ...st('privacy') }];
+
+    const sessions = [
+      { device: 'Chrome · Windows', meta: 'São Paulo, BR · agora', current: true, revocable: false, icon: this.ico(['M3 5h18v11H3z', 'M8 20h8M12 16v4'], { s: 18 }) },
+      { device: 'App iOS · iPhone 15', meta: 'São Paulo · há 2h', current: false, revocable: true, icon: this.ico(['M7 3h10v18H7z', 'M11 18h2'], { s: 18 }) },
+      { device: 'Firefox · macOS', meta: 'Rio de Janeiro · há 3 dias', current: false, revocable: true, icon: this.ico(['M3 5h18v11H3z', 'M8 20h8M12 16v4'], { s: 18 }) },
+    ];
+
+    const swatch = on => ({ track: on ? '#22c55e' : 'rgba(255,255,255,.1)', border: on ? '#22c55e' : 'rgba(255,255,255,.18)', knob: on ? '24px' : '2px' });
+    const prefDefs = [
+      { key: 'push', title: 'Notificações push', desc: 'Alertas no app' },
+      { key: 'email', title: 'Resumo por e-mail', desc: 'Digest semanal da liga' },
+      { key: 'turnAlert', title: 'Alerta de turno', desc: 'Avisar quando abrir um turno' },
+      { key: 'tradeAlert', title: 'Propostas de troca', desc: 'Avisar sobre ofertas recebidas' },
+      { key: 'sound', title: 'Sons da interface', desc: 'Efeitos em ações e simulação' },
+    ];
+    const prefs = prefDefs.map(p => { const w = swatch(s.prefs[p.key]); return { title: p.title, desc: p.desc, track: w.track, border: w.border, knob: w.knob, toggle: () => this.setState(x => ({ prefs: { ...x.prefs, [p.key]: !x.prefs[p.key] } })) }; });
+
+    const consentDefs = [
+      { key: 'essential', title: 'Dados essenciais', desc: 'E-mail, credenciais e dados de jogo. Base: execução de contrato.', required: true },
+      { key: 'analytics', title: 'Análise de uso', desc: 'Métricas agregadas para melhorar a plataforma.', required: false },
+      { key: 'personalization', title: 'Personalização', desc: 'Recomendações e ajustes de experiência.', required: false },
+      { key: 'thirdparty', title: 'Parceiros', desc: 'Uso por terceiros para marketing.', required: false },
+    ];
+    const consents = consentDefs.map(c => { const on = s.consents[c.key]; const w = swatch(on); return { title: c.title, desc: c.desc, required: c.required, track: c.required ? 'rgba(245,197,66,.5)' : w.track, border: c.required ? 'rgba(245,197,66,.5)' : w.border, knob: c.required ? '24px' : w.knob, knobBg: '#fff', cursor: c.required ? 'not-allowed' : 'pointer', toggle: () => { if (c.required) return; this.setState(x => ({ consents: { ...x.consents, [c.key]: !x.consents[c.key] } })); } }; });
+
+    const rights = [
+      { title: 'Exportar meus dados', desc: 'Baixe tudo em JSON', border: '1px solid rgba(255,255,255,.06)', iconBg: 'rgba(29,111,184,.14)', iconColor: '#5aa9f2', titleColor: '#e6ebf3', arrowColor: '#5a6a82', icon: this.ico(['M12 3v12', 'M7 10l5 5 5-5', 'M5 21h14'], { s: 18 }) },
+      { title: 'Corrigir dados', desc: 'Solicitar retificação', border: '1px solid rgba(255,255,255,.06)', iconBg: 'rgba(34,197,94,.14)', iconColor: '#22c55e', titleColor: '#e6ebf3', arrowColor: '#5a6a82', icon: this.ico(['M11 4H4v16h16v-7', 'M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z'], { s: 18 }) },
+      { title: 'Histórico de tratamento', desc: 'Como usamos seus dados', border: '1px solid rgba(255,255,255,.06)', iconBg: 'rgba(139,92,246,.14)', iconColor: '#a78bfa', titleColor: '#e6ebf3', arrowColor: '#5a6a82', icon: this.ico(['M12 8v4l3 2', 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z'], { s: 18 }) },
+      { title: 'Excluir minha conta', desc: 'Apaga dados permanentemente', border: '1px solid rgba(239,68,68,.28)', iconBg: 'rgba(239,68,68,.14)', iconColor: '#f87171', titleColor: '#f87171', arrowColor: '#f87171', icon: this.ico(['M3 6h18', 'M8 6V4h8v2', 'M6 6l1 14h10l1-14'], { s: 18 }) },
+    ];
+
+    const w2 = swatch(s.fa2);
+    return {
+      subtabs, isProfile: tab === 'profile', isSecurity: tab === 'security', isPrefs: tab === 'prefs', isPrivacy: tab === 'privacy',
+      sessions, prefs, consents, rights,
+      fa2Track: w2.track, fa2Border: w2.border, fa2Knob: s.fa2 ? '23px' : '2px', toggle2fa: () => this.setState({ fa2: !s.fa2 }),
+      email, displayName, initials, profileSub, roleLabel, logout, userHandle: handle,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ruma — Move com propósito</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0}
+  .page{
+    --paper:#FFFFFF; --paper-2:#F6F7F2; --paper-3:#ECEEE4;
+    --ink:#0E0F0C; --muted:#53594A; --line:#E4E7DC;
+    --lime:#B6EA37; --lime-deep:#9AD11F; --lime-soft:rgba(182,234,55,.22);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);
+    width:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .page h1,.page h2,.page h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em}
+  .wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(20px,5vw,48px)}
+  a{color:var(--ink);text-decoration:none}
+  .page button{font-family:inherit;cursor:pointer}
+
+  .rbtn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;font-size:15px;
+    padding:15px 26px;border:1px solid transparent;transition:.25s ease;white-space:nowrap}
+  .btn-primary{background:var(--lime);color:var(--ink)}
+  .btn-primary:hover{background:var(--lime-deep);transform:translateY(-2px);box-shadow:0 14px 36px -16px rgba(154,209,31,.9)}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ink:hover{background:#000;transform:translateY(-2px);box-shadow:0 14px 34px -16px rgba(0,0,0,.5)}
+  .btn-ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translatey(-2px)}
+  .btn-outline{background:transparent;border-color:var(--ink);color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+  .btn-sm{padding:11px 18px;font-size:14px}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime-deep);box-shadow:0 0 10px rgba(154,209,31,.8);animation:pulse 2.4s ease-in-out infinite}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;color:var(--ink);font-weight:500}
+  .chip svg{color:var(--lime-deep)}
+  .mark{background:linear-gradient(var(--lime),var(--lime)) no-repeat;background-size:100% .78em;background-position:0 60%;color:var(--ink);padding:0 .1em;border-radius:.05em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  /* header — lime */
+  .hdr{position:sticky;top:0;z-index:50;background:var(--lime)}
+  .hdr::after{content:"";position:absolute;top:100%;left:0;right:0;height:54px;background:linear-gradient(180deg,rgba(182,234,55,.55),rgba(182,234,55,0));pointer-events:none}
+  .hdr-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .logo{display:inline-flex;align-items:center}
+  .logo img{height:28px;width:auto;display:block}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a.lnk{color:var(--ink);font-size:14.5px;font-weight:600;transition:.2s;opacity:.78}
+  .nav a.lnk:hover{opacity:1}
+  @media(max-width:880px){.nav .lnk{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:clamp(56px,8vw,104px) 0 clamp(60px,8vw,96px);overflow:hidden;background:
+    radial-gradient(900px 500px at 78% 8%,rgba(182,234,55,.18),transparent 60%),var(--paper)}
+  .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px;align-items:center;position:relative;z-index:2}
+  .hero h1{font-size:clamp(46px,7vw,92px);line-height:1.05;margin:18px 0 0;font-weight:700}
+  .hero .lede{color:var(--muted);font-size:clamp(16px,1.7vw,19px);line-height:1.6;max-width:32ch;margin:24px 0 30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+  .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+  .stage{position:relative;aspect-ratio:1/1;max-width:560px;margin-inline:auto;width:100%;display:flex;align-items:center;justify-content:center}
+  .halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(182,234,55,.5),rgba(182,234,55,.12) 55%,transparent 72%);filter:blur(4px);animation:breathe 7s ease-in-out infinite}
+  .ring{position:absolute;inset:11%;border-radius:50%;border:1px dashed rgba(14,15,12,.18);animation:spin 38s linear infinite}
+  .ring.r2{inset:2%;border-style:solid;border-color:rgba(14,15,12,.07);animation-duration:54s;animation-direction:reverse}
+  .vehicle{position:relative;z-index:3;width:86%;color:var(--ink);filter:drop-shadow(0 20px 34px rgba(14,15,12,.22));animation:floatY 6s ease-in-out infinite}
+  .vehicle svg{width:100%;height:auto;display:block}
+  .spec-pill{position:absolute;z-index:4;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;
+    background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 44px -22px rgba(14,15,12,.4)}
+  .spec-pill b{font-family:'Space Grotesk';font-size:19px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+  .spec-pill span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .sp1{top:9%;left:-2%;animation:floatY 5.5s ease-in-out infinite .3s}
+  .sp2{bottom:15%;right:-4%;animation:floatY 6.5s ease-in-out infinite .6s}
+  .sp3{bottom:1%;left:9%;animation:floatY 7s ease-in-out infinite .1s}
+
+  .blob{position:absolute;border-radius:50%;filter:blur(64px);opacity:.6;z-index:1;pointer-events:none}
+  .blob.b1{width:460px;height:460px;top:-150px;right:-120px;background:radial-gradient(circle,rgba(182,234,55,.6),transparent 65%);animation:drift 18s ease-in-out infinite}
+  .blob.b2{width:400px;height:400px;bottom:-160px;left:-120px;background:radial-gradient(circle,rgba(120,200,255,.14),transparent 65%);animation:drift 22s ease-in-out infinite reverse}
+
+  .marquee{border-block:1px solid rgba(14,15,12,.12);background:var(--lime);color:var(--ink);overflow:hidden;padding:15px 0}
+  .marquee .track{display:flex;gap:40px;width:max-content;animation:scrollx 26s linear infinite;align-items:center}
+  .marquee .track span{font-family:'Space Grotesk';font-weight:600;font-size:17px;display:inline-flex;align-items:center;gap:40px;white-space:nowrap}
+  .marquee .track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+
+  .sec{position:relative;padding:clamp(72px,9vw,120px) 0}
+  .sec.alt{background:var(--paper-2)}
+  .sec-head{max-width:720px;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:16px 0 0;font-weight:700}
+  .sec-head p{color:var(--muted);font-size:17px;line-height:1.6;margin:18px 0 0;max-width:56ch}
+
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(34px)}
+    @supports (animation-timeline:view()){.reveal{animation:reveal both;animation-timeline:view();animation-range:entry 2% cover 26%}}
+    @supports not (animation-timeline:view()){.reveal{opacity:1;transform:none}}
+  }
+
+  .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+  .bcard{padding:30px;border-radius:20px;border:1px solid var(--line);background:var(--paper);transition:.3s ease}
+  .bcard:hover{transform:translateY(-6px);border-color:rgba(154,209,31,.7);box-shadow:0 30px 60px -36px rgba(14,15,12,.3)}
+  .bcard .ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--lime-soft);color:var(--ink);margin-bottom:20px}
+  .bcard h3{font-size:20px;margin:0 0 8px;font-weight:600}
+  .bcard p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0}
+
+  .models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
+  .mcard{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink);display:flex;flex-direction:column;transition:.32s ease}
+  .mcard:hover{transform:translateY(-8px);border-color:rgba(154,209,31,.7);box-shadow:0 44px 80px -46px rgba(14,15,12,.5)}
+  .mcard .stage-sm{position:relative;aspect-ratio:16/11;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 120%,rgba(182,234,55,.3),transparent 62%),var(--paper-3);overflow:hidden}
+  .mcard .stage-sm svg{width:74%;color:var(--ink);position:relative;z-index:2;transition:.4s ease}
+  .mcard:hover .stage-sm svg{transform:scale(1.06) translateX(6px)}
+  .mcard .tag{position:absolute;top:14px;left:14px;z-index:3;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+    padding:6px 11px;border-radius:999px;background:var(--lime);color:var(--ink)}
+  .mcard .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .mcard .body h3{font-size:23px;margin:0;font-weight:600}
+  .mcard .body .cat{color:var(--muted);font-size:13px}
+  .mcard .specs{display:flex;gap:16px;margin:14px 0 18px;flex-wrap:wrap}
+  .mcard .specs div{display:flex;flex-direction:column}
+  .mcard .specs b{font-family:'Space Grotesk';font-size:16px;font-weight:600}
+  .mcard .specs span{font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .mcard .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mcard .price span{display:block;font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+  .mcard .price b{font-family:'Space Grotesk';font-size:20px;font-weight:600}
+  .mcard .go{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
+  .mcard:hover .go{gap:11px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px}
+  .step{position:relative;padding:28px;border-radius:18px;border:1px solid var(--line);background:var(--paper)}
+  .step .n{font-family:'Space Grotesk';font-size:15px;font-weight:600;color:var(--ink);background:var(--lime);
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .step h3{font-size:18px;margin:0 0 8px;font-weight:600}
+  .step p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+
+  /* purpose — lime block */
+  .purpose{background:var(--lime);color:var(--ink);border-radius:34px;padding:clamp(44px,6vw,80px);position:relative;overflow:hidden}
+  .purpose h2{color:var(--ink);font-size:clamp(32px,5vw,62px);line-height:1;margin:0;max-width:16ch;font-weight:700}
+  .purpose p{color:rgba(14,15,12,.74);font-size:18px;line-height:1.6;max-width:50ch;margin:22px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:24px;margin-top:48px}
+  .stat b{font-family:'Space Grotesk';font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1;display:block;letter-spacing:-.03em}
+  .stat span{display:block;margin-top:8px;font-size:14px;color:rgba(14,15,12,.7);font-weight:500}
+  .purpose .pblob{position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(14,15,12,.07);bottom:-180px;right:-120px;filter:blur(24px);animation:drift 20s ease-in-out infinite}
+
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+  .quote{padding:30px;border-radius:20px;border:1px solid var(--line);background:var(--paper)}
+  .quote p{font-size:16px;line-height:1.6;margin:0 0 22px;color:var(--ink)}
+  .quote .who{display:flex;align-items:center;gap:12px}
+  .quote .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--lime),var(--lime-deep));display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:700;font-family:'Space Grotesk'}
+  .quote .who b{font-size:14.5px;display:block}
+  .quote .who span{font-size:12.5px;color:var(--muted)}
+  .stars{color:var(--ink);font-size:13px;letter-spacing:3px;margin-bottom:16px}
+
+  /* final CTA — ink block */
+  .cta-band{position:relative;border-radius:34px;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(48px,7vw,96px);text-align:center}
+  .cta-band h2{color:#fff;font-size:clamp(34px,5.5vw,66px);line-height:1;margin:0 auto;max-width:18ch;font-weight:700}
+  .cta-band p{color:rgba(255,255,255,.64);font-size:18px;margin:22px auto 34px;max-width:46ch;line-height:1.55}
+  .cta-band .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta-band .cblob{position:absolute;width:560px;height:560px;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(182,234,55,.3),transparent 62%);top:-240px;left:50%;transform:translateX(-50%);animation:breathe 8s ease-in-out infinite}
+  .cta-band .inner{position:relative;z-index:2}
+  .cta-band .btn-light{background:#fff;color:var(--ink)}
+  .cta-band .btn-light:hover{background:var(--lime);transform:translateY(-2px)}
+
+  .ft{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--paper-2)}
+  .ft-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+  @media(max-width:760px){.ft-grid{grid-template-columns:1fr 1fr}}
+  .ft h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;font-weight:600}
+  .ft a.fl{display:block;color:var(--ink);font-size:14.5px;margin-bottom:11px;opacity:.78}
+  .ft a.fl:hover{opacity:1}
+  .ft .ftlogo img{height:26px;width:auto;display:block}
+  .ft .about{color:var(--muted);font-size:14px;line-height:1.6;max-width:30ch;margin:18px 0 0}
+  .ft-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  .soc{display:flex;gap:12px;margin-top:20px}
+  .soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.8}
+  .soc a:hover{opacity:1;border-color:var(--ink)}
+
+  @keyframes reveal{to{opacity:1;transform:none}}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-22px)}}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.vehicle,.spec-pill,.halo,.ring,.blob,.marquee .track,.eyebrow .dot,.pblob,.cblob{animation:none !important}}
+</style>
+</helmet>
+
+<div class="page" style="--lime: {{accent}}">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a href="#top" class="logo" aria-label="ruma — página inicial"><img src="assets/ruma-logo.png" alt="ruma"></a>
+      <nav class="nav" aria-label="Principal">
+        <a class="lnk" href="#modelos">Modelos</a>
+        <a class="lnk" href="#ruma-catalogo">Catálogo</a>
+        <a class="lnk" href="#como">Como funciona</a>
+        <a class="lnk" href="#proposito">Propósito</a>
+        <a class="rbtn btn-outline btn-sm" href="#ruma-lead">Agendar test-ride</a>
+        <a class="rbtn btn-ink btn-sm" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.3-.9-2.8-1.2-4.5-4-4.6-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.2.1.9-.1 1.4Z"></path></svg>
+          WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Mobilidade elétrica · Curitiba — PR</span>
+        <h1>Move com<br><span class="mark">propósito.</span></h1>
+        <p class="lede">Motos e bicicletas elétricas para quem quer rodar a cidade com energia limpa, estilo e custo por km que faz sentido.</p>
+        <div class="hero-cta">
+          <a class="rbtn btn-primary" href="#modelos">Ver modelos
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <a class="rbtn btn-ghost" href="#ruma-lead">Falar com um consultor</a>
+        </div>
+        <div class="trust">
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke-linejoin="round"></path></svg> Emissão zero</span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"></path></svg> Recarrega na tomada</span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 7l3 3M3 21l3-9 9-9 3 3-9 9-6 3Z" stroke-linecap="round" stroke-linejoin="round"></path></svg> Test-ride em Curitiba</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <span class="halo"></span>
+        <span class="ring"></span>
+        <span class="ring r2"></span>
+        <div class="vehicle">
+          <svg viewBox="0 0 560 340">
+            <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="150" cy="250" r="76"></circle><circle cx="432" cy="250" r="76"></circle>
+              <circle cx="150" cy="250" r="30" stroke-width="5"></circle><circle cx="432" cy="250" r="30" stroke-width="5"></circle>
+              <path d="M150 250 L198 150 Q216 118 278 124 L342 130 Q384 134 400 170 L432 250"></path>
+              <path d="M200 150 Q286 104 368 134"></path><path d="M400 170 L462 110"></path><path d="M444 98 L492 118"></path>
+              <path d="M462 110 l20 -7"></path><path d="M168 196 L300 182" stroke-width="5"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="spec-pill sp1"><b>100% elétrica</b><span>Zero combustível</span></div>
+        <div class="spec-pill sp2"><b>[XX] km</b><span>Autonomia</span></div>
+        <div class="spec-pill sp3"><b>R$ [X]/100km</b><span>Custo de recarga</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>EMISSÃO ZERO<span></span></span><span>SILENCIOSA<span></span></span><span>CUSTO POR KM<span></span></span><span>DESIGN URBANO<span></span></span><span>RECARGA EM CASA<span></span></span><span>FEITA PARA CURITIBA<span></span></span>
+      <span>EMISSÃO ZERO<span></span></span><span>SILENCIOSA<span></span></span><span>CUSTO POR KM<span></span></span><span>DESIGN URBANO<span></span></span><span>RECARGA EM CASA<span></span></span><span>FEITA PARA CURITIBA<span></span></span>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <section class="sec" id="beneficios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Por que ruma</span>
+        <h2>A cidade pede uma forma<br>mais leve de se mover.</h2>
+        <p>Não vendemos só veículos — entregamos uma mudança de ritmo. Mais economia no fim do mês, menos barulho, zero fumaça e um jeito de andar que combina com o dia a dia de Curitiba.</p>
+      </div>
+      <div class="benefits">
+        <div class="bcard reveal">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke-linejoin="round"></path></svg></div>
+          <h3>Energia que rende</h3>
+          <p>Troque o posto pela tomada de casa. O custo por quilômetro de uma elétrica é uma fração do combustível.</p>
+        </div>
+        <div class="bcard reveal">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10Z" stroke-linejoin="round"></path></svg></div>
+          <h3>Pegada mais limpa</h3>
+          <p>Emissão zero no escape. Cada trajeto é uma escolha pelo ar da cidade e por um deslocamento com propósito.</p>
+        </div>
+        <div class="bcard reveal">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l2-7 4 14 2-7h6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <h3>Silêncio e fluidez</h3>
+          <p>Aceleração instantânea, sem marcha e sem ruído. Você sente a diferença no primeiro giro.</p>
+        </div>
+        <div class="bcard reveal">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <h3>Do lado de quem compra</h3>
+          <p>Consultores de verdade acompanham você da escolha à entrega, com documentação e test-ride sem enrolação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="sec alt" id="modelos">
+    <div class="wrap">
+      <div class="sec-head reveal" style="max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="max-width:620px">
+          <span class="eyebrow"><span class="dot"></span>Linha ruma</span>
+          <h2>Escolha a sua.</h2>
+          <p>Motos e bikes elétricas selecionadas para o trânsito, o bolso e o estilo de quem vive a cidade.</p>
+        </div>
+        <a class="rbtn btn-ghost" href="#ruma-catalogo">Ver catálogo completo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+
+      <div class="models">
+        <a class="mcard reveal" href="#ruma-modelo">
+          <div class="stage-sm">
+            <span class="tag">Moto urbana</span>
+            <svg viewBox="0 0 560 340" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="150" cy="250" r="74"></circle><circle cx="432" cy="250" r="74"></circle>
+              <path d="M150 250 L198 152 Q216 120 278 126 L342 132 Q384 136 400 172 L432 250"></path>
+              <path d="M200 152 Q286 106 368 136"></path><path d="M400 172 L462 112"></path><path d="M444 100 L492 120"></path>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="cat">Scooter elétrica · city</span>
+            <h3>ruma Urbe</h3>
+            <div class="specs">
+              <div><b>[XX] km</b><span>Autonomia</span></div>
+              <div><b>[XX] km/h</b><span>Vel. máx</span></div>
+              <div><b>[Xh]</b><span>Recarga</span></div>
+            </div>
+            <div class="foot">
+              <div class="price"><span>A partir de</span><b>R$ [XX.XXX]</b></div>
+              <span class="go">Ver detalhes →</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="mcard reveal" href="#ruma-modelo">
+          <div class="stage-sm">
+            <span class="tag">Moto trail</span>
+            <svg viewBox="0 0 560 340" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="150" cy="248" r="80"></circle><circle cx="436" cy="248" r="80"></circle>
+              <path d="M150 248 L206 150 Q226 120 286 128 L346 134 Q392 138 410 176 L436 248"></path>
+              <path d="M206 150 Q292 100 376 138"></path><path d="M410 176 L470 108"></path><path d="M450 94 L500 116"></path>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="cat">Elétrica off-road · aventura</span>
+            <h3>ruma Trilha</h3>
+            <div class="specs">
+              <div><b>[XX] km</b><span>Autonomia</span></div>
+              <div><b>[XX] km/h</b><span>Vel. máx</span></div>
+              <div><b>[Xh]</b><span>Recarga</span></div>
+            </div>
+            <div class="foot">
+              <div class="price"><span>A partir de</span><b>R$ [XX.XXX]</b></div>
+              <span class="go">Ver detalhes →</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="mcard reveal" href="#ruma-modelo">
+          <div class="stage-sm">
+            <span class="tag">Bike elétrica</span>
+            <svg viewBox="0 0 560 340" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="146" cy="252" r="70"></circle><circle cx="436" cy="252" r="70"></circle>
+              <path d="M146 252 L250 252 L320 160 L146 252"></path><path d="M250 252 L320 160 L404 160"></path><path d="M404 160 L436 252"></path>
+              <path d="M320 160 L300 120 L270 120"></path><path d="M404 160 L418 120 L440 120"></path>
+              <circle cx="250" cy="252" r="16" stroke-width="5"></circle>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="cat">E-bike · pedal assistido</span>
+            <h3>ruma Leve</h3>
+            <div class="specs">
+              <div><b>[XX] km</b><span>Autonomia</span></div>
+              <div><b>[X] níveis</b><span>Assistência</span></div>
+              <div><b>[Xkg]</b><span>Peso</span></div>
+            </div>
+            <div class="foot">
+              <div class="price"><span>A partir de</span><b>R$ [X.XXX]</b></div>
+              <span class="go">Ver detalhes →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec" id="como">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Simples assim</span>
+        <h2>Da vontade à garagem<br>em 4 passos.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">1</div><h3>Explore a linha</h3><p>Navegue pelo catálogo e encontre o modelo com a cara do seu dia a dia.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3>Agende o test-ride</h3><p>Sinta a aceleração elétrica pessoalmente, aqui em Curitiba, sem compromisso.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3>Fale com o consultor</h3><p>A gente cuida de preço, condições e documentação com transparência total.</p></div>
+        <div class="step reveal"><div class="n">4</div><h3>Rode com propósito</h3><p>Entrega combinada e suporte de quem continua do seu lado depois da compra.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PURPOSE -->
+  <section class="sec alt" id="proposito">
+    <div class="wrap">
+      <div class="purpose reveal">
+        <span class="pblob" aria-hidden="true"></span>
+        <div style="position:relative;z-index:2">
+          <span class="eyebrow" style="color:rgba(14,15,12,.7)"><span class="dot" style="background:var(--ink);box-shadow:none"></span>Nosso propósito</span>
+          <h2>Cada trajeto é uma escolha pela cidade.</h2>
+          <p>A ruma nasceu para mudar o jeito de Curitiba se mover: mobilidade elétrica acessível, com design que respira personalidade e um compromisso real com o meio ambiente.</p>
+          <div class="stats">
+            <div class="stat"><b>0</b><span>emissão no escape</span></div>
+            <div class="stat"><b>100%</b><span>elétrica, de verdade</span></div>
+            <div class="stat"><b>[XX]%</b><span>economia vs. combustão*</span></div>
+            <div class="stat"><b>PR</b><span>atendimento regional</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Quem já rodou</span>
+        <h2>Gente que trocou o ritmo.</h2>
+        <p style="font-size:14px">* Depoimentos ilustrativos — substitua pelos relatos reais dos seus clientes.</p>
+      </div>
+      <div class="quotes">
+        <div class="quote reveal">
+          <div class="stars" aria-label="5 de 5">★★★★★</div>
+          <p>“Troquei a moto a gasolina e nunca mais pensei em posto. No fim do mês a diferença aparece — e o silêncio no trânsito é outro nível.”</p>
+          <div class="who"><span class="av">M</span><div><b>[Nome do cliente]</b><span>[Bairro] · Curitiba</span></div></div>
+        </div>
+        <div class="quote reveal">
+          <div class="stars" aria-label="5 de 5">★★★★★</div>
+          <p>“O consultor me ajudou do test-ride à documentação. Me senti acompanhado em cada etapa, sem pressão de venda.”</p>
+          <div class="who"><span class="av">J</span><div><b>[Nome do cliente]</b><span>[Bairro] · Curitiba</span></div></div>
+        </div>
+        <div class="quote reveal">
+          <div class="stars" aria-label="5 de 5">★★★★★</div>
+          <p>“A bike elétrica virou meu transporte principal pra trabalhar. Chego sem suar, gasto quase nada e ainda faço bem pra cidade.”</p>
+          <div class="who"><span class="av">A</span><div><b>[Nome do cliente]</b><span>[Bairro] · Curitiba</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <span class="cblob" aria-hidden="true"></span>
+        <div class="inner">
+          <span class="eyebrow" style="justify-content:center;color:rgba(255,255,255,.66)"><span class="dot"></span>Bora rodar</span>
+          <h2 style="margin-top:16px">Pronto para mover com propósito?</h2>
+          <p>Fale agora com um consultor ruma pelo WhatsApp ou agende seu test-ride. Sem compromisso — só a vontade de experimentar o próximo capítulo da sua mobilidade.</p>
+          <div class="row">
+            <a class="rbtn btn-primary" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.3-.9-2.8-1.2-4.5-4-4.6-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.2.1.9-.1 1.4Z"></path></svg>
+              Falar no WhatsApp
+            </a>
+            <a class="rbtn btn-light" href="#ruma-lead">Agendar test-ride</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div>
+          <span class="ftlogo"><img src="assets/ruma-logo.png" alt="ruma"></span>
+          <p class="about">Representação de motos e bicicletas elétricas no Paraná. Move com propósito.</p>
+          <div class="soc">
+            <a href="#top" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+            <a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"></path></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Linha</h4>
+          <a class="fl" href="#ruma-modelo">ruma Urbe</a>
+          <a class="fl" href="#ruma-modelo">ruma Trilha</a>
+          <a class="fl" href="#ruma-modelo">ruma Leve</a>
+          <a class="fl" href="#ruma-catalogo">Ver catálogo</a>
+        </div>
+        <div>
+          <h4>ruma</h4>
+          <a class="fl" href="#proposito">Propósito</a>
+          <a class="fl" href="#como">Como funciona</a>
+          <a class="fl" href="#ruma-lead">Test-ride</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a class="fl" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="fl" href="#top">[endereço] · Curitiba — PR</a>
+          <a class="fl" href="#top">[e-mail de contato]</a>
+        </div>
+      </div>
+      <div class="ft-bot">
+        <span>© 2026 ruma. Todos os direitos reservados.</span>
+        <span>Site de mostruário · vendas pelo WhatsApp</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B6EA37","section":"Marca"},"$preview":{"width":1440,"height":5720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#B6EA37' };
+  }
+}
+</script>
+</body>
+</html>

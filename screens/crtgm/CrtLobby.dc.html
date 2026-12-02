@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;flex-direction:column;font-family:'Barlow',sans-serif">
+
+    <!-- TOP BAR -->
+    <div style="position:relative;height:62px;flex:0 0 62px;display:flex;align-items:center;gap:22px;padding:0 26px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:5">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="assets/crt-emblem.png" alt="CRT" style="height:42px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+        <div style="display:flex;flex-direction:column;line-height:1"><img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto"><span style="font-size:10px;color:#6b7890;letter-spacing:.14em;text-transform:uppercase;margin-top:2px">Lobby de Ligas</span></div>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:5px 12px 5px 6px;border-radius:999px">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1D6FB8,#0e4d86);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">{{ gmInitials }}</div>
+          <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:12.5px;color:#e6ebf3;font-weight:600">{{ gmName }}</span><span style="font-size:10px;color:#7e8da0">{{ gmSub }}</span></div>
+          <span style="color:#5a6a82;font-size:11px;margin-left:2px">▾</span>
+        </div>
+        <span class="cr-cond" onClick="{{ logout }}" style="font-weight:700;font-size:12.5px;color:#9aa7bd;padding:8px 12px;border-radius:8px;cursor:pointer;text-transform:uppercase;letter-spacing:.05em" style-hover="color:#fff;background:rgba(255,255,255,.05)">Sair</span>
+      </div>
+    </div>
+
+    <!-- HERO with era-style ribbon -->
+    <div style="position:relative;height:150px;flex:0 0 150px;overflow:hidden;background:linear-gradient(120deg,#0a1830 0%,#0d2a52 45%,#123a6e 100%)">
+      <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 52%,rgba(245,132,38,.85) 52.4%,rgba(245,132,38,.85) 53.6%,transparent 54%),linear-gradient(115deg,transparent 60%,rgba(29,111,184,.6) 60.4%,rgba(29,111,184,.6) 61.6%,transparent 62%);opacity:.85"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(600px 260px at 82% 60%,rgba(255,255,255,.10),transparent 60%)"></div>
+      <div style="position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 34px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#F58426">Bem-vindo de volta, {{ gmName }}</span>
+          <span class="cr-cond" style="font-weight:900;font-size:38px;color:#fff;text-transform:uppercase;letter-spacing:-.01em;line-height:.95">Escolha sua liga<br>ou funde uma nova</span>
+        </div>
+        <div style="display:flex;gap:12px">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,7,12,.4);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;backdrop-filter:blur(6px)"><span class="cr-cond" style="font-weight:900;font-size:28px;color:#fff">{{ leagueCount }}</span><span style="font-size:10px;color:#c9d3e2cc;letter-spacing:.1em;text-transform:uppercase">Ligas públicas</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,7,12,.4);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;backdrop-filter:blur(6px)"><span class="cr-cond" style="font-weight:900;font-size:28px;color:#22c55e">{{ openCount }}</span><span style="font-size:10px;color:#c9d3e2cc;letter-spacing:.1em;text-transform:uppercase">Com vagas agora</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB BAR -->
+    <div style="flex:0 0 56px;display:flex;align-items:center;gap:6px;padding:0 26px;background:#0a0f18;border-bottom:1px solid rgba(255,255,255,.06)">
+      <span class="cr-cond" onClick="{{ tExplorar.on }}" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:{{ tExplorar.color }};background:{{ tExplorar.bg }};padding:9px 18px;border-radius:9px;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Explorar públicas</span>
+      <span class="cr-cond" onClick="{{ tBuscar.on }}" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:{{ tBuscar.color }};background:{{ tBuscar.bg }};padding:9px 18px;border-radius:9px;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar privada</span>
+      <span class="cr-cond" onClick="{{ tLink.on }}" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:{{ tLink.color }};background:{{ tLink.bg }};padding:9px 18px;border-radius:9px;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>Entrar por link</span>
+      <span class="cr-cond" onClick="{{ tCriar.on }}" style="margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:{{ tCriar.color }};background:{{ tCriar.bg }};border:{{ tCriar.border }};padding:9px 20px;border-radius:9px;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Criar liga</span>
+    </div>
+
+    <!-- CONTENT -->
+    <div style="flex:1;overflow:hidden;position:relative">
+
+      <!-- ===== EXPLORAR PÚBLICAS ===== -->
+      <sc-if value="{{ isExplorar }}">
+      <div style="height:100%;display:flex;flex-direction:column;overflow:hidden">
+        <!-- filter bar -->
+        <div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:14px 26px;border-bottom:1px solid rgba(255,255,255,.05)">
+          <div style="display:flex;align-items:center;gap:9px;flex:1;max-width:360px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 13px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7e8da0" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <span style="font-size:13px;color:#6b7890">Buscar liga pública pelo nome…</span>
+          </div>
+          <div style="display:flex;gap:7px">
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#0a0f1a;background:#F58426;padding:6px 13px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">Com vagas</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:6px 13px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Cronometradas</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:6px 13px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">NBA Real</span>
+            <span class="cr-cond" style="font-weight:700;font-size:12px;color:#9aa7bd;background:rgba(255,255,255,.05);padding:6px 13px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer" style-hover="color:#fff">Intertemporada</span>
+          </div>
+          <span style="margin-left:auto;font-size:12px;color:#7e8da0">{{ leagueCount }} ligas</span>
+        </div>
+        <!-- league cards grid -->
+        <div style="flex:1;overflow-y:auto;padding:18px 26px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:16px;align-content:start">
+          <sc-for list="{{ leagues }}" as="l">
+            <div style="position:relative;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(120deg,#0f1826,#0b111c);display:flex;flex-direction:column">
+              <!-- banner -->
+              <div style="position:relative;height:92px;overflow:hidden;background:linear-gradient(115deg,{{ l.c1 }},{{ l.c2 }})">
+                <div style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 55%,rgba(255,255,255,.12) 55.4%,rgba(255,255,255,.12) 57%,transparent 57.4%)"></div>
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(11,17,28,.7))"></div>
+                <div style="position:absolute;top:11px;left:14px;display:flex;align-items:center;gap:7px">
+                  <span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(4,7,12,.5);backdrop-filter:blur(4px);padding:3px 9px;border-radius:6px;display:flex;align-items:center;gap:5px">{{ l.privIcon }} {{ l.privLabel }}</span>
+                </div>
+                <div style="position:absolute;top:11px;right:14px"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:{{ l.stateColor }};background:rgba(4,7,12,.55);backdrop-filter:blur(4px);padding:3px 9px;border-radius:6px;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:{{ l.stateColor }}"></span>{{ l.stateLabel }}</span></div>
+                <div style="position:absolute;left:14px;bottom:10px;display:flex;align-items:flex-end;gap:10px">
+                  <span class="cr-cond" style="font-weight:900;font-size:22px;color:#fff;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 8px rgba(0,0,0,.5)">{{ l.name }}</span>
+                </div>
+              </div>
+              <!-- body -->
+              <div style="padding:13px 15px;display:flex;flex-direction:column;gap:11px">
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                  <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Era / Temporada</span><span class="cr-cond" style="font-weight:800;font-size:14px;color:#e6ebf3">{{ l.era }}</span></div>
+                  <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Fase</span><span class="cr-cond" style="font-weight:800;font-size:14px;color:#e6ebf3">{{ l.phase }}</span></div>
+                  <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Ritmo</span><span class="cr-cond" style="font-weight:800;font-size:14px;color:#e6ebf3">{{ l.pace }}</span></div>
+                  <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Modo</span><span class="cr-cond" style="font-weight:800;font-size:14px;color:#e6ebf3">{{ l.mode }}</span></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="display:flex">{{ l.avatars }}</div>
+                  <span style="font-size:12px;color:#9fb0c6"><b class="cr-cond" style="color:#fff;font-size:14px">{{ l.gmCount }}</b> / {{ l.gmMax }} GMs · <span style="color:#22c55e">{{ l.online }} online</span></span>
+                  <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+                    <div onClick="{{ l.del }}" title="Excluir liga" style="cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;color:#f87171;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25)" style-hover="background:rgba(248,113,113,.18);color:#fca5a5">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </div>
+                    <div onClick="{{ l.action }}" style="cursor:pointer;font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:{{ l.btnColor }};background:{{ l.btnBg }};border:{{ l.btnBorder }};padding:8px 18px;border-radius:9px;box-shadow:{{ l.btnShadow }}">{{ l.btnLabel }}</div>
+                  </div>
+                </div>
+                <sc-if value="{{ l.locked }}">
+                  <div style="display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.22)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span style="font-size:11px;color:#f8a5a5">Temporada em andamento — entrada abre na intertemporada</span></div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ showPager }}">
+          <div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:18px;padding:4px 26px 20px">
+            <span onClick="{{ prevPage }}" class="cr-cond" style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#c9d3e2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:9px 18px;border-radius:9px;cursor:{{ prevCursor }};opacity:{{ prevOpacity }}" style-hover="border-color:rgba(245,132,38,.5)">‹ Anterior</span>
+            <span class="cr-cond" style="font-weight:800;font-size:13px;color:#8fa0ba;letter-spacing:.06em;text-transform:uppercase">{{ pageLabel }}</span>
+            <span onClick="{{ nextPage }}" class="cr-cond" style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#c9d3e2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:9px 18px;border-radius:9px;cursor:{{ nextCursor }};opacity:{{ nextOpacity }}" style-hover="border-color:rgba(245,132,38,.5)">Próxima ›</span>
+          </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <!-- ===== BUSCAR PRIVADA ===== -->
+      <sc-if value="{{ isBuscar }}">
+      <div style="height:100%;display:flex;flex-direction:column;align-items:center;padding:34px 26px;gap:20px;overflow-y:auto">
+        <div style="width:100%;max-width:640px;display:flex;flex-direction:column;gap:8px;text-align:center">
+          <span class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase">Buscar liga privada</span>
+          <span style="font-size:13.5px;color:#8fa0ba;line-height:1.5">Ligas privadas com solicitação não aparecem na lista pública. Busque pelo nome exato e envie um pedido de entrada — o comissário aprova. <b style="color:#c9d3e2">Ligas com senha não aparecem aqui</b>; use a aba "Entrar por link".</span>
+        </div>
+        <div style="width:100%;max-width:640px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 16px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7e8da0" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span style="flex:1;font-size:14px;color:#c9d3e2">Elite Hoopers BR</span>
+          <span class="cr-cond" style="font-weight:800;font-size:13px;color:#0a0f1a;background:#F58426;padding:8px 18px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer">Buscar</span>
+        </div>
+        <!-- result -->
+        <div style="width:100%;max-width:640px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(120deg,#0f1826,#0b111c)">
+          <div style="position:relative;height:82px;background:linear-gradient(115deg,#3a1d05,#5a2f08)"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(11,17,28,.6))"></div><div style="position:absolute;left:16px;bottom:11px;display:flex;align-items:center;gap:9px"><span class="cr-cond" style="font-weight:900;font-size:22px;color:#fff;text-transform:uppercase">Elite Hoopers BR</span><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#F5C542;background:rgba(4,7,12,.5);padding:3px 9px;border-radius:6px;display:flex;align-items:center;gap:5px">🔒 Privada · solicitação</span></div></div>
+          <div style="padding:15px 18px;display:flex;flex-direction:column;gap:13px">
+            <div style="display:flex;gap:22px">
+              <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Era</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3">Moderna · 2025</span></div>
+              <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Fase</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#22c55e">Intertemporada</span></div>
+              <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">GMs</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3">22 / 30</span></div>
+              <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:9.5px;color:#7e8da0;letter-spacing:.1em;text-transform:uppercase">Comissário</span><span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3">@marcao</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding-top:2px">
+              <span style="font-size:12px;color:#9fb0c6;flex:1">Vagas abertas na intertemporada. Sua solicitação vai para aprovação do comissário.</span>
+              <span class="cr-cond" style="font-weight:800;font-size:13px;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:9px 20px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 24px -12px rgba(34,197,94,.7);display:flex;align-items:center;gap:7px" style-hover="filter:brightness(1.08)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0a0f1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Enviar solicitação</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===== ENTRAR POR LINK ===== -->
+      <sc-if value="{{ isLink }}">
+      <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px;gap:22px">
+        <div style="width:60px;height:60px;border-radius:15px;background:rgba(245,132,38,.14);border:1px solid rgba(245,132,38,.3);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <div style="display:flex;flex-direction:column;gap:8px;text-align:center;max-width:560px">
+          <span class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase">Entrar por link ou senha</span>
+          <span style="font-size:13.5px;color:#8fa0ba;line-height:1.5">Ligas privadas com senha são invisíveis no lobby — só entram quem tem o link de convite ou a senha do comissário. Cole o link ou digite o código abaixo.</span>
+        </div>
+        <div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;color:#7e8da0;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Link de convite</span><div style="display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:12px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7e8da0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span style="flex:1;font-size:13.5px;color:#c9d3e2">crtbasquetebol.com/j/aX9k2</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span><span style="font-size:11px;color:#5a6a82;letter-spacing:.1em">OU SENHA</span><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span></div>
+          <div style="display:flex;gap:9px"><div style="flex:1;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:12px 14px"><span style="font-size:13.5px;color:#6b7890;letter-spacing:.3em">••••••</span></div><span class="cr-cond" style="font-weight:800;font-size:14px;color:#0a0f1a;background:#F58426;padding:0 24px;display:flex;align-items:center;border-radius:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer">Entrar</span></div>
+          <div style="display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);margin-top:2px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span style="font-size:11.5px;color:#a5e8bf">Você entra imediatamente se a liga estiver na intertemporada.</span></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===== CRIAR LIGA ===== -->
+      <sc-if value="{{ isCriar }}">
+      <div style="height:100%;overflow-y:auto;padding:22px 26px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;flex-direction:column;gap:3px"><span class="cr-cond" style="font-weight:900;font-size:22px;color:#fff;text-transform:uppercase">Criar nova liga</span><span style="font-size:13px;color:#8fa0ba">Defina a era, o modo e — importante — quem pode entrar.</span></div>
+
+        <!-- PRIVACY (highlight) -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F58426">Privacidade da liga</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <div onClick="{{ setPubP }}" style="cursor:pointer;border-radius:13px;padding:15px;background:{{ pubBg }};border:{{ pubBorder }}">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:8px;background:rgba(29,111,184,.2);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5aa0e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;text-transform:uppercase">Pública</span></div>
+              <span style="font-size:11.5px;color:#9fb0c6;line-height:1.4">Aparece no lobby. Qualquer GM entra direto se houver vaga na intertemporada.</span>
+            </div>
+            <div onClick="{{ setReqP }}" style="cursor:pointer;border-radius:13px;padding:15px;background:{{ reqBg }};border:{{ reqBorder }}">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:8px;background:rgba(245,197,66,.18);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;text-transform:uppercase">Privada · solicitação</span></div>
+              <span style="font-size:11.5px;color:#9fb0c6;line-height:1.4">Buscável pelo nome. GMs enviam pedido; o comissário aprova cada entrada.</span>
+            </div>
+            <div onClick="{{ setPwdP }}" style="cursor:pointer;border-radius:13px;padding:15px;background:{{ pwdBg }};border:{{ pwdBorder }}">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:8px;background:rgba(245,132,38,.18);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;text-transform:uppercase">Privada · senha</span></div>
+              <span style="font-size:11.5px;color:#9fb0c6;line-height:1.4">Invisível no lobby. Só entra via link de convite ou senha. Ideal para grupos fechados.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ERA (MyLeague style) -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Era inicial</span>
+          <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:4px">
+            <sc-for list="{{ eras }}" as="e">
+              <div onClick="{{ e.on }}" style="flex:0 0 220px;cursor:pointer;position:relative;height:120px;border-radius:13px;overflow:hidden;border:{{ e.border }}">
+                <div style="position:absolute;inset:0;background:linear-gradient(120deg,{{ e.c1 }},{{ e.c2 }})"></div>
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(6,9,15,.82))"></div>
+                <div style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 58%,rgba(255,255,255,.1) 58.4%,rgba(255,255,255,.1) 60%,transparent 60.4%)"></div>
+                <sc-if value="{{ e.active }}"><div style="position:absolute;top:9px;right:9px;width:22px;height:22px;border-radius:50%;background:#F58426;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0a0f1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div></sc-if>
+                <div style="position:absolute;left:13px;bottom:11px;display:flex;flex-direction:column;line-height:1.05"><span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff;text-transform:uppercase">{{ e.name }}</span><span style="font-size:11px;color:#c9d3e2cc">{{ e.years }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- OTHER OPTIONS -->
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Nome da liga</span>
+          <input id="crt-league-name" placeholder="Ex.: Liga dos Amigos" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 14px;font-size:14px;color:#e6ebf3;font-family:'Barlow',sans-serif" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+          <div style="display:flex;flex-direction:column;gap:8px"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Times & jogadores</span><div style="display:flex;gap:8px"><span onClick="{{ setModeReal }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sModeColor }};background:{{ sModeBg }};padding:9px;border-radius:9px;text-transform:uppercase;cursor:pointer">NBA Real</span><span onClick="{{ setModeFic }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sMode2Color }};background:{{ sMode2Bg }};border:{{ sMode2Border }};padding:9px;border-radius:9px;text-transform:uppercase;cursor:pointer">Genérico</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Atribuição de times</span><div style="display:flex;gap:6px"><span onClick="{{ setMan }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:12px;color:{{ sManColor }};background:{{ sManBg }};border:{{ sManBorder }};padding:9px 4px;border-radius:9px;text-transform:uppercase;cursor:pointer">Manual</span><span onClick="{{ setRnd }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:12px;color:{{ sRndColor }};background:{{ sRndBg }};border:{{ sRndBorder }};padding:9px 4px;border-radius:9px;text-transform:uppercase;cursor:pointer">Aleatório</span><span onClick="{{ setDrf }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:12px;color:{{ sDrfColor }};background:{{ sDrfBg }};border:{{ sDrfBorder }};padding:9px 4px;border-radius:9px;text-transform:uppercase;cursor:pointer">Draft</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Ritmo do turno</span><div style="display:flex;gap:8px"><span onClick="{{ setTimed }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sTimedColor }};background:{{ sTimedBg }};padding:9px;border-radius:9px;text-transform:uppercase;cursor:pointer">Cronometrado 30s</span><span onClick="{{ setFree }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sFreeColor }};background:{{ sFreeBg }};border:{{ sFreeBorder }};padding:9px;border-radius:9px;text-transform:uppercase;cursor:pointer">Livre</span></div></div>
+        </div>
+
+        <!-- create button -->
+        <div style="display:flex;align-items:center;gap:14px;padding-top:2px">
+          <span style="font-size:12px;color:#7e8da0">Você será o <b style="color:#F5C542">comissário</b> — controla ritmo, aprovações e avanço de rodada.</span>
+          <span onClick="{{ fundar }}" class="cr-cond" style="margin-left:auto;font-weight:900;font-size:16px;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:13px 30px;border-radius:11px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:0 12px 28px -12px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">{{ fundarLabel }}</span>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { tab: 'explorar', priv: 'req', era: 'moderna', mode: 'real', assign: 'manual', pace: 'timed', creating: false, page: 0 };
+
+  componentDidMount() {
+    // Após o servidor criar a liga, o casco grava o lid; aqui vamos à Sala escolher time.
+    window.addEventListener('crt:leagueCreated', () => { if (window.crtGo) window.crtGo('sala'); });
+    window.addEventListener('crt:error', () => this.setState({ creating: false }));
+    // Perfil do GM (CRTGM_EMAIL/__CRT_ROLE) e ligas (__CRT_DATA) podem chegar após o mount
+    // (restauração de sessão / injeção do servidor): re-renderiza quando atualizarem.
+    if (typeof window !== 'undefined') {
+      this._u = () => this.forceUpdate();
+      window.addEventListener('crt:data', this._u);
+      window.addEventListener('crt:role', this._u);
+      window.addEventListener('crt:turn', this._u);
+      this._t = setTimeout(this._u, 400);
+    }
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._t) clearTimeout(this._t);
+    if (this._u) { window.removeEventListener('crt:data', this._u); window.removeEventListener('crt:role', this._u); window.removeEventListener('crt:turn', this._u); }
+  }
+
+  renderVals() {
+    const tab = this.state.tab;
+    const tabStyle = (k, accent) => ({
+      bg: tab === k ? (accent || '#F58426') : 'rgba(255,255,255,.04)',
+      color: tab === k ? '#0a0f1a' : '#9aa7bd',
+      border: tab === k ? 'none' : '1px solid rgba(255,255,255,.1)',
+      on: () => this.setState({ tab: k }),
+    });
+
+    const av = (cols) => cols.map((c, i) =>
+      React.createElement('div', { key: i, style: {
+        width: 22, height: 22, borderRadius: '50%', background: c,
+        border: '2px solid #0b111c', marginLeft: i ? -7 : 0,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: 8, fontWeight: 800, color: '#fff' } }));
+
+    const mkLeague = (l) => {
+      const locked = l.state === 'season';
+      const canJoin = !locked && l.gmCount < l.gmMax;
+      return {
+        ...l, locked,
+        privIcon: l.priv === 'public' ? '🌐' : '🔒',
+        privLabel: l.priv === 'public' ? 'Pública' : 'Privada · solicitação',
+        stateLabel: locked ? 'Temporada em curso' : (l.state === 'draft' ? 'Fantasy Draft' : 'Intertemporada'),
+        stateColor: locked ? '#f87171' : '#22c55e',
+        avatars: av(l.avs),
+        btnLabel: locked ? 'Acompanhar' : (l.priv === 'public' ? 'Entrar' : 'Solicitar'),
+        btnColor: locked ? '#9aa7bd' : '#0a0f1a',
+        btnBg: locked ? 'rgba(255,255,255,.05)' : (l.priv === 'public' ? 'linear-gradient(135deg,#22c55e,#16a34a)' : '#F58426'),
+        btnBorder: locked ? '1px solid rgba(255,255,255,.12)' : 'none',
+        btnShadow: locked ? 'none' : '0 8px 18px -10px rgba(34,197,94,.6)',
+        action: () => {
+          if (l.lid == null) return;
+          if (window.crtSetLeague) window.crtSetLeague(l.lid);
+          // Liga em temporada → acompanha pelo dashboard; senão → Sala (escolher time).
+          if (window.crtGo) window.crtGo(locked ? 'dashboard' : 'sala');
+        },
+        // Excluir a liga (limpar salas antigas). Confirma antes; o servidor valida que
+        // só o Comissário/dono pode. Sucesso → o casco recarrega o lobby (leagueDeleted).
+        del: () => {
+          if (l.lid == null) return;
+          var nm = l.name || ('Liga ' + l.lid);
+          if (typeof window !== 'undefined' && window.confirm && !window.confirm('Excluir a liga "' + nm + '"?\n\nEsta ação é permanente: a sala e todo o progresso salvo serão apagados.')) return;
+          if (window.crtDeleteLeague) window.crtDeleteLeague(l.lid);
+        },
+      };
+    };
+
+    // CRTGM: dados reais injetados pelo servidor (__CRTD.leagues); fallback = mock.
+    const rawLeagues = (typeof window !== 'undefined' && __CRTD && Array.isArray(__CRTD.leagues)) ? __CRTD.leagues : [
+      { name: 'Liga Elite', c1: '#1D6FB8', c2: '#0d2a52', priv: 'public', era: 'Moderna · 25-26', phase: 'Intertemporada', pace: '30s', mode: 'NBA Real', gmCount: 27, gmMax: 30, online: 4, state: 'off', avs: ['#1D6FB8', '#8B5CF6', '#22c55e', '#F58426'] },
+      { name: 'Hardwood Kings', c1: '#7c3aed', c2: '#3b1d70', priv: 'public', era: 'Moderna · 25-26', phase: '2ª rodada', pace: 'Livre', mode: 'NBA Real', gmCount: 30, gmMax: 30, online: 9, state: 'season', avs: ['#f87171', '#F5C542', '#22c55e'] },
+    ];
+    // Paginação: 6 cards por página (grid 2x3), com controles Anterior/Próxima.
+    const PAGE_SIZE = 6;
+    const allLeagues = rawLeagues.map(mkLeague);
+    const totalPages = Math.max(1, Math.ceil(allLeagues.length / PAGE_SIZE));
+    const page = Math.min(Math.max(0, this.state.page || 0), totalPages - 1);
+    const leagues = allLeagues.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+    // Vagas reais: ligas na intertemporada com pelo menos uma vaga aberta (nada de "41" fixo).
+    const openCount = allLeagues.filter(l => !l.locked && (l.gmCount || 0) < (l.gmMax || 0)).length;
+
+    // Perfil do GM logado — derivado do cliente (mesmo padrão da Conta): CRTGM_EMAIL + __CRT_ROLE.
+    const email = (typeof window !== 'undefined' && window.CRTGM_EMAIL) || '';
+    const handle = email ? email.split('@')[0] : 'gm';
+    const displayName = handle ? (handle.charAt(0).toUpperCase() + handle.slice(1)) : 'GM';
+    const initials = (handle.slice(0, 2) || 'GM').toUpperCase();
+    const roleLabel = (typeof window !== 'undefined' && window.__CRT_ROLE && window.__CRT_ROLE.commissioner) ? 'Comissário' : 'Gerente Geral';
+    const teamNm = (typeof window !== 'undefined' && __CRTD && __CRTD.teamName) || '';
+    const gmSub = teamNm ? (teamNm + ' · ' + roleLabel) : roleLabel;
+    const logout = () => { if (typeof window !== 'undefined' && window.crtLogout) window.crtLogout(); };
+
+    const priv = this.state.priv;
+    const privBox = (k) => ({
+      bg: priv === k ? 'rgba(245,132,38,.12)' : 'rgba(255,255,255,.025)',
+      border: priv === k ? '1.5px solid rgba(245,132,38,.6)' : '1px solid rgba(255,255,255,.08)',
+    });
+    const pub = privBox('pub'), req = privBox('req'), pwd = privBox('pwd');
+
+    const era = this.state.era;
+    const mkEra = (id, name, years, c1, c2) => ({
+      name, years, c1, c2, active: era === id,
+      border: era === id ? '2px solid #F58426' : '2px solid transparent',
+      on: () => this.setState({ era: id }),
+    });
+    const eras = [
+      mkEra('moderna', 'Moderna', '2025-26', '#1D6FB8', '#0d2a52'),
+      mkEra('2000', 'Anos 2000', '2004-05', '#98002E', '#4d0017'),
+      mkEra('90', 'Anos 90', '1995-96', '#7c3aed', '#3b1d70'),
+      mkEra('draft', 'Expansão', 'Do zero', '#00471B', '#00250e'),
+    ];
+
+    // ==== Config de criação (mode/atribuição/ritmo) → estado real ====
+    const mode = this.state.mode, assign = this.state.assign, pace = this.state.pace;
+    const seg = (on, accent) => ({
+      bg: on ? (accent || '#F58426') : 'rgba(255,255,255,.05)',
+      color: on ? '#0a0f1a' : '#9aa7bd',
+      border: on ? 'none' : '1px solid rgba(255,255,255,.1)',
+    });
+    const sMode = seg(mode === 'real'), sMode2 = seg(mode === 'fictional');
+    const sMan = seg(assign === 'manual'), sRnd = seg(assign === 'random'), sDrf = seg(assign === 'fantasyDraft');
+    const sTimed = seg(pace === 'timed', '#22c55e'), sFree = seg(pace === 'free', '#22c55e');
+    const fundar = () => {
+      if (this.state.creating) return;
+      let name = '';
+      const el = document.getElementById('crt-league-name');
+      if (el) name = String(el.value || '').trim();
+      if (!name) name = 'Minha Liga';
+      this.setState({ creating: true });
+      if (window.crtCreateLeague) window.crtCreateLeague({ name, mode, teamAssign: assign, pace, turnSeconds: 30, era: this.state.era });
+    };
+
+    return {
+      tExplorar: tabStyle('explorar'), tBuscar: tabStyle('buscar'), tLink: tabStyle('link'),
+      tCriar: tabStyle('criar', '#22c55e'),
+      isExplorar: tab === 'explorar', isBuscar: tab === 'buscar', isLink: tab === 'link', isCriar: tab === 'criar',
+      gmName: displayName, gmInitials: initials, gmSub, logout,
+      leagues, leagueCount: allLeagues.length, openCount,
+      showPager: totalPages > 1,
+      pageLabel: 'Página ' + (page + 1) + ' de ' + totalPages,
+      prevPage: () => this.setState({ page: Math.max(0, page - 1) }),
+      nextPage: () => this.setState({ page: Math.min(totalPages - 1, page + 1) }),
+      prevOpacity: page === 0 ? '.35' : '1',
+      prevCursor: page === 0 ? 'default' : 'pointer',
+      nextOpacity: page >= totalPages - 1 ? '.35' : '1',
+      nextCursor: page >= totalPages - 1 ? 'default' : 'pointer',
+      pubBg: pub.bg, pubBorder: pub.border, reqBg: req.bg, reqBorder: req.border, pwdBg: pwd.bg, pwdBorder: pwd.border,
+      setPubP: () => this.setState({ priv: 'pub' }), setReqP: () => this.setState({ priv: 'req' }), setPwdP: () => this.setState({ priv: 'pwd' }),
+      eras,
+      // config de criação
+      sModeBg: sMode.bg, sModeColor: sMode.color, sMode2Bg: sMode2.bg, sMode2Color: sMode2.color, sMode2Border: sMode2.border,
+      setModeReal: () => this.setState({ mode: 'real' }), setModeFic: () => this.setState({ mode: 'fictional' }),
+      sManBg: sMan.bg, sManColor: sMan.color, sManBorder: sMan.border,
+      sRndBg: sRnd.bg, sRndColor: sRnd.color, sRndBorder: sRnd.border,
+      sDrfBg: sDrf.bg, sDrfColor: sDrf.color, sDrfBorder: sDrf.border,
+      setMan: () => this.setState({ assign: 'manual' }), setRnd: () => this.setState({ assign: 'random' }), setDrf: () => this.setState({ assign: 'fantasyDraft' }),
+      sTimedBg: sTimed.bg, sTimedColor: sTimed.color, sFreeBg: sFree.bg, sFreeColor: sFree.color, sFreeBorder: sFree.border,
+      setTimed: () => this.setState({ pace: 'timed' }), setFree: () => this.setState({ pace: 'free' }),
+      fundar, fundarLabel: this.state.creating ? 'Criando…' : 'Fundar liga',
+    };
+  }
+}
+</script>
+</body>
+</html>

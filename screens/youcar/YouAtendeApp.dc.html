@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>YouAtende — atendimento</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ya *{box-sizing:border-box}.ya-g{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ya-b{font:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.32,.5,1),background .25s,color .25s,opacity .2s}.ya-b:hover{transform:translateY(-1px)}.ya-b:disabled{opacity:.4;cursor:default;transform:none}
+.ya-row{transition:background .2s}.ya-row:hover{background:rgba(255,255,255,.08)}
+.ya-in{animation:yaIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes yaBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-24px) scale(1.06)}}@keyframes yaIn{from{opacity:0;transform:translateY(10px)}}@keyframes yaPulse{0%{transform:scale(.9);opacity:.8}70%,100%{transform:scale(1.6);opacity:0}}@keyframes yaGrow{from{transform:scaleY(0)}}@keyframes yaToast{from{opacity:0;transform:translate(-50%,16px)}}
+.ya input,.ya select,.ya textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;font:inherit;font-size:14px;padding:11px 14px;outline-color:#a855f7}
+.ya select option{color:#111}
+/* mobile */
+.ya-mo{display:none}
+@media (max-width:760px){
+.ya{min-height:calc(100svh - var(--dock,0px))!important}
+.ya-mo{display:inline-grid}
+.ya-hd{flex-direction:column;align-items:stretch!important;gap:10px;padding:14px 12px 10px!important}
+.ya-logo{position:static!important}
+.ya-right{top:14px!important;right:12px!important}
+.ya-right>.ya-g{display:none!important}
+.ya-nav{overflow-x:auto;scrollbar-width:none;border-radius:18px!important}
+.ya-nav::-webkit-scrollbar{display:none}
+.ya-nav button{flex:none;white-space:nowrap}
+.ya-conv{grid-template-columns:minmax(0,1fr)!important;padding:2px 10px 12px!important;height:calc(100svh - 136px - var(--dock,0px))!important;min-height:480px}
+.ya-conv>.ya-pl,.ya-conv>.ya-pc,.ya-conv>.ya-pi{display:none!important}
+[data-mp="list"] .ya-pl,[data-mp="chat"] .ya-pc,[data-mp="info"] .ya-pi{display:flex!important}
+.ya-chd{flex-wrap:wrap;padding:12px!important;gap:8px!important}
+.ya-chd>button{padding:8px 12px!important}.ya-who{flex:1 1 calc(100% - 110px)!important}.ya-who>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ya-who>strong{font-size:14px!important}
+.ya-msgs{padding:14px 12px!important}
+.ya-page{padding:2px 12px 24px!important;min-height:0!important}
+.ya-page h1{font-size:23px!important}
+.ya-tabs{display:flex!important;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.ya-tabs button{flex:none;white-space:nowrap}
+.ya-blocks{gap:10px!important}
+.ya-blocks>section{grid-column:1/-1!important;padding:16px!important}
+.ya-blocks>section[style*="span 3;"],.ya-blocks>section[style*="span 2;"]{grid-column:span 6!important}
+.ya-flow{grid-template-columns:minmax(0,1fr)!important;height:auto!important}
+.ya-flow>section{height:440px;overflow:auto!important}.ya-fwrap{container-type:normal!important;display:block!important;right:auto!important;bottom:auto!important;width:740px;height:494px}.ya-fbox{width:740px!important}
+.ya-kan{grid-template-columns:repeat(5,80vw)!important;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ya-kan>div{scroll-snap-align:start;min-height:300px!important}
+.ya-chk{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (prefers-reduced-motion:reduce){.ya *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="ya" data-mp="{{ mp }}" style="position: relative; min-height: 900px; font-family: Inter, system-ui, sans-serif; color: #F5F3FF; background: linear-gradient(135deg,#0d0221 0%,#1a0845 20%,#2d0e6e 40%,#4a1496 60%,#6b21c0 80%,#8b2fc9 100%); overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <div style="position: absolute; top: 4%; left: 8%; width: 560px; height: 560px; border-radius: 50%; background: rgba(124,58,237,.35); filter: blur(90px); animation: yaBlob 16s ease-in-out infinite"></div>
+    <div style="position: absolute; top: 45%; right: 4%; width: 480px; height: 480px; border-radius: 50%; background: rgba(236,72,153,.22); filter: blur(100px); animation: yaBlob 20s ease-in-out infinite reverse"></div>
+  </div>
+
+  <!-- topo -->
+  <header class="ya-hd" style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 20px 24px 14px">
+    <div class="ya-logo" style="position: absolute; left: 24px; top: 20px; display: flex; align-items: center; gap: 10px"><img src="assets/youatende-logo.png" alt="" style="width: 38px; height: 38px; border-radius: 12px; background: #fff"><span style="font-weight: 800; font-size: 17px; letter-spacing: -.02em">YouAtende</span></div>
+    <nav class="ya-g ya-nav" aria-label="Menu do YouAtende" style="display: flex; gap: 2px; padding: 5px; border-radius: 999px">
+      <sc-for list="{{ nav }}" as="n">
+        <button type="button" class="ya-b" onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button>
+      </sc-for>
+    </nav>
+    <div class="ya-right" style="position: absolute; right: 24px; top: 20px; display: flex; align-items: center; gap: 10px">
+      <span class="ya-g" style="border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="position: relative; width: 8px; height: 8px; border-radius: 50%; background: #34d399"><span style="position: absolute; inset: 0; border-radius: 50%; background: #34d399; animation: yaPulse 2s ease-out infinite"></span></span>2 conexões</span>
+      <span style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#7c3aed,#a855f7); display: grid; place-items: center; font-size: 12px; font-weight: 800; border: 2px solid rgba(255,255,255,.3)">MR</span>
+    </div>
+  </header>
+
+  <!-- ===== CONVERSAS ===== -->
+  <sc-if value="{{ isConv }}">
+    <div class="ya-conv" style="position: relative; display: grid; grid-template-columns: 330px minmax(0,1fr) 300px; gap: 14px; padding: 8px 20px 24px; height: 820px">
+      <section class="ya-g ya-pl" style="border-radius: 24px; display: flex; flex-direction: column; overflow: hidden">
+        <div style="padding: 16px 16px 10px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 18px">Conversas</strong><button type="button" class="ya-b" onClick="{{ newTicket }}" style="border: none; border-radius: 999px; padding: 8px 12px; background: linear-gradient(135deg,#7c3aed,#a855f7); color: #fff; font-size: 12px; font-weight: 700">+ Nova Conversa</button></div>
+          <input aria-label="Buscar conversa" placeholder="Buscar por nome ou número…" value="{{ q }}" onInput="{{ setQ }}">
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{ tabs }}" as="t">
+              <button type="button" class="ya-b" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} <span style="opacity: .7">{{ t.n }}</span></button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 0 8px 10px">
+          <sc-for list="{{ list }}" as="c">
+            <button type="button" class="ya-b ya-row" onClick="{{ c.go }}" style="{{ c.style }}">
+              <span style="{{ c.avStyle }}">{{ c.ini }}</span>
+              <span style="flex: 1; min-width: 0; text-align: left">
+                <span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.name }}</strong><span style="font-size: 11px; opacity: .6">{{ c.time }}</span></span>
+                <span style="display: block; font-size: 12.5px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px">{{ c.last }}</span>
+                <span style="display: flex; gap: 6px; margin-top: 6px"><span style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(167,139,250,.2); color: #DDD6FE">{{ c.fila }}</span><span style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.08)">{{ c.canal }}</span></span>
+              </span>
+              <sc-if value="{{ c.hasUnread }}"><span style="min-width: 20px; height: 20px; border-radius: 999px; background: #ec4899; font-size: 11px; font-weight: 800; display: grid; place-items: center">{{ c.unread }}</span></sc-if>
+            </button>
+          </sc-for>
+          <sc-if value="{{ listEmpty }}"><p style="text-align: center; opacity: .6; font-size: 13px; margin-top: 30px">Nenhuma conversa encontrada</p></sc-if>
+        </div>
+      </section>
+
+      <section class="ya-g ya-pc" style="border-radius: 24px; display: flex; flex-direction: column; overflow: hidden">
+        <div class="ya-chd" style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.1)">
+          <button type="button" class="ya-b ya-mo" onClick="{{ toList }}" aria-label="Voltar às conversas" style="border: none; background: rgba(255,255,255,.1); color: #fff; width: 36px; height: 36px; border-radius: 50%; place-items: center; font-size: 16px; font-weight: 800">←</button>
+          <span style="{{ cur.avStyle }}">{{ cur.ini }}</span>
+          <div class="ya-who" style="flex: 1; min-width: 0"><strong style="font-size: 15px">{{ cur.name }}</strong><div style="font-size: 12px; opacity: .65">{{ cur.phone }} · Fila {{ cur.fila }} · {{ cur.canal }}</div></div>
+          <span style="{{ cur.janStyle }}">{{ cur.janela }}</span>
+          <button type="button" class="ya-b ya-mo" onClick="{{ toInfo }}" style="border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; border-radius: 999px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; place-items: center">Dados</button>
+          <button type="button" class="ya-b" onClick="{{ openTransfer }}" style="border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 700">Transferir</button>
+          <button type="button" class="ya-b" onClick="{{ resolve }}" style="border: none; background: #34d399; color: #062e22; border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 800">{{ resolveLabel }}</button>
+        </div>
+        <div class="ya-msgs" style="flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ msgs }}" as="m">
+            <div class="ya-in" style="{{ m.wrap }}">
+              <sc-if value="{{ m.hasTag }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #F9A8D4; margin-bottom: 4px">{{ m.tag }}</span></sc-if>
+              <div style="{{ m.bubble }}">{{ m.text }}</div>
+              <span style="font-size: 10.5px; opacity: .5; margin-top: 3px">{{ m.time }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ cur.open }}">
+          <div style="padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <sc-for list="{{ quick }}" as="q">
+                <button type="button" class="ya-b" onClick="{{ q.go }}" style="border: 1px solid rgba(167,139,250,.35); background: rgba(124,58,237,.14); color: #E9D5FF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600">/{{ q.k }}</button>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <input aria-label="Mensagem" value="{{ draft }}" onInput="{{ setDraft }}" onKeyDown="{{ onKey }}" placeholder="Escreva uma mensagem…" style="flex: 1; border-radius: 999px; padding: 12px 18px">
+              <button type="button" class="ya-b" onClick="{{ send }}" aria-label="Enviar mensagem" style="width: 46px; height: 46px; border: none; border-radius: 50%; background: linear-gradient(135deg,#7c3aed,#ec4899); color: #fff; font-size: 18px">➤</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cur.expired }}">
+          <div style="padding: 14px; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12.5px; color: #FDE68A">Janela de 24h expirada — envie um template aprovado para reabrir a conversa.</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <sc-for list="{{ tplBtns }}" as="tp">
+                <button type="button" class="ya-b" onClick="{{ tp.go }}" style="border: 1px solid rgba(250,204,21,.4); background: rgba(250,204,21,.12); color: #FEF3C7; border-radius: 12px; padding: 8px 12px; font-size: 12.5px; font-weight: 700">{{ tp.name }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+
+      <aside class="ya-g ya-pi" style="border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+        <button type="button" class="ya-b ya-mo" onClick="{{ toChat }}" style="align-self: flex-start; border: none; background: rgba(255,255,255,.1); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 700">← Voltar à conversa</button>
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="{{ cur.avBig }}">{{ cur.ini }}</span><strong>{{ cur.name }}</strong><span style="font-size: 12px; opacity: .65">Associado desde {{ cur.since }}</span></div>
+        <div style="border-radius: 16px; background: rgba(255,255,255,.06); padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <span style="font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6">Veículo</span>
+          <div style="display: flex; justify-content: space-between"><span style="opacity: .7">Placa</span><strong>{{ cur.placa }}</strong></div>
+          <div style="display: flex; justify-content: space-between"><span style="opacity: .7">Plano</span><strong>{{ cur.plano }}</strong></div>
+        </div>
+        <div style="border-radius: 16px; background: rgba(255,255,255,.06); padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <span style="font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6">Cobrança · SIPROV ao vivo</span>
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="opacity: .7">Situação</span><span style="{{ cur.stStyle }}">{{ cur.situacao }}</span></div>
+          <div style="display: flex; justify-content: space-between"><span style="opacity: .7">Boletos em aberto</span><strong>{{ cur.abertos }}</strong></div>
+          <button type="button" class="ya-b" onClick="{{ segundaVia }}" disabled="{{ cur.noVia }}" style="margin-top: 4px; border: none; border-radius: 12px; padding: 10px; background: rgba(236,72,153,.2); color: #FBCFE8; font-weight: 700; font-size: 12.5px">Enviar 2ª via no chat</button>
+        </div>
+        <div>
+          <span style="font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6">Etiquetas</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+            <sc-for list="{{ tags }}" as="tg"><button type="button" class="ya-b" onClick="{{ tg.go }}" style="{{ tg.style }}">#{{ tg.n }}</button></sc-for>
+          </div>
+        </div>
+        <p style="font-size: 11.5px; opacity: .55; margin: auto 0 0">Dados fictícios para demonstração.</p>
+      </aside>
+    </div>
+  </sc-if>
+
+  <!-- ===== PÁGINAS EM BLOCOS ===== -->
+  <sc-if value="{{ isPage }}">
+    <div class="ya-page" style="position: relative; z-index: 2; padding: 6px 24px 40px; min-height: 820px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px">
+        <div><h1 style="font-size: 28px; letter-spacing: -.03em; margin: 0">{{ page.title }}</h1><p style="margin: 4px 0 0; opacity: .7; font-size: 14px">{{ page.sub }}</p></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{ page.actions }}" as="a"><button type="button" class="ya-b" onClick="{{ a.go }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ page.hasTabs }}">
+        <div class="ya-g ya-tabs" style="display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; margin-bottom: 14px">
+          <sc-for list="{{ page.tabs }}" as="t"><button type="button" class="ya-b" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+        </div>
+      </sc-if>
+
+      <!-- editor de fluxo (Configurações › Fluxos) -->
+      <sc-if value="{{ isFlow }}">
+        <div class="ya-flow" style="display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 14px; height: 640px">
+          <section class="ya-g" style="border-radius: 24px; position: relative; overflow: hidden; background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.2px); background-size: 22px 22px">
+            <div style="position: absolute; left: 20px; top: 16px; display: flex; gap: 8px; align-items: center; z-index: 2"><strong style="font-size: 16px">Fluxo: Boas-vindas Youcar</strong><button type="button" class="ya-b" onClick="{{ toggleFlow }}" style="{{ flowBadge }}">{{ flowState }}</button></div>
+            <div class="ya-fwrap" style="position: absolute; inset: 50px 10px 10px; container-type: size; display: grid; place-items: center">
+              <div class="ya-fbox" style="position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; container-type: inline-size">
+                <svg aria-hidden="true" viewBox="0 0 900 600" style="position: absolute; inset: 0; width: 100%; height: 100%">
+                  <g fill="none" stroke="rgba(196,181,253,.55)" stroke-width="2.5">
+                <path d="M120 120 C 200 120, 200 120, 280 120"></path><path d="M460 120 C 520 120, 520 128, 560 128"></path>
+                <path d="M650 160 C 650 230, 260 220, 230 290"></path><path d="M650 160 C 650 230, 470 220, 470 296"></path><path d="M650 160 C 650 230, 720 220, 720 290"></path>
+                <path d="M470 360 C 470 420, 330 420, 330 470"></path><path d="M470 360 C 470 420, 620 420, 620 470"></path>
+              </g>
+                </svg>
+                <sc-for list="{{ nodes }}" as="nd">
+                  <button type="button" class="ya-b" onClick="{{ nd.go }}" style="{{ nd.box }}"><span style="font-size: max(8px, 1.22cqw); font-weight: 800; letter-spacing: .1em; color: #F5F3FF; opacity: .85">{{ nd.kind }}</span><span style="font-size: max(10px, 1.67cqw); font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ nd.label }}</span></button>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+          <aside class="ya-g ya-in" style="border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #F9A8D4">{{ node.kind }}</span>
+            <strong style="font-size: 20px">{{ node.label }}</strong>
+            <p style="font-size: 13.5px; line-height: 1.55; opacity: .8; margin: 0">{{ node.desc }}</p>
+            <div style="border-radius: 16px; background: rgba(255,255,255,.07); padding: 14px; font-size: 13px; line-height: 1.5; white-space: pre-line">{{ node.cfg }}</div>
+            <p style="font-size: 12px; opacity: .55; margin: auto 0 0">Clique nos blocos do fluxo para inspecionar cada um.</p>
+          </aside>
+        </div>
+      </sc-if>
+
+      <div class="ya-blocks" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 14px">
+        <sc-for list="{{ blocks }}" as="b">
+          <section class="ya-g ya-in" style="{{ b.box }}">
+            <sc-if value="{{ b.hasHead }}">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><strong style="font-size: 15px">{{ b.title }}</strong><span style="font-size: 12px; opacity: .65">{{ b.note }}</span></div>
+            </sc-if>
+            <sc-if value="{{ b.isKpi }}"><span style="font-size: 12.5px; opacity: .72">{{ b.l }}</span><strong style="display: block; font-size: 30px; letter-spacing: -.03em; margin-top: 6px">{{ b.v }}</strong><span style="{{ b.dStyle }}">{{ b.d }}</span></sc-if>
+            <sc-if value="{{ b.isTable }}">
+              <div style="overflow-x: auto"><div style="min-width: 640px">
+                <div style="{{ b.headStyle }}"><sc-for list="{{ b.cols }}" as="h"><span>{{ h }}</span></sc-for></div>
+                <sc-for list="{{ b.rows }}" as="r">
+                  <div class="ya-row" style="{{ r.style }}"><sc-for list="{{ r.cells }}" as="cl"><span style="{{ cl.st }}">{{ cl.t }}</span></sc-for>
+                    <sc-if value="{{ r.hasBtn }}"><button type="button" class="ya-b" onClick="{{ r.go }}" style="border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; justify-self: end">{{ r.btn }}</button></sc-if>
+                  </div>
+                </sc-for>
+              </div></div>
+            </sc-if>
+            <sc-if value="{{ b.isBars }}">
+              <div style="display: flex; align-items: flex-end; gap: 10px; height: 220px">
+                <sc-for list="{{ b.bars }}" as="br"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end"><span style="font-size: 11px; opacity: .75">{{ br.v }}</span><div style="{{ br.style }}"></div><span style="font-size: 11px; opacity: .6">{{ br.l }}</span></div></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isDonut }}">
+              <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap"><div aria-hidden="true" style="{{ b.ring }}"></div>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px"><sc-for list="{{ b.legend }}" as="lg"><span style="display: flex; align-items: center; gap: 8px"><span style="{{ lg.dot }}"></span>{{ lg.l }} <strong>{{ lg.v }}</strong></span></sc-for></div></div>
+            </sc-if>
+            <sc-if value="{{ b.isList }}">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <sc-for list="{{ b.items }}" as="it">
+                  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.05)">
+                    <span style="{{ it.icon }}">{{ it.ic }}</span>
+                    <span style="flex: 1; min-width: 0"><strong style="display: block; font-size: 14px">{{ it.t }}</strong><span style="font-size: 12.5px; opacity: .7">{{ it.s }}</span></span>
+                    <span style="{{ it.badge }}">{{ it.b }}</span>
+                    <sc-if value="{{ it.hasBtn }}"><button type="button" class="ya-b" onClick="{{ it.go }}" style="border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700">{{ it.btn }}</button></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isToggles }}">
+              <div style="display: flex; flex-direction: column">
+                <sc-for list="{{ b.toggles }}" as="tg">
+                  <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08)">
+                    <span style="flex: 1"><strong style="display: block; font-size: 14px">{{ tg.t }}</strong><span style="font-size: 12.5px; opacity: .7">{{ tg.s }}</span></span>
+                    <button type="button" class="ya-b" role="switch" aria-checked="{{ tg.aria }}" aria-label="{{ tg.t }}" onClick="{{ tg.go }}" style="{{ tg.track }}"><span style="{{ tg.knob }}"></span></button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isKanban }}">
+              <div class="ya-kan" style="display: grid; grid-template-columns: repeat(5, minmax(220px,1fr)); gap: 12px; overflow-x: auto">
+                <sc-for list="{{ b.kcols }}" as="kc">
+                  <div style="border-radius: 18px; background: rgba(13,2,33,.35); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 420px">
+                    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 800"><span>{{ kc.label }}</span><span style="opacity: .6">{{ kc.n }}</span></div>
+                    <sc-for list="{{ kc.cards }}" as="kd">
+                      <div class="ya-in" style="border-radius: 14px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); padding: 12px; display: flex; flex-direction: column; gap: 8px">
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ kd.labels }}" as="lb"><span style="{{ lb.st }}">{{ lb.t }}</span></sc-for></div>
+                        <strong style="font-size: 13.5px; line-height: 1.35">{{ kd.t }}</strong>
+                        <div style="display: flex; justify-content: space-between; align-items: center"><span style="{{ kd.prio }}">{{ kd.p }}</span><span style="font-size: 11px; opacity: .7">{{ kd.who }}</span></div>
+                        <div style="display: flex; gap: 6px"><button type="button" class="ya-b" onClick="{{ kd.back }}" disabled="{{ kd.first }}" aria-label="Voltar etapa" style="flex: 1; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; border-radius: 10px; padding: 5px; font-size: 12px">←</button><button type="button" class="ya-b" onClick="{{ kd.fwd }}" disabled="{{ kd.last }}" aria-label="Avançar etapa" style="flex: 1; border: none; background: rgba(168,85,247,.45); color: #fff; border-radius: 10px; padding: 5px; font-size: 12px">→</button></div>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ kc.isFirst }}"><div style="display: flex; gap: 6px"><input aria-label="Nova tarefa" placeholder="Adicionar tarefa…" value="{{ kc.draft }}" onInput="{{ kc.setDraft }}" style="flex: 1; min-width: 0; padding: 8px 10px; font-size: 12.5px"><button type="button" class="ya-b" onClick="{{ kc.add }}" style="border: none; background: #a855f7; color: #fff; border-radius: 10px; padding: 0 10px; font-weight: 800">+</button></div></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isPhone }}">
+              <div style="border-radius: 18px; background: #0b141a; padding: 16px"><div style="background: #005c4b; color: #e9edef; border-radius: 14px 14px 4px 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; white-space: pre-line">{{ b.text }}</div></div>
+              <p style="font-size: 12.5px; line-height: 1.6; opacity: .8; white-space: pre-line; margin: 12px 0 0">{{ b.cfg }}</p>
+            </sc-if>
+            <sc-if value="{{ b.isChecks }}">
+              <div class="ya-chk" style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 18px">
+                <sc-for list="{{ b.checks }}" as="ck"><button type="button" class="ya-b" onClick="{{ ck.go }}" role="checkbox" aria-checked="{{ ck.aria }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; color: #fff; padding: 6px 0; font-size: 13px"><span style="{{ ck.box }}">{{ ck.mark }}</span>{{ ck.t }}</button></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isQr }}">
+              <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
+                <div aria-hidden="true" style="width: 150px; height: 150px; border-radius: 16px; background: #fff; padding: 12px; display: grid; grid-template-columns: repeat(9,1fr); gap: 2px">
+                  <sc-for list="{{ b.qr }}" as="qq"><span style="{{ qq }}"></span></sc-for>
+                </div>
+                <div style="flex: 1; min-width: 200px; font-size: 13.5px; line-height: 1.6; opacity: .85">{{ b.text }}</div>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- modal genérico -->
+  <sc-if value="{{ hasModal }}">
+    <div style="position: absolute; inset: 0; z-index: 20; background: rgba(13,2,33,.6); backdrop-filter: blur(6px); display: grid; place-items: center">
+      <div class="ya-g ya-in" role="dialog" aria-label="{{ modal.title }}" style="width: min(460px, 92%); border-radius: 26px; padding: 24px; background: rgba(42,14,96,.92); display: flex; flex-direction: column; gap: 14px">
+        <strong style="font-size: 19px">{{ modal.title }}</strong>
+        <sc-for list="{{ modal.fields }}" as="f">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{ f.label }}
+            <sc-if value="{{ f.isSelect }}"><select value="{{ f.value }}" onChange="{{ f.set }}"><sc-for list="{{ f.options }}" as="op"><option value="{{ op }}">{{ op }}</option></sc-for></select></sc-if>
+            <sc-if value="{{ f.isInput }}"><input value="{{ f.value }}" onInput="{{ f.set }}" placeholder="{{ f.ph }}"></sc-if>
+          </label>
+        </sc-for>
+        <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="ya-b" onClick="{{ closeModal }}" style="border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; border-radius: 999px; padding: 10px 16px; font-weight: 700">Cancelar</button><button type="button" class="ya-b" onClick="{{ modal.ok }}" style="border: none; background: linear-gradient(135deg,#7c3aed,#ec4899); color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 800">{{ modal.okLabel }}</button></div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ hasToast }}"><div style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 30; background: #fff; color: #1a0845; border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: 13.5px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); animation: yaToast .4s cubic-bezier(.22,1,.36,1) both">{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["conversas","contatos","relatorios","youhub","campanhas","integracoes","configuracoes"],"default":"conversas"},"$preview":{"width":1440,"height":900}}'>
+const CONVS = [
+  { id: 1, name: 'Marina Costa', ini: 'MC', h: 280, fila: 'Financeiro', canal: 'API Meta', time: '09:42', unread: 2, tab: 'aberto', phone: '(41) 9••••-2381', placa: 'BRA2E19', plano: 'Gold', since: '2022', sit: 'Em atraso', ab: 2, tags: ['renovação'],
+    msgs: [['in', 'Oi, bom dia! Meu boleto venceu ontem, consigo pagar ainda?', '09:38'], ['bot', 'Olá, Marina! Sou o assistente da Youcar. Para falar do financeiro, digite 1.', '09:38', 'Fluxo · Boas-vindas'], ['in', '1', '09:39'], ['bot', 'Certo! Já te coloquei na fila do Financeiro. Um atendente responde em instantes.', '09:39', 'Fluxo · Menu'], ['in', 'Obrigada! Aguardo.', '09:42']] },
+  { id: 2, name: 'João Pereira', ini: 'JP', h: 200, fila: 'Eventos', canal: 'WhatsApp', time: '09:31', unread: 1, tab: 'aberto', phone: '(41) 9••••-7720', placa: 'QTX4C88', plano: 'Diamond', since: '2020', sit: 'Em dia', ab: 0, tags: ['evento'],
+    msgs: [['in', 'Bati o carro no estacionamento, como abro um evento?', '09:25'], ['out', 'Sinto muito, João! Me manda fotos do dano e da placa do outro veículo, por favor.', '09:27'], ['in', 'Enviei as fotos agora.', '09:31']] },
+  { id: 3, name: 'Fernanda Lima', ini: 'FL', h: 330, fila: 'Comercial', canal: 'API Meta', time: '09:12', unread: 0, tab: 'aberto', phone: '(41) 9••••-1904', placa: 'PRN7A31', plano: 'Silver', since: '2025', sit: 'Em dia', ab: 0, tags: [],
+    msgs: [['in', 'Quero incluir um segundo carro no plano.', '09:10'], ['out', 'Ótimo! Qual o modelo e o ano do veículo?', '09:12']] },
+  { id: 4, name: 'Ricardo Alves', ini: 'RA', h: 30, fila: 'Vistoria', canal: 'WhatsApp', time: '08:55', unread: 0, tab: 'aberto', phone: '(41) 9••••-5532', placa: 'HKL9B02', plano: 'Gold', since: '2023', sit: 'Em dia', ab: 0, tags: ['vistoria'],
+    msgs: [['in', 'Qual o endereço para a revistoria?', '08:51'], ['out', 'Rua das Araucárias, 120 — das 8h às 17h.', '08:55']] },
+  { id: 5, name: 'Patrícia Rocha', ini: 'PR', h: 150, fila: 'Financeiro', canal: 'API Meta', time: 'ontem', unread: 0, tab: 'pendente', expired: true, phone: '(41) 9••••-8841', placa: 'MZA3D57', plano: 'Gold', since: '2021', sit: 'Em atraso', ab: 1, tags: [],
+    msgs: [['in', 'Preciso da segunda via de outubro.', 'ontem']] },
+  { id: 6, name: 'Carlos Souza', ini: 'CS', h: 60, fila: 'Eventos', canal: 'WhatsApp', time: 'seg', unread: 0, tab: 'finalizado', phone: '(41) 9••••-0193', placa: 'LTR5F24', plano: 'Silver', since: '2019', sit: 'Em dia', ab: 0, tags: [],
+    msgs: [['in', 'Recebi o carro reserva, obrigado!', 'seg'], ['out', 'Por nada, Carlos! Qualquer coisa estamos aqui.', 'seg']] },
+];
+const QUICK = [['boleto', 'Segue o link da 2ª via do seu boleto: youcar.app/2via 🔗'], ['evento', 'Para abrir um evento, envie fotos do dano, CNH e o B.O. se houver.'], ['horario', 'Nosso atendimento é de seg. a sex., das 8h às 18h.']];
+const TEMPLATES = [['cobranca_2via', 'Oi, {{1}}! Identificamos um boleto em aberto. A 2ª via está aqui: {{2}}', 'Aprovado'], ['retomar_atendimento', 'Olá, {{1}}! Podemos continuar seu atendimento? Responda esta mensagem 🙂', 'Aprovado'], ['renovacao_v3', 'Olá, {{1}}! Sua proteção Youcar renova em {{2}}. Quer manter o plano {{3}}?', 'Em análise']];
+const TAGS = ['renovação', 'evento', 'vistoria', 'app', 'vip'];
+const NODES = [
+  { id: 'ini', x: 20, y: 90, w: 100, kind: 'GATILHO', label: 'Início', desc: 'Dispara quando chega a primeira mensagem de um contato sem atendimento aberto.', cfg: 'Canal: todos\nIgnorar: grupos' },
+  { id: 'boas', x: 280, y: 90, w: 180, kind: 'MENSAGEM', label: 'Boas-vindas', desc: 'Saudação com o nome do contato, buscado no cadastro.', cfg: 'Olá, {nome}! Sou o assistente da Youcar.' },
+  { id: 'menu', x: 560, y: 96, w: 180, kind: 'MENU', label: 'Menu principal', desc: 'Opções numeradas; a resposta decide o caminho.', cfg: '1 · Financeiro\n2 · Eventos\n3 · Comercial\nTempo limite: 10 min' },
+  { id: 'fin', x: 140, y: 290, w: 180, kind: 'CONSULTA', label: 'Situação SIPROV', desc: 'Consulta ao vivo a situação do associado antes de entregar ao atendente.', cfg: 'GET /ext/beneficio?cpf={cpf}\nSe em atraso → anexa 2ª via' },
+  { id: 'hor', x: 380, y: 296, w: 180, kind: 'CONDIÇÃO', label: 'Horário comercial?', desc: 'Regra temporal: dias úteis, 8h às 18h, com feriados.', cfg: 'Seg–Sex · 08:00–18:00\nFeriados nacionais' },
+  { id: 'com', x: 640, y: 290, w: 170, kind: 'FILA', label: 'Comercial', desc: 'Distribuição entre os consultores online, por ordem de chegada.', cfg: 'Distribuição: rodízio\nMáx. por atendente: 6' },
+  { id: 'fila', x: 240, y: 470, w: 180, kind: 'FILA', label: 'Eventos', desc: 'Entrega para a equipe de eventos, com prioridade.', cfg: 'Prioridade: alta' },
+  { id: 'fora', x: 530, y: 470, w: 190, kind: 'MENSAGEM', label: 'Fora do horário', desc: 'Avisa o horário e deixa o ticket pendente para o próximo turno.', cfg: 'Voltamos amanhã às 8h. Sua mensagem já está na fila!' },
+];
+const CONTACTS0 = [['Marina Costa', '(41) 9••••-2381', 'renovação', 4], ['João Pereira', '(41) 9••••-7720', 'evento', 7], ['Fernanda Lima', '(41) 9••••-1904', '—', 1], ['Ricardo Alves', '(41) 9••••-5532', 'vistoria', 3], ['Patrícia Rocha', '(41) 9••••-8841', '—', 5], ['Carlos Souza', '(41) 9••••-0193', 'vip', 9], ['Beatriz Nunes', '(41) 9••••-6610', 'app', 2], ['Gustavo Reis', '(41) 9••••-4407', '—', 1]];
+const COLS = [['backlog', 'Backlog'], ['todo', 'A Fazer'], ['in-progress', 'Em Progresso'], ['review', 'Em Revisão'], ['done', 'Concluído']];
+const PRIO = { low: ['Baixa', '#10b981'], medium: ['Média', '#f59e0b'], high: ['Alta', '#f97316'], critical: ['Crítica', '#ef4444'] };
+const LBLC = ['#61bd4f', '#f2d600', '#ff9f1a', '#eb5a46', '#c377e0', '#0079bf', '#00c2e0'];
+const TASKS0 = [
+  { id: 1, col: 'backlog', t: 'Revisar textos do fluxo de boas-vindas', p: 'low', who: 'Luana', labels: ['Fluxos'] },
+  { id: 2, col: 'todo', t: 'Campanha de renovação de janeiro', p: 'high', who: 'Tiago', labels: ['Campanhas', 'Comercial'] },
+  { id: 3, col: 'todo', t: 'Treinar equipe nova no SIPROV', p: 'medium', who: 'Mariana', labels: ['Treinamento'] },
+  { id: 4, col: 'in-progress', t: 'Regras da régua de cobrança D+5', p: 'critical', who: 'Otávio', labels: ['Financeiro'] },
+  { id: 5, col: 'review', t: 'Template "cobranca_2via" na Meta', p: 'high', who: 'Mariana', labels: ['Meta'] },
+  { id: 6, col: 'done', t: 'Migrar contatos do sistema antigo', p: 'medium', who: 'Tiago', labels: ['Migração'] },
+];
+const CAMPS0 = [
+  { id: 1, name: 'Renovação · dezembro', st: 'Ativa', pct: 62, env: 3104, ent: 3051, lid: 2210, list: 'Renovações do mês', tpl: 'renovacao_v3' },
+  { id: 2, name: 'Boletos vencidos', st: 'Finalizada', pct: 100, env: 842, ent: 829, lid: 701, list: 'SIPROV em atraso', tpl: 'cobranca_2via' },
+  { id: 3, name: 'Pesquisa de satisfação', st: 'Agendada', pct: 0, env: 0, ent: 0, lid: 0, list: 'Eventos finalizados', tpl: 'retomar_atendimento' },
+];
+const REGRAS0 = [['Lembrete 3 dias antes', 'D−3 · 09:00 · template cobranca_lembrete', true], ['Vencido no dia seguinte', 'D+1 · 10:00 · template cobranca_2via', true], ['Vencido há 5 dias', 'D+5 · 10:00 · template cobranca_2via', false]];
+const PERMS = ['Chat', 'Relatórios', 'Campanhas', 'Configurações', 'Administração', 'Exportar dados', 'Ver conversas encerradas', 'Ver conversas sem setor', 'Integrações · Meta · Templates', 'Integrações · Siprov · Gestor de Cobranças'];
+const VIEWS = [['conversas', 'Conversas'], ['contatos', 'Contatos'], ['relatorios', 'Relatórios'], ['youhub', 'YouHub'], ['campanhas', 'Campanhas'], ['integracoes', 'Integrações'], ['configuracoes', 'Configurações']];
+const av = (h, s) => 'width: ' + s + 'px; height: ' + s + 'px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: ' + Math.round(s / 3.2) + 'px; color: #fff; background: linear-gradient(135deg, hsl(' + h + ' 70% 55%), hsl(' + (h + 40) + ' 70% 40%))';
+const pill = (on) => 'border: none; border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 700; ' + (on ? 'background: #fff; color: #1a0845' : 'background: transparent; color: rgba(255,255,255,.78)');
+const tone = (k) => ({ ok: 'background: rgba(52,211,153,.18); color: #6EE7B7', warn: 'background: rgba(250,204,21,.18); color: #FDE68A', err: 'background: rgba(251,113,133,.2); color: #FDA4AF', info: 'background: rgba(56,189,248,.2); color: #7DD3FC', mute: 'background: rgba(255,255,255,.1); color: rgba(255,255,255,.75)' })[k] || '';
+const badge = (k) => 'font-size: 11.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; ' + tone(k);
+const fmt = (n) => n.toLocaleString('pt-BR');
+const BTN1 = 'border: none; border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 800; background: linear-gradient(135deg,#7c3aed,#ec4899); color: #fff';
+const BTN2 = 'border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; background: transparent; color: #fff';
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: null, sub: null, tab: 'aberto', sel: 1, q: '', draft: '', extra: {}, done: {}, moved: {}, tagsOn: {}, reopened: {}, node: 'menu', flowOn: true, camp: 1, camps: CAMPS0, contacts: CONTACTS0, cq: '', tasks: TASKS0, tdraft: '', regras: REGRAS0.map((r) => r[2]), perms: { 0: 1, 1: 1, 2: 1, 6: 1 }, msgCfg: [true, false, true, true], setor: 'Todos', modal: null, form: {}, toast: '', mp: 'list' }; this._tk = p.tourKey; }
+  componentDidUpdate() { if (this.props.tourKey !== undefined && this.props.tourKey !== this._tk) { this._tk = this.props.tourKey; const v = this.props.view || this.state.view; const [view, sub] = String(v).split(':'); this.setState({ view, sub: sub || null, modal: null }); } }
+  componentWillUnmount() { clearTimeout(this._tt); }
+  notify(t) { clearTimeout(this._tt); this.setState({ toast: t }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  push(text, kind, tag) { const id = this.state.sel, ex = this.state.extra, now = new Date(), t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'); this.setState({ extra: { ...ex, [id]: (ex[id] || []).concat([[kind || 'out', text, t, tag]]) }, draft: '' }); }
+  openModal(m) { this.setState({ modal: m, form: m.init || {} }); }
+  renderVals() {
+    const s = this.state, raw = String(s.view || this.props.view || 'conversas'), [view0, sub0] = raw.split(':'), view = view0, F = s.form;
+    const go = (v, sub) => () => this.setState({ view: v, sub: sub || null });
+    const tabOf = (c) => (s.done[c.id] ? 'finalizado' : s.reopened[c.id] ? 'aberto' : c.tab);
+    const counts = { aberto: 0, pendente: 0, finalizado: 0 }; CONVS.forEach((c) => counts[tabOf(c)]++);
+    const cur0 = CONVS.find((c) => c.id === s.sel) || CONVS[0], expired = !!cur0.expired && !s.reopened[cur0.id];
+    const fila = s.moved[cur0.id] || cur0.fila;
+    const node = NODES.find((n) => n.id === s.node) || NODES[2];
+    const sub = s.sub || sub0 || ({ configuracoes: 'perfil', integracoes: 'siprov', youhub: 'quadro' })[view] || null;
+    const tabsOf = (arr) => arr.map(([k, l]) => ({ label: l, go: () => this.setState({ view, sub: k }), style: pill(sub === k) }));
+    const span = (n, extra) => 'grid-column: span ' + n + '; border-radius: 22px; padding: 18px 20px; ' + (extra || '');
+    const kpi = (l, v, d, n, k) => ({ isKpi: true, box: span(n || 3), l, v, d, dStyle: 'font-size: 12px; ' + (k === 'down' ? 'color: #FDA4AF' : 'color: #6EE7B7') });
+    const table = (title, note, cols, rows, n, grid) => { const g = grid || 'repeat(' + cols.length + ', minmax(0,1fr))'; return { isTable: true, hasHead: !!title, title, note, box: span(n || 12), cols, headStyle: 'display: grid; grid-template-columns: ' + g + '; gap: 12px; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .6; padding: 0 12px 8px', rows: rows.map((r) => ({ cells: r.cells.map((c) => (typeof c === 'string' || typeof c === 'number' ? { t: String(c), st: 'min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap' } : { t: c.t, st: c.b ? badge(c.b) + '; justify-self: start' : c.st })), hasBtn: !!r.btn, btn: r.btn, go: r.go, style: 'display: grid; grid-template-columns: ' + g + '; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 12px; font-size: 13.5px' })) }; };
+    const bars = (title, note, data, n) => { const mx = Math.max(...data.map((d) => d[1])) || 1; return { isBars: true, hasHead: true, title, note, box: span(n || 8), bars: data.map(([l, v]) => ({ l, v, style: 'width: 100%; max-width: 40px; border-radius: 10px 10px 4px 4px; transform-origin: bottom; animation: yaGrow .8s cubic-bezier(.22,1,.36,1) both; background: linear-gradient(180deg,#c084fc,#7c3aed); height: ' + Math.max(3, Math.round(v / mx * 82)) + '%' })) }; };
+    const donut = (title, segs, n) => { const tot = segs.reduce((a, x) => a + x[1], 0); let acc = 0; const parts = segs.map(([l, v, c]) => { const a = acc; acc += v / tot * 100; return c + ' ' + a + '% ' + acc + '%'; }); return { isDonut: true, hasHead: true, title, box: span(n || 4), ring: 'width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(' + parts.join(',') + '); -webkit-mask: radial-gradient(circle, transparent 52%, #000 53%); mask: radial-gradient(circle, transparent 52%, #000 53%)', legend: segs.map(([l, v, c]) => ({ l, v: Math.round(v / tot * 100) + '%', dot: 'width: 10px; height: 10px; border-radius: 50%; background: ' + c })) }; };
+    const list = (title, note, items, n) => ({ isList: true, hasHead: !!title, title, note, box: span(n || 6), items: items.map((it) => ({ ...it, hasBtn: !!it.btn, icon: 'width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 16px; background: rgba(168,85,247,.25)', badge: it.bk ? badge(it.bk) : 'display: none' })) });
+    const toggles = (title, note, items, n) => ({ isToggles: true, hasHead: true, title, note, box: span(n || 6), toggles: items.map(([t, sx, on, fn]) => ({ t, s: sx, aria: on ? 'true' : 'false', go: fn, track: 'flex: none; width: 46px; height: 26px; border: none; border-radius: 999px; padding: 3px; ' + (on ? 'background: #a855f7' : 'background: rgba(255,255,255,.2)'), knob: 'display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s cubic-bezier(.34,1.32,.5,1); transform: translateX(' + (on ? 20 : 0) + 'px)' })) });
+    let page = { title: '', sub: '', actions: [], tabs: [] }, blocks = [];
+
+    if (view === 'contatos') {
+      const q = s.cq.toLowerCase(), rows = s.contacts.filter((c) => !q || c[0].toLowerCase().includes(q) || c[1].includes(q));
+      page = { title: 'Contatos', sub: s.contacts.length + ' contatos · sincronizados com o WhatsApp', actions: [{ label: 'Importar', style: BTN2, go: () => this.notify('Importação: envie um .csv com nome e número.') }, { label: 'Exportar', style: BTN2, go: () => this.notify('Exportando ' + s.contacts.length + ' contatos em .csv…') }, { label: '+ Novo Contato', style: BTN1, go: () => this.openModal({ kind: 'contato', title: 'Novo Contato', okLabel: 'Salvar', fields: [['nome', 'Nome', 'Ex.: Ana Souza'], ['num', 'Número', '(41) 9 0000-0000'], ['mail', 'E-mail', 'opcional']] }) }] };
+      blocks = [{ ...table('', '', ['Contato', 'Telefone', 'Tags', 'Tickets', 'Ações'], rows.map((c) => ({ cells: [c[0], c[1], c[2] === '—' ? '—' : { t: '#' + c[2], b: 'info' }, String(c[3])], btn: 'Conversar', go: () => { const cv = CONVS.find((x) => x.name === c[0]); this.setState({ view: 'conversas', sel: cv ? cv.id : 1, tab: cv ? tabOf(cv) : 'aberto' }); } })), 12, '2fr 1.4fr 1fr .6fr 120px'), searchSlot: true }];
+      blocks.unshift({ isToggles: false, box: 'display: none' });
+    }
+    if (view === 'relatorios') {
+      const m = { Todos: 1, Financeiro: .42, Eventos: .26, Comercial: .2, Vistoria: .12 }[s.setor] || 1, k = (n) => fmt(Math.round(n * m));
+      page = { title: 'Relatórios & Análises', sub: 'Últimos 7 dias · Setor: ' + s.setor, actions: ['Todos', 'Financeiro', 'Eventos', 'Comercial'].map((x) => ({ label: x, style: pill(s.setor === x) + '; border: 1px solid rgba(255,255,255,.18)', go: () => this.setState({ setor: x }) })).concat([{ label: 'Exportar PDF', style: BTN1, go: () => this.notify('Relatório de Atendimento gerado em PDF.') }]) };
+      blocks = [kpi('Total de Tickets', k(1498), '+12% vs. semana anterior', 2), kpi('Resolvidos', k(1311), '87,5% do total', 2), kpi('Tempo Médio', '3m24s', '−18% no mês', 2), kpi('Satisfação', '4,7', '312 respostas', 2), kpi('Novos Contatos', k(286), '+41 vs. semana anterior', 2), kpi('Em Espera', k(14), 'agora', 2, 'down'),
+        bars('Tickets por Dia', 'abertos', [['Seg', 248], ['Ter', 231], ['Qua', 262], ['Qui', 219], ['Sex', 274], ['Sáb', 151], ['Dom', 113]].map(([d, v]) => [d, Math.round(v * m)]), 8),
+        donut('Status dos Tickets', [['Resolvidos', 87, '#34d399'], ['Aguardando', 8, '#facc15'], ['Pendentes', 5, '#fb7185']], 4),
+        donut('Tickets por Fila', [['Financeiro', 42, '#a855f7'], ['Eventos', 26, '#ec4899'], ['Comercial', 20, '#38bdf8'], ['Vistoria', 12, '#34d399']], 4),
+        table('Ranking de atendentes', 'tempo médio de atendimento', ['Atendente', 'Setor', 'Atendimentos', 'TMA', 'Satisfação'], [['Mariana R.', 'Financeiro', 48, '3m10s', '4,9'], ['Tiago S.', 'Comercial', 41, '3m42s', '4,8'], ['Luana P.', 'Eventos', 37, '2m58s', '4,6'], ['Otávio M.', 'Financeiro', 29, '4m05s', '4,5']].map((r) => ({ cells: r.map(String) })), 8)];
+    }
+    if (view === 'youhub') {
+      page = { title: 'YouHub', sub: 'Seu organizador de tarefas', actions: [{ label: '+ Novo projeto', style: BTN1, go: () => this.notify('Projeto criado: "Operação Youcar 2027".') }], tabs: tabsOf([['quadro', 'Quadro'], ['panorama', 'Panorama geral'], ['backlog', 'Meu backlog']]) };
+      page.hasTabs = true;
+      if (sub === 'panorama') blocks = [list('Projetos', 'progresso', [['🚗', 'Operação Youcar', '24 tarefas · 18 concluídas', '75%', 'ok'], ['📣', 'Campanhas Q1', '9 tarefas · 3 concluídas', '33%', 'warn'], ['🧩', 'Integrações', '12 tarefas · 10 concluídas', '83%', 'ok']].map(([ic, t, sx, b, bk]) => ({ ic, t, s: sx, b, bk })), 6), donut('Tarefas por prioridade', [['Baixa', 6, '#10b981'], ['Média', 9, '#f59e0b'], ['Alta', 7, '#f97316'], ['Crítica', 2, '#ef4444']], 6)];
+      else if (sub === 'backlog') blocks = [list('Minhas tarefas', 'atribuídas a você', s.tasks.filter((t) => t.col !== 'done').map((t) => ({ ic: '•', t: t.t, s: COLS.find((c) => c[0] === t.col)[1] + ' · ' + t.who, b: PRIO[t.p][0], bk: t.p === 'critical' ? 'err' : t.p === 'high' ? 'warn' : 'mute' })), 12)];
+      else blocks = [{ isKanban: true, box: span(12, 'padding: 14px'), kcols: COLS.map(([k, l], ci) => { const cards = s.tasks.filter((t) => t.col === k); return { label: l, n: cards.length, isFirst: ci === 0, draft: s.tdraft, setDraft: (e) => this.setState({ tdraft: e.target.value }), add: () => { if (!s.tdraft.trim()) return; this.setState({ tdraft: '', tasks: s.tasks.concat([{ id: Date.now(), col: 'backlog', t: s.tdraft.trim(), p: 'medium', who: 'Você', labels: ['Nova'] }]) }); }, cards: cards.map((t) => ({ t: t.t, who: t.who, p: PRIO[t.p][0], prio: 'font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #fff; background: ' + PRIO[t.p][1], labels: t.labels.map((x, i) => ({ t: x, st: 'font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; color: #111; background: ' + LBLC[(x.length + i) % LBLC.length] })), first: ci === 0, last: ci === COLS.length - 1, back: () => this.setState({ tasks: s.tasks.map((x) => (x.id === t.id ? { ...x, col: COLS[Math.max(0, ci - 1)][0] } : x)) }), fwd: () => this.setState({ tasks: s.tasks.map((x) => (x.id === t.id ? { ...x, col: COLS[Math.min(COLS.length - 1, ci + 1)][0] } : x)) }) })) }; }) }];
+    }
+    if (view === 'campanhas') {
+      const cps = s.camps, sel = cps.find((c) => c.id === s.camp) || cps[0], stK = { Ativa: 'info', Finalizada: 'ok', Agendada: 'warn', Pausada: 'mute', Rascunho: 'mute' };
+      const tpl = TEMPLATES.find((t) => t[0] === sel.tpl) || TEMPLATES[0];
+      page = { title: 'Campanhas', sub: 'Gerencie seus disparos em massa', actions: [{ label: 'Listas', style: BTN2, go: () => this.notify('3 listas: Renovações do mês, SIPROV em atraso, Eventos finalizados.') }, { label: '+ Nova Campanha', style: BTN1, go: () => this.openModal({ kind: 'campanha', title: 'Nova Campanha', okLabel: 'Agendar', init: { nome: '', lista: 'SIPROV em atraso', tpl: 'cobranca_2via' }, fields: [['nome', 'Nome da campanha', 'Ex.: Boletos de janeiro'], ['lista', 'Lista de contatos', '', ['Renovações do mês', 'SIPROV em atraso', 'Eventos finalizados']], ['tpl', 'Template aprovado (Meta)', '', ['cobranca_2via', 'retomar_atendimento']]] }) }] };
+      blocks = [kpi('Total de Contatos', fmt(4120), '3 listas', 3), kpi('Mensagens Enviadas', fmt(cps.reduce((a, c) => a + c.env, 0)), 'API oficial Meta', 3), kpi('Taxa de Leitura', '74%', 'acima da média', 3), kpi('Campanhas Ativas', String(cps.filter((c) => c.st === 'Ativa').length), 'agora', 3),
+        table('Campanhas', 'clique para ver o template', ['Campanha', 'Status', 'Progresso', 'Enviadas', 'Entregues', 'Lidas'], cps.map((c) => ({ cells: [c.name, { t: c.st, b: stK[c.st] }, c.pct + '%', fmt(c.env), fmt(c.ent), fmt(c.lid)], btn: c.st === 'Ativa' ? 'Pausar' : c.st === 'Pausada' ? 'Retomar' : 'Ver', go: () => { if (c.st === 'Ativa' || c.st === 'Pausada') this.setState({ camp: c.id, camps: cps.map((x) => (x.id === c.id ? { ...x, st: c.st === 'Ativa' ? 'Pausada' : 'Ativa' } : x)) }); else this.setState({ camp: c.id }); } })), 8, '1.6fr 1fr .8fr .8fr .8fr .7fr 100px'),
+        { isPhone: true, hasHead: true, title: 'Prévia · ' + sel.name, note: tpl[0], box: span(4), text: tpl[1], cfg: 'Lista: ' + sel.list + '\nCanal: API oficial Meta\nRitmo: 40 msgs/min\nFalhas reenviadas em 1 clique' }];
+    }
+    if (view === 'integracoes') {
+      page = { title: 'Integrações', sub: 'Meta, Aeasy e Siprov conectados ao atendimento', tabs: tabsOf([['meta', 'Meta'], ['aeasy', 'Aeasy'], ['siprov', 'Siprov']]), hasTabs: true };
+      if (sub === 'meta') blocks = [table('Templates', 'sincronizados com a Meta', ['Nome', 'Categoria', 'Idioma', 'Status'], TEMPLATES.map((t) => ({ cells: [t[0], 'UTILITY', 'pt_BR', { t: t[2], b: t[2] === 'Aprovado' ? 'ok' : 'warn' }] })), 8), list('Definições', '', [{ ic: '☎', t: 'Número oficial', s: '+55 41 3•••-••20 · verificado', b: 'Conectado', bk: 'ok' }, { ic: '⚙', t: 'Webhook', s: 'mensagens, status e templates', b: 'Ativo', bk: 'ok' }], 4)];
+      else if (sub === 'aeasy') blocks = [list('Aeasy', 'sistema anterior — em modo leitura', [{ ic: '🗂', t: 'Histórico de associados', s: 'consultas por CPF e placa', b: 'Leitura', bk: 'mute' }, { ic: '💳', t: 'Gestor de Cobranças (legado)', s: 'desativado após a migração para o SIPROV', b: 'Desligado', bk: 'mute' }], 12)];
+      else blocks = [toggles('Gestor de Cobranças', 'régua automática pelo WhatsApp', REGRAS0.map((r, i) => [r[0], r[1], s.regras[i], () => this.setState({ regras: s.regras.map((x, j) => (j === i ? !x : x)) })]), 7),
+        list('Black List', 'não recebem cobrança automática', [{ ic: '⛔', t: 'Gustavo Reis', s: 'acordo em andamento', btn: 'Remover', go: () => this.notify('Gustavo Reis voltou à régua de cobrança.') }, { ic: '⛔', t: 'Beatriz Nunes', s: 'pediu contato por e-mail', btn: 'Remover', go: () => this.notify('Beatriz Nunes voltou à régua de cobrança.') }], 5),
+        table('Definições SIPROV', 'consulta ao vivo', ['Recurso', 'Endpoint', 'Cache', 'Status'], [['Autenticação', 'POST /ext/autenticacao', 'token 12h', { t: 'OK', b: 'ok' }], ['Benefício do associado', 'GET /ext/beneficio', '60 s', { t: 'OK', b: 'ok' }], ['Planos', 'GET /ext/negociacao', '1 h', { t: 'OK', b: 'ok' }]].map((c) => ({ cells: c })), 12)];
+    }
+    if (view === 'configuracoes') {
+      page = { title: 'Configurações', sub: 'Perfil, equipes, mensagens, fluxos e conexões', tabs: tabsOf([['perfil', 'Perfil'], ['equipes', 'Equipes'], ['mensagens', 'Mensagens'], ['fluxos', 'Fluxos'], ['whatsapp', 'WhatsApp']]), hasTabs: true };
+      if (sub === 'perfil') blocks = [list('Meu perfil', '', [{ ic: '👤', t: 'Mariana Ramos', s: 'mariana@youcar.demo · Financeiro', b: 'Supervisora', bk: 'info' }, { ic: '✍', t: 'Assinatura nas mensagens', s: '"Mariana:" no início de cada resposta', b: 'Ligada', bk: 'ok' }, { ic: '🌙', t: 'Tema', s: 'Escuro (salvo no perfil)', b: 'Escuro', bk: 'mute' }], 6)];
+      if (sub === 'equipes') blocks = [table('Equipes & Colaboradores', 'gerencie equipes, membros e cargos', ['Nome', 'Usuário', 'Equipe', 'Cargo'], [['Mariana Ramos', 'mariana', 'Financeiro', 'Supervisora'], ['Tiago Santos', 'tiago', 'Comercial', 'Consultor'], ['Luana Prado', 'luana', 'Eventos', 'Atendente'], ['Otávio Melo', 'otavio', 'Financeiro', 'Atendente']].map((c) => ({ cells: c, btn: 'Reset Senha', go: () => this.notify('Link de nova senha enviado para ' + c[0] + '.') })), 7, '1.4fr 1fr 1fr 1fr 120px'),
+        { isChecks: true, hasHead: true, title: 'Permissões · cargo Atendente', note: 'RBAC por cargo', box: span(5), checks: PERMS.map((p, i) => ({ t: p, aria: s.perms[i] ? 'true' : 'false', mark: s.perms[i] ? '✓' : '', box: 'width: 20px; height: 20px; flex: none; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 800; ' + (s.perms[i] ? 'background: #a855f7; color: #fff' : 'border: 1px solid rgba(255,255,255,.35)'), go: () => this.setState({ perms: { ...s.perms, [i]: !s.perms[i] } }) })) },
+        list('Horário de atendimento', 'por equipe', [['Seg–Sex', '08:00 até 18:00'], ['Sáb', '08:00 até 12:00'], ['Dom', 'fechado — mensagem automática']].map(([t, sx]) => ({ ic: '🕘', t, s: sx })), 7)];
+      if (sub === 'mensagens') blocks = [toggles('Configurações de Mensagens', '', [['Múltiplos tickets por contacto', 'um contato pode ter atendimentos em setores diferentes'], ['Conversas de grupo', 'grupos do WhatsApp entram como tickets'], ['Assinatura do colaborador', 'o nome do atendente vai no começo da mensagem'], ['Mensagem automática', 'fora do horário, responde e deixa pendente']].map(([t, sx], i) => [t, sx, s.msgCfg[i], () => this.setState({ msgCfg: s.msgCfg.map((x, j) => (j === i ? !x : x)) })]), 7), { isPhone: true, hasHead: true, title: 'Mensagem de transferência', note: 'prévia', box: span(5), text: 'Mariana:\nVou te transferir para a equipe de Eventos, que cuida do seu caso. Um instante! 🙂', cfg: 'Enviada quando o ticket muda de setor' }];
+      if (sub === 'whatsapp') blocks = [list('Conexões WhatsApp', '', [{ ic: '🟢', t: 'Youcar Oficial', s: 'API Meta · +55 41 3•••-••20', b: 'Conectado', bk: 'ok' }, { ic: '🟢', t: 'Youcar Eventos', s: 'conexão direta · +55 41 9•••-••77', b: 'Conectado', bk: 'ok' }, { ic: '⚪', t: 'Comercial 2', s: 'aguardando leitura do QR Code', b: 'Pendente', bk: 'warn', btn: 'Gerar QR', go: () => this.notify('Novo QR Code gerado. Escaneie no celular.') }], 7),
+        { isQr: true, hasHead: true, title: 'Conectar novo número', box: span(5), qr: Array.from({ length: 81 }, (_, i) => 'display: block; aspect-ratio: 1; border-radius: 2px; background: ' + (((i * 7 + (i >> 2)) % 3 === 0 || [0, 1, 2, 9, 11, 18, 19, 20, 6, 7, 8, 15, 17, 24, 25, 26, 54, 55, 56, 63, 65, 72, 73, 74].includes(i)) ? '#1a0845' : '#fff')), text: 'Abra o WhatsApp › Aparelhos conectados › Conectar um aparelho. A sessão fica salva no servidor e reconecta sozinha.' }];
+    }
+    const isFlow = view === 'configuracoes' && sub === 'fluxos';
+    const modal = s.modal;
+    return {
+      nav: VIEWS.map(([k, l]) => ({ label: l, style: pill(view === k), go: go(k) })),
+      mp: s.mp, toList: () => this.setState({ mp: 'list' }), toChat: () => this.setState({ mp: 'chat' }), toInfo: () => this.setState({ mp: 'info' }),
+      isConv: view === 'conversas', isPage: view !== 'conversas', isFlow, page: { ...page, hasTabs: !!(page.tabs && page.tabs.length) }, blocks: blocks.filter((b) => b.box !== 'display: none').map((b) => ({ hasHead: false, isKpi: false, isTable: false, isBars: false, isDonut: false, isList: false, isToggles: false, isKanban: false, isPhone: false, isChecks: false, isQr: false, ...b })),
+      tabs: [['aberto', 'Aberto'], ['pendente', 'Pendente'], ['finalizado', 'Finalizado']].map(([k, l]) => ({ label: l, n: counts[k], go: () => this.setState({ tab: k }), style: 'flex: 1; border: none; border-radius: 12px; padding: 8px 6px; font-size: 12px; font-weight: 700; ' + (s.tab === k ? 'background: rgba(167,139,250,.3); color: #fff' : 'background: rgba(255,255,255,.05); color: rgba(255,255,255,.7)') })),
+      q: s.q, setQ: (e) => this.setState({ q: e.target.value }),
+      list: CONVS.filter((c) => tabOf(c) === s.tab && (!s.q || c.name.toLowerCase().includes(s.q.toLowerCase()))).map((c) => { const ex = s.extra[c.id] || [], last = ex.length ? ex[ex.length - 1][1] : c.msgs[c.msgs.length - 1][1]; return { ...c, fila: s.moved[c.id] || c.fila, last, avStyle: av(c.h, 40), hasUnread: c.unread > 0 && c.id !== s.sel && !ex.length, go: () => this.setState({ sel: c.id, mp: 'chat' }), style: 'width: 100%; display: flex; gap: 10px; align-items: center; border: none; color: inherit; border-radius: 16px; padding: 10px; margin-top: 4px; ' + (c.id === s.sel ? 'background: rgba(167,139,250,.22)' : 'background: transparent') }; }),
+      listEmpty: !CONVS.some((c) => tabOf(c) === s.tab && (!s.q || c.name.toLowerCase().includes(s.q.toLowerCase()))),
+      cur: { ...cur0, fila, open: !expired, expired, avStyle: av(cur0.h, 42), avBig: av(cur0.h, 72), situacao: cur0.sit, abertos: cur0.ab, noVia: !cur0.ab || expired, janela: expired ? 'Janela 24h expirada' : 'Janela 24h aberta', janStyle: badge(expired ? 'warn' : 'ok'), stStyle: badge(cur0.sit === 'Em dia' ? 'ok' : 'err') },
+      msgs: cur0.msgs.concat(s.extra[cur0.id] || []).map(([k, text, time, tag]) => ({ text, time, hasTag: !!tag, tag, wrap: 'display: flex; flex-direction: column; max-width: 68%; ' + (k === 'in' ? 'align-self: flex-start' : k === 'sys' ? 'align-self: center; align-items: center' : 'align-self: flex-end; align-items: flex-end'),
+        bubble: 'padding: 11px 15px; font-size: 14px; line-height: 1.5; ' + (k === 'in' ? 'border-radius: 18px 18px 18px 6px; background: rgba(255,255,255,.1)' : k === 'sys' ? 'border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.08); padding: 6px 12px' : k === 'bot' ? 'border-radius: 18px 18px 6px 18px; background: rgba(236,72,153,.22); border: 1px solid rgba(236,72,153,.35)' : 'border-radius: 18px 18px 6px 18px; background: linear-gradient(135deg,#7c3aed,#a855f7)') })),
+      quick: QUICK.map(([k, t]) => ({ k, go: () => this.push(t) })),
+      tplBtns: TEMPLATES.filter((t) => t[2] === 'Aprovado').map((t) => ({ name: t[0], go: () => { this.push(t[1].replace('{{1}}', cur0.name.split(' ')[0]).replace('{{2}}', 'youcar.app/2via'), 'out', 'Template · ' + t[0]); this.setState({ reopened: { ...s.reopened, [cur0.id]: true }, tab: 'aberto' }); this.notify('Template enviado — conversa reaberta.'); } })),
+      tags: TAGS.map((t) => { const on = (s.tagsOn[cur0.id] || cur0.tags).includes(t); return { n: t, go: () => { const arr = s.tagsOn[cur0.id] || cur0.tags; this.setState({ tagsOn: { ...s.tagsOn, [cur0.id]: on ? arr.filter((x) => x !== t) : arr.concat(t) } }); }, style: 'border: none; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; color: #fff; ' + (on ? 'background: #a855f7' : 'background: rgba(255,255,255,.08)') }; }),
+      draft: s.draft, setDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' && s.draft.trim()) this.push(s.draft.trim()); },
+      send: () => { if (s.draft.trim()) this.push(s.draft.trim()); },
+      segundaVia: () => this.push('Segue a 2ª via do seu boleto em aberto: youcar.app/2via/••••' + cur0.id + ' 🔗'),
+      resolve: () => this.setState({ done: { ...s.done, [cur0.id]: !s.done[cur0.id] } }), resolveLabel: s.done[cur0.id] ? 'Reabrir' : 'Resolver',
+      openTransfer: () => this.openModal({ kind: 'transfer', title: 'Transferir atendimento', okLabel: 'Transferir', init: { setor: 'Eventos', quem: 'Qualquer atendente' }, fields: [['setor', 'Encaminhar para o setor', '', ['Financeiro', 'Eventos', 'Comercial', 'Vistoria']], ['quem', 'Colaborador', '', ['Qualquer atendente', 'Luana Prado', 'Tiago Santos', 'Otávio Melo']]] }),
+      newTicket: () => this.openModal({ kind: 'contato', title: 'Nova Conversa', okLabel: 'Criar e Iniciar', fields: [['nome', 'Nome', 'Ex.: Ana Souza'], ['num', 'Número', '(41) 9 0000-0000']] }),
+      nodes: NODES.map((n) => ({ ...n, tx: n.x + 16, ty1: n.y + 24, ty2: n.y + 46, fill: n.id === s.node ? 'rgba(168,85,247,.55)' : 'rgba(30,12,70,.85)', stroke: n.id === s.node ? '#F0ABFC' : 'rgba(196,181,253,.45)', box: 'position: absolute; left: ' + (n.x / 9) + '%; top: ' + (n.y / 6) + '%; width: ' + (n.w / 9) + '%; height: ' + (64 / 6) + '%; border-radius: 1.6cqw; border: 2px solid ' + (n.id === s.node ? '#F0ABFC' : 'rgba(196,181,253,.45)') + '; background: ' + (n.id === s.node ? 'rgba(168,85,247,.55)' : 'rgba(30,12,70,.85)') + '; color: inherit; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .3cqw; padding: 0 1.7cqw; text-align: left; overflow: hidden', go: () => this.setState({ node: n.id }) })),
+      node, flowState: s.flowOn ? 'Ativo' : 'Pausado', flowBadge: 'border: none; ' + badge(s.flowOn ? 'ok' : 'mute'), toggleFlow: () => { this.setState({ flowOn: !s.flowOn }); this.notify(s.flowOn ? 'Fluxo pausado: novas conversas vão direto para a fila.' : 'Fluxo reativado.'); },
+      hasModal: !!modal, closeModal: () => this.setState({ modal: null }),
+      modal: modal ? { title: modal.title, okLabel: modal.okLabel, fields: modal.fields.map(([k, label, ph, opts]) => ({ label, ph, isSelect: !!opts, isInput: !opts, options: opts || [], value: F[k] || '', set: (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value } }) })),
+        ok: () => { const f = this.state.form; if (modal.kind === 'contato') { if (!f.nome) return this.notify('Preencha o nome.'); this.setState({ modal: null, contacts: [[f.nome, f.num || '(41) 9••••-0000', '—', 0]].concat(s.contacts) }); this.notify(f.nome + ' adicionado aos contatos.'); }
+          else if (modal.kind === 'transfer') { this.setState({ modal: null, moved: { ...s.moved, [cur0.id]: f.setor } }); this.push('Atendimento transferido para ' + f.setor + (f.quem && f.quem !== 'Qualquer atendente' ? ' · ' + f.quem : ''), 'sys'); }
+          else if (modal.kind === 'campanha') { if (!f.nome) return this.notify('Dê um nome para a campanha.'); this.setState({ modal: null, camps: s.camps.concat([{ id: Date.now(), name: f.nome, st: 'Agendada', pct: 0, env: 0, ent: 0, lid: 0, list: f.lista, tpl: f.tpl }]) }); this.notify('Campanha agendada para amanhã às 09:00.'); } } } : { title: '', okLabel: '', fields: [], ok: () => {} },
+      hasToast: !!s.toast, toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- LEFT ICON RAIL -->
+    <div style="width:84px;flex:0 0 84px;background:linear-gradient(180deg,#0c1220,#080c14);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:3">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:50px;width:auto;margin-bottom:12px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <a href="#crt-dashboard" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">INÍCIO</span>
+      </div></a>
+      <a href="#crt-elenco" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 14.4a5.5 5.5 0 0 1 3.5 5.1"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">ELENCO</span>
+      </div></a>
+      <a href="#crt-mercado" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer;position:relative" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">TROCAS</span>
+      </div></a>
+      <a href="#crt-jogos" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">JOGOS</span>
+      </div></a>
+      <a href="#crt-liga" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;background:rgba(245,132,38,.14);border-left:3px solid #F58426">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0Z"/><path d="M6 5H3.5v2a3 3 0 0 0 3 3M18 5h2.5v2a3 3 0 0 1-3 3"/><path d="M9 15h6M10 20h4M12 15v5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:700;color:#F58426;letter-spacing:.06em">LIGA</span>
+      </div></a>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;width:60px;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">AJUSTES</span>
+      </div>
+      <a href="#crt-conta" data-usernav style="text-decoration:none;display:contents"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:6px">{{ profInitials }}</div></a>
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative">
+
+      <!-- TOP BAR -->
+      <div style="position:relative;height:92px;flex:0 0 92px;display:flex;align-items:center;gap:20px;padding:0 22px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:6;overflow:visible">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+        <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonLabel }}</span>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+          <div style="display:flex;align-items:center;gap:8px"><div style="display:flex"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);border:2px solid #0a0f1a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">{{ profInitials }}</div><sc-if value="{{ hasOthersOnline }}"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#1D6FB8,#0e4d86);border:2px solid #0a0f1a;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">{{ othersOnline }}</div></sc-if></div><span style="font-size:11px;color:#8fa0ba;font-weight:600">{{ onlineLabel }}</span></div>
+          <div data-crt-native-hud="1" style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:flex-end;background:rgba(4,7,12,.62);border:1px solid rgba(34,197,94,.4);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)">
+            <div style="display:flex;align-items:center;gap:11px;padding:6px 14px 6px 6px">
+              <div style="position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(#22c55e 0 {{ hudPct }}%,rgba(255,255,255,.12) {{ hudPct }}% 100%);display:flex;align-items:center;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#0a1830;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:12px;color:#eafff1">{{ hudClock }}</span></div></div>
+              <div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#22c55e;font-weight:700;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span>{{ hudTurnLabel }}</span><span style="font-size:11.5px;color:#e6ebf3;font-weight:600">{{ hudSub }}</span></div>
+            </div>
+            <sc-if value="{{ isCommissioner }}">
+            <div style="display:flex;align-items:center;gap:8px;padding:5px 12px;width:100%;background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(245,197,66,.04));border-top:1px solid rgba(245,197,66,.22)">
+              <span class="cr-cond" style="font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#F5C542;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F5C542"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.4 5.7 21 7 13.8 2 9l7.1-.7z"/></svg>Comissário</span>
+              <span onClick="{{ hudTogglePace }}" class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">{{ hudPaceLabel }} ▾</span>
+              <sc-if value="{{ hudIsTimed }}"><span onClick="{{ hudCycleDur }}" class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;cursor:pointer">{{ hudDurLabel }} ▾</span></sc-if>
+              <span onClick="{{ hudAdvance }}" class="cr-cond" style="font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:3px 10px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:4px"><svg width="8" height="8" viewBox="0 0 24 24" fill="#0a0f1a"><path d="M6 4l14 8-14 8z"/></svg>Avançar</span>
+            </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN HEADER -->
+      <div style="position:relative;z-index:1;flex:0 0 62px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,rgba(245,132,38,.14),rgba(245,132,38,.02));border-bottom:1px solid rgba(255,255,255,.06)">
+        <span class="cr-cond" style="font-weight:900;font-size:21px;color:#fff;text-transform:uppercase;letter-spacing:.02em">Panorama da Liga</span>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:8px">
+          <span class="cr-cond" onClick="{{ tClass.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tClass.color }};background:{{ tClass.bg }};padding:7px 15px;border-radius:8px;cursor:pointer">Classificação</span>
+          <span class="cr-cond" onClick="{{ tLead.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tLead.color }};background:{{ tLead.bg }};padding:7px 13px;border-radius:8px;cursor:pointer">Líderes</span>
+          <span class="cr-cond" onClick="{{ tPO.on }}" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ tPO.color }};background:{{ tPO.bg }};padding:7px 13px;border-radius:8px;cursor:pointer">Playoffs</span>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:5px">
+          <span class="cr-cond" onClick="{{ cEast.on }}" style="font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:{{ cEast.color }};background:{{ cEast.bg }};border:{{ cEast.border }};padding:6px 14px;border-radius:8px;cursor:pointer">Leste</span>
+          <span class="cr-cond" onClick="{{ cWest.on }}" style="font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:{{ cWest.color }};background:{{ cWest.bg }};border:{{ cWest.border }};padding:6px 14px;border-radius:8px;cursor:pointer">Oeste</span>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div style="flex:1;overflow:hidden;position:relative">
+
+        <!-- ===== CLASSIFICAÇÃO ===== -->
+        <sc-if value="{{ isClass }}">
+        <div style="height:100%;display:grid;grid-template-columns:1fr 350px;gap:0;overflow:hidden">
+          <!-- standings table -->
+          <div style="display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(255,255,255,.06)">
+            <div style="flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.05)">
+              <span style="width:10px;height:10px;border-radius:2px;background:{{ confColor }}"></span>
+              <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Conferência {{ confName }}</span>
+            </div>
+            <!-- col headers -->
+            <div style="flex:0 0 30px;display:flex;align-items:center;padding:0 22px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.06);font-size:10px;color:#5a6a82;letter-spacing:.08em;text-transform:uppercase">
+              <span style="width:28px">#</span><span style="flex:1">Time</span><span style="width:54px;text-align:center">V-D</span><span style="width:54px;text-align:center">PCT</span><span style="width:44px;text-align:center">GB</span><span style="width:56px;text-align:center">Seq.</span><span style="width:96px;text-align:center">Últimos 5</span>
+            </div>
+            <div style="flex:1;overflow-y:auto;padding:6px 12px">
+              <sc-for list="{{ standings }}" as="t">
+                <div style="display:flex;align-items:center;padding:8px 10px;border-radius:10px;background:{{ t.rowBg }};border:{{ t.rowBorder }};margin-bottom:3px">
+                  <div style="width:28px;display:flex;align-items:center;gap:4px"><span class="cr-cond" style="font-weight:800;font-size:14px;color:{{ t.rankColor }}">{{ t.rank }}</span></div>
+                  <div style="flex:1;display:flex;align-items:center;gap:10px;min-width:0">
+                    <sc-if value="{{ t.hasLogo }}"><img src="{{ t.logoUrl }}" alt="{{ t.tri }}" style="width:30px;height:30px;object-fit:contain;flex:0 0 30px;filter:drop-shadow(0 0 .8px rgba(255,255,255,.9)) drop-shadow(0 0 .8px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ t.noLogo }}"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,{{ t.c1 }},{{ t.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:800;font-size:11px;color:{{ t.logo }}">{{ t.tri }}</span></div></sc-if>
+                    <span class="cr-cond" style="font-weight:700;font-size:15px;color:{{ t.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</span>
+                    <sc-if value="{{ t.isMine }}"><span class="cr-cond" style="font-weight:800;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:2px 7px;border-radius:5px">Você</span></sc-if>
+                  </div>
+                  <span class="cr-cond" style="width:54px;text-align:center;font-weight:800;font-size:14px;color:#e6ebf3">{{ t.wl }}</span>
+                  <span class="cr-cond" style="width:54px;text-align:center;font-weight:700;font-size:13px;color:#9fb0c6">{{ t.pct }}</span>
+                  <span class="cr-cond" style="width:44px;text-align:center;font-weight:700;font-size:13px;color:#9fb0c6">{{ t.gb }}</span>
+                  <span class="cr-cond" style="width:56px;text-align:center;font-weight:800;font-size:13px;color:{{ t.streakColor }}">{{ t.streak }}</span>
+                  <div style="width:96px;display:flex;justify-content:center;gap:3px">{{ t.last5 }}</div>
+                </div>
+                <sc-if value="{{ t.playoffLine }}"><div style="display:flex;align-items:center;gap:8px;margin:3px 10px 6px"><span style="flex:1;height:1px;background:rgba(34,197,94,.3)"></span><span class="cr-cond" style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#22c55e;font-weight:700">Linha dos playoffs</span><span style="flex:1;height:1px;background:rgba(34,197,94,.3)"></span></div></sc-if>
+                <sc-if value="{{ t.playInLine }}"><div style="display:flex;align-items:center;gap:8px;margin:3px 10px 6px"><span style="flex:1;height:1px;background:rgba(245,197,66,.3)"></span><span class="cr-cond" style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#F5C542;font-weight:700">Play-in</span><span style="flex:1;height:1px;background:rgba(245,197,66,.3)"></span></div></sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <!-- side: power ranking + movers -->
+          <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);overflow-y:auto">
+            <div style="padding:14px 16px 8px"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Power Ranking · Liga</span></div>
+            <div style="padding:0 12px 8px;display:flex;flex-direction:column;gap:5px">
+              <sc-for list="{{ power }}" as="p">
+                <div style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05)">
+                  <span class="cr-cond" style="font-weight:900;font-size:16px;color:{{ p.rankColor }};width:20px;text-align:center">{{ p.rank }}</span>
+                  <sc-if value="{{ p.hasLogo }}"><img src="{{ p.logoUrl }}" alt="{{ p.tri }}" style="width:30px;height:30px;object-fit:contain;flex:0 0 30px;filter:drop-shadow(0 0 .8px rgba(255,255,255,.9)) drop-shadow(0 0 .8px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ p.noLogo }}"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:800;font-size:11px;color:{{ p.logo }}">{{ p.tri }}</span></div></sc-if>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:700;font-size:14px;color:#e6ebf3">{{ p.name }}</span><span style="font-size:10.5px;color:#8fa0ba">{{ p.note }}</span></div>
+                  <span class="cr-cond" style="font-weight:800;font-size:12px;color:{{ p.moveColor }};flex:0 0 auto">{{ p.move }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding:12px 16px 8px"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Manchetes</span></div>
+            <div style="padding:0 14px 14px;display:flex;flex-direction:column;gap:7px">
+              <sc-for list="{{ headlines }}" as="h">
+                <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05)"><span style="width:7px;height:7px;border-radius:50%;background:{{ h.dot }};margin-top:5px;flex:0 0 7px"></span><span style="font-size:12.5px;color:#c9d3e2;line-height:1.4">{{ h.text }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ===== LÍDERES ===== -->
+        <sc-if value="{{ isLead }}">
+        <div style="height:100%;overflow-y:auto;padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-content:start">
+          <sc-for list="{{ leaderCats }}" as="c">
+            <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#0f1826,#0b111c)">
+              <div style="display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(90deg,{{ c.accent }}22,transparent)"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.04em">{{ c.title }}</span><span style="margin-left:auto;font-size:10px;color:#7e8da0;letter-spacing:.08em;text-transform:uppercase">{{ c.unit }}</span></div>
+              <!-- leader -->
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 15px;background:linear-gradient(90deg,{{ c.accent }}14,transparent)">
+                <span class="cr-cond" style="font-weight:900;font-size:20px;color:{{ c.accent }};width:20px;text-align:center">1</span>
+                <div style="width:44px;height:44px;border-radius:11px;overflow:hidden;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 44px;border:1px solid rgba(255,255,255,.1)"><sc-if value="{{ c.topHasFace }}"><img src="{{ c.topFace }}" alt="{{ c.topName }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></sc-if></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:800;font-size:17px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.topName }}</span><span style="font-size:11px;color:#8fa0ba">{{ c.topTeam }}</span></div>
+                <span class="cr-cond" style="font-weight:900;font-size:28px;color:{{ c.accent }}">{{ c.topVal }}</span>
+              </div>
+              <!-- rest -->
+              <div style="padding:4px 8px 8px">
+                <sc-for list="{{ c.rest }}" as="r">
+                  <div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px" style-hover="background:rgba(255,255,255,.03)">
+                    <span class="cr-cond" style="font-weight:800;font-size:13px;color:#5a6a82;width:18px;text-align:center">{{ r.rank }}</span>
+                    <sc-if value="{{ r.hasLogo }}"><img src="{{ r.logoUrl }}" alt="{{ r.tri }}" style="width:22px;height:22px;object-fit:contain;flex:0 0 22px"></sc-if><sc-if value="{{ r.noLogo }}"><span style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,{{ r.c1 }},{{ r.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 22px"><span class="cr-cond" style="font-weight:800;font-size:8.5px;color:{{ r.logo }}">{{ r.tri }}</span></span></sc-if>
+                    <span class="cr-cond" style="flex:1;font-weight:700;font-size:14px;color:#dbe3ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span>
+                    <span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3">{{ r.val }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <!-- ===== PLAYOFFS (BRACKET) ===== -->
+        <sc-if value="{{ isPO }}">
+        <div style="height:100%;display:flex;flex-direction:column;overflow:hidden">
+          <div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.06)">
+            <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Chaveamento dos Playoffs</span>
+            <span style="font-size:11.5px;color:#8fa0ba">atualiza em tempo real conforme os times avançam</span>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:10.5px;color:#7e8da0;text-transform:uppercase;letter-spacing:.06em">
+              <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#1D6FB8"></span>Leste</span>
+              <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#F58426"></span>Oeste</span>
+            </div>
+          </div>
+
+          <!-- PLAY-IN BAND -->
+          <div style="flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 22px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015)">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:2px;background:#1D6FB8"></span><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c9d3e2">Play-in · Leste</span><span style="font-size:10px;color:#7e8da0">seeds 7-10</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                <sc-for list="{{ playInEast }}" as="g">
+                  <div style="border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:#0b111c;display:flex;flex-direction:column">
+                    <div style="display:flex;align-items:center;gap:5px;padding:4px 8px;background:{{ g.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:9px;color:{{ g.a.seedColor }};width:12px">{{ g.a.seed }}</span><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ g.a.c1 }},{{ g.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 16px"><span class="cr-cond" style="font-weight:800;font-size:7px;color:{{ g.a.logo }}">{{ g.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:11px;color:{{ g.a.nameColor }}">{{ g.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ g.a.ptsColor }}">{{ g.a.pts }}</span></div>
+                    <div style="display:flex;align-items:center;gap:5px;padding:4px 8px;background:{{ g.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:9px;color:{{ g.b.seedColor }};width:12px">{{ g.b.seed }}</span><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ g.b.c1 }},{{ g.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 16px"><span class="cr-cond" style="font-weight:800;font-size:7px;color:{{ g.b.logo }}">{{ g.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:11px;color:{{ g.b.nameColor }}">{{ g.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ g.b.ptsColor }}">{{ g.b.pts }}</span></div>
+                    <div style="padding:3px 8px;background:rgba(255,255,255,.02)"><span class="cr-cond" style="font-weight:700;font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:{{ g.tagColor }}">{{ g.tag }}</span></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:2px;background:#F58426"></span><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c9d3e2">Play-in · Oeste</span><span style="font-size:10px;color:#7e8da0">seeds 7-10</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                <sc-for list="{{ playInWest }}" as="g">
+                  <div style="border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:#0b111c;display:flex;flex-direction:column">
+                    <div style="display:flex;align-items:center;gap:5px;padding:4px 8px;background:{{ g.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:9px;color:{{ g.a.seedColor }};width:12px">{{ g.a.seed }}</span><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ g.a.c1 }},{{ g.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 16px"><span class="cr-cond" style="font-weight:800;font-size:7px;color:{{ g.a.logo }}">{{ g.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:11px;color:{{ g.a.nameColor }}">{{ g.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ g.a.ptsColor }}">{{ g.a.pts }}</span></div>
+                    <div style="display:flex;align-items:center;gap:5px;padding:4px 8px;background:{{ g.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:9px;color:{{ g.b.seedColor }};width:12px">{{ g.b.seed }}</span><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ g.b.c1 }},{{ g.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 16px"><span class="cr-cond" style="font-weight:800;font-size:7px;color:{{ g.b.logo }}">{{ g.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:11px;color:{{ g.b.nameColor }}">{{ g.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ g.b.ptsColor }}">{{ g.b.pts }}</span></div>
+                    <div style="padding:3px 8px;background:rgba(255,255,255,.02)"><span class="cr-cond" style="font-weight:700;font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:{{ g.tagColor }}">{{ g.tag }}</span></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <!-- BRACKET -->
+          <div style="flex:1;display:flex;align-items:stretch;padding:12px 20px;gap:6px;overflow:hidden;background:radial-gradient(700px 380px at 50% 45%,#12203a44,transparent 70%)">
+
+            <!-- WEST -->
+            <div style="flex:1;display:flex;gap:6px;min-width:0">
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+                <div style="flex:0 0 18px;text-align:center"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a6a82">1ª Rodada</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-width:0">
+                  <sc-for list="{{ westR1 }}" as="s">
+                    <div style="position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b111c;display:flex;flex-direction:column;gap:1px">
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.a.seedColor }};width:14px">{{ s.a.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.a.c1 }},{{ s.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.a.logo }}">{{ s.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.a.nameColor }}">{{ s.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.a.winsColor }}">{{ s.a.wins }}</span></div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.b.seedColor }};width:14px">{{ s.b.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.b.c1 }},{{ s.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.b.logo }}">{{ s.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.b.nameColor }}">{{ s.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.b.winsColor }}">{{ s.b.wins }}</span></div>
+                      <div style="position:absolute;right:-7px;top:50%;width:7px;height:2px;background:rgba(255,255,255,.14)"></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+                <div style="flex:0 0 18px;text-align:center"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a6a82">Semis</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-width:0">
+                  <sc-for list="{{ westSF }}" as="s">
+                    <div style="position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b111c;display:flex;flex-direction:column;gap:1px">
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.a.seedColor }};width:14px">{{ s.a.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.a.c1 }},{{ s.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.a.logo }}">{{ s.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.a.nameColor }}">{{ s.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.a.winsColor }}">{{ s.a.wins }}</span></div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.b.seedColor }};width:14px">{{ s.b.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.b.c1 }},{{ s.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.b.logo }}">{{ s.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.b.nameColor }}">{{ s.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.b.winsColor }}">{{ s.b.wins }}</span></div>
+                      <div style="position:absolute;right:-7px;top:50%;width:7px;height:2px;background:rgba(255,255,255,.14)"></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+                <div style="flex:0 0 18px;text-align:center"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#F58426">Final Oeste</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-width:0">
+                  <sc-for list="{{ westCF }}" as="s">
+                    <div style="position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(245,132,38,.3);background:#0b111c;display:flex;flex-direction:column;gap:1px">
+                      <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:{{ s.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.a.seedColor }};width:14px">{{ s.a.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.a.c1 }},{{ s.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.a.logo }}">{{ s.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.a.nameColor }}">{{ s.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.a.winsColor }}">{{ s.a.wins }}</span></div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:{{ s.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.b.seedColor }};width:14px">{{ s.b.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.b.c1 }},{{ s.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.b.logo }}">{{ s.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.b.nameColor }}">{{ s.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.b.winsColor }}">{{ s.b.wins }}</span></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+            <!-- FINALS -->
+            <div style="flex:0 0 210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 4px">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="cr-cond" style="font-weight:900;font-size:22px;color:#F5C542;letter-spacing:.02em;text-transform:uppercase;line-height:.9">Finais</span><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a97ab">da Liga</span></div>
+              <div style="width:100%;border-radius:12px;overflow:hidden;border:1.5px solid rgba(245,197,66,.5);box-shadow:0 14px 34px -14px rgba(245,197,66,.4);display:flex;flex-direction:column;gap:2px;background:#0b111c">
+                <div style="display:flex;align-items:center;gap:9px;padding:11px 12px;background:{{ finals.a.rowBg }}"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,{{ finals.a.c1 }},{{ finals.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 28px"><span class="cr-cond" style="font-weight:900;font-size:11px;color:{{ finals.a.logo }}">{{ finals.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:800;font-size:14px;color:{{ finals.a.nameColor }};text-transform:uppercase">{{ finals.a.name }}</span><span class="cr-cond" style="font-weight:900;font-size:24px;color:{{ finals.a.winsColor }}">{{ finals.a.wins }}</span></div>
+                <div style="display:flex;align-items:center;gap:9px;padding:11px 12px;background:{{ finals.b.rowBg }}"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,{{ finals.b.c1 }},{{ finals.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 28px"><span class="cr-cond" style="font-weight:900;font-size:11px;color:{{ finals.b.logo }}">{{ finals.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:800;font-size:14px;color:{{ finals.b.nameColor }};text-transform:uppercase">{{ finals.b.name }}</span><span class="cr-cond" style="font-weight:900;font-size:24px;color:{{ finals.b.winsColor }}">{{ finals.b.wins }}</span></div>
+              </div>
+              <span style="font-size:11px;color:#F5C542;text-align:center;font-weight:600">{{ finals.note }}</span>
+            </div>
+
+            <!-- EAST -->
+            <div style="flex:1;display:flex;gap:6px;min-width:0">
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+                <div style="flex:0 0 18px;text-align:center"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#1D6FB8">Final Leste</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-width:0">
+                  <sc-for list="{{ eastCF }}" as="s">
+                    <div style="position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(29,111,184,.35);background:#0b111c;display:flex;flex-direction:column;gap:1px">
+                      <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:{{ s.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.a.seedColor }};width:14px">{{ s.a.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.a.c1 }},{{ s.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.a.logo }}">{{ s.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.a.nameColor }}">{{ s.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.a.winsColor }}">{{ s.a.wins }}</span></div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:{{ s.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.b.seedColor }};width:14px">{{ s.b.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.b.c1 }},{{ s.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.b.logo }}">{{ s.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.b.nameColor }}">{{ s.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.b.winsColor }}">{{ s.b.wins }}</span></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+                <div style="flex:0 0 18px;text-align:center"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a6a82">Semis</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-width:0">
+                  <sc-for list="{{ eastSF }}" as="s">
+                    <div style="position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b111c;display:flex;flex-direction:column;gap:1px">
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.a.seedColor }};width:14px">{{ s.a.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.a.c1 }},{{ s.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.a.logo }}">{{ s.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.a.nameColor }}">{{ s.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.a.winsColor }}">{{ s.a.wins }}</span></div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.b.seedColor }};width:14px">{{ s.b.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.b.c1 }},{{ s.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.b.logo }}">{{ s.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.b.nameColor }}">{{ s.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.b.winsColor }}">{{ s.b.wins }}</span></div>
+                      <div style="position:absolute;left:-7px;top:50%;width:7px;height:2px;background:rgba(255,255,255,.14)"></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+                <div style="flex:0 0 18px;text-align:center"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a6a82">1ª Rodada</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-width:0">
+                  <sc-for list="{{ eastR1 }}" as="s">
+                    <div style="position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b111c;display:flex;flex-direction:column;gap:1px">
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.a.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.a.seedColor }};width:14px">{{ s.a.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.a.c1 }},{{ s.a.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.a.logo }}">{{ s.a.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.a.nameColor }}">{{ s.a.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.a.winsColor }}">{{ s.a.wins }}</span></div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:{{ s.b.rowBg }}"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ s.b.seedColor }};width:14px">{{ s.b.seed }}</span><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,{{ s.b.c1 }},{{ s.b.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 18px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ s.b.logo }}">{{ s.b.tri }}</span></span><span class="cr-cond" style="flex:1;font-weight:700;font-size:12px;color:{{ s.b.nameColor }}">{{ s.b.tri }}</span><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ s.b.winsColor }}">{{ s.b.wins }}</span></div>
+                      <div style="position:absolute;left:-7px;top:50%;width:7px;height:2px;background:rgba(255,255,255,.14)"></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"standE": [{"tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "rank": 1, "wl": "10-4", "pct": ".714", "gb": "—", "streak": "V2", "streakColor": "#22c55e", "last5": ["W", "W", "L", "W", "W"], "playoffLine": false, "playInLine": false}, {"tri": "ORL", "name": "Magic", "c1": "#0077C0", "c2": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "isMine": false, "rank": 2, "wl": "10-6", "pct": ".625", "gb": "1.0", "streak": "V2", "streakColor": "#22c55e", "last5": ["W", "W", "L", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "MIA", "name": "Heat", "c1": "#98002E", "c2": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "isMine": false, "rank": 3, "wl": "9-5", "pct": ".643", "gb": "1.0", "streak": "V4", "streakColor": "#22c55e", "last5": ["W", "W", "W", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "BOS", "name": "Celtics", "c1": "#007A33", "c2": "#BA9653", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "isMine": true, "rank": 4, "wl": "8-6", "pct": ".571", "gb": "2.0", "streak": "D2", "streakColor": "#f87171", "last5": ["L", "L", "W", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "IND", "name": "Pacers", "c1": "#002D62", "c2": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "isMine": false, "rank": 5, "wl": "7-5", "pct": ".583", "gb": "2.0", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "L", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "CLE", "name": "Cavaliers", "c1": "#860038", "c2": "#041E42", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "isMine": false, "rank": 6, "wl": "7-6", "pct": ".538", "gb": "2.5", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "L", "W", "W"], "playoffLine": true, "playInLine": false}, {"tri": "BKN", "name": "Nets", "c1": "#000000", "c2": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "isMine": false, "rank": 7, "wl": "7-7", "pct": ".500", "gb": "3.0", "streak": "D2", "streakColor": "#f87171", "last5": ["L", "L", "W", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "isMine": false, "rank": 8, "wl": "7-7", "pct": ".500", "gb": "3.0", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "L", "L", "W"], "playoffLine": false, "playInLine": false}, {"tri": "CHA", "name": "Hornets", "c1": "#1D1160", "c2": "#00788C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "isMine": false, "rank": 9, "wl": "7-8", "pct": ".467", "gb": "3.5", "streak": "V4", "streakColor": "#22c55e", "last5": ["W", "W", "W", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "DET", "name": "Pistons", "c1": "#C8102E", "c2": "#1D42BA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "isMine": false, "rank": 10, "wl": "6-8", "pct": ".429", "gb": "4.0", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "W", "L", "W"], "playoffLine": false, "playInLine": true}, {"tri": "PHI", "name": "76ers", "c1": "#006BB6", "c2": "#ED174C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "isMine": false, "rank": 11, "wl": "5-8", "pct": ".385", "gb": "4.5", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "W", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "WAS", "name": "Wizards", "c1": "#002B5C", "c2": "#E31837", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "isMine": false, "rank": 12, "wl": "5-9", "pct": ".357", "gb": "5.0", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "L", "W", "W"], "playoffLine": false, "playInLine": false}, {"tri": "CHI", "name": "Bulls", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "isMine": false, "rank": 13, "wl": "5-9", "pct": ".357", "gb": "5.0", "streak": "D2", "streakColor": "#f87171", "last5": ["L", "L", "W", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "MIL", "name": "Bucks", "c1": "#00471B", "c2": "#EEE1C6", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "isMine": false, "rank": 14, "wl": "5-10", "pct": ".333", "gb": "5.5", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "L", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "ATL", "name": "Hawks", "c1": "#E03A3E", "c2": "#C1D32F", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "isMine": false, "rank": 15, "wl": "4-9", "pct": ".308", "gb": "5.5", "streak": "D2", "streakColor": "#f87171", "last5": ["L", "L", "W", "L", "L"], "playoffLine": false, "playInLine": false}], "standW": [{"tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "rank": 1, "wl": "11-3", "pct": ".786", "gb": "—", "streak": "V8", "streakColor": "#22c55e", "last5": ["W", "W", "W", "W", "W"], "playoffLine": false, "playInLine": false}, {"tri": "DEN", "name": "Nuggets", "c1": "#0E2240", "c2": "#FEC524", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "isMine": false, "rank": 2, "wl": "11-3", "pct": ".786", "gb": "—", "streak": "V4", "streakColor": "#22c55e", "last5": ["W", "W", "W", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "OKC", "name": "Thunder", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "rank": 3, "wl": "10-3", "pct": ".769", "gb": "0.5", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "W", "L", "W"], "playoffLine": false, "playInLine": false}, {"tri": "HOU", "name": "Rockets", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "rank": 4, "wl": "10-4", "pct": ".714", "gb": "1.0", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "W", "L", "W"], "playoffLine": false, "playInLine": false}, {"tri": "POR", "name": "Trail Blazers", "c1": "#E03A3E", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "isMine": false, "rank": 5, "wl": "10-4", "pct": ".714", "gb": "1.0", "streak": "V6", "streakColor": "#22c55e", "last5": ["W", "W", "W", "W", "W"], "playoffLine": false, "playInLine": false}, {"tri": "GS", "name": "Warriors", "c1": "#1D428A", "c2": "#FFC72C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "isMine": false, "rank": 6, "wl": "9-4", "pct": ".692", "gb": "1.5", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "W", "W", "W"], "playoffLine": true, "playInLine": false}, {"tri": "MIN", "name": "Timberwolves", "c1": "#0C2340", "c2": "#236192", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "isMine": false, "rank": 7, "wl": "9-4", "pct": ".692", "gb": "1.5", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "W", "L", "W"], "playoffLine": false, "playInLine": false}, {"tri": "PHO", "name": "Suns", "c1": "#1D1160", "c2": "#E56020", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "isMine": false, "rank": 8, "wl": "8-5", "pct": ".615", "gb": "2.5", "streak": "V6", "streakColor": "#22c55e", "last5": ["W", "W", "W", "W", "W"], "playoffLine": false, "playInLine": false}, {"tri": "LAC", "name": "Clippers", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "rank": 9, "wl": "8-5", "pct": ".615", "gb": "2.5", "streak": "V1", "streakColor": "#22c55e", "last5": ["W", "L", "L", "W", "W"], "playoffLine": false, "playInLine": false}, {"tri": "SA", "name": "Spurs", "c1": "#C4CED4", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "isMine": false, "rank": 10, "wl": "8-5", "pct": ".615", "gb": "2.5", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "L", "W", "W"], "playoffLine": false, "playInLine": true}, {"tri": "SAC", "name": "Kings", "c1": "#5A2D81", "c2": "#63727A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png", "isMine": false, "rank": 11, "wl": "5-10", "pct": ".333", "gb": "6.5", "streak": "D1", "streakColor": "#f87171", "last5": ["L", "W", "L", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "MEM", "name": "Grizzlies", "c1": "#5D76A9", "c2": "#12173F", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "isMine": false, "rank": 12, "wl": "2-11", "pct": ".154", "gb": "8.5", "streak": "D5", "streakColor": "#f87171", "last5": ["L", "L", "L", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "NOL", "name": "Pelicans", "c1": "#0C2340", "c2": "#C8102E", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "isMine": false, "rank": 13, "wl": "2-12", "pct": ".143", "gb": "9.0", "streak": "D3", "streakColor": "#f87171", "last5": ["L", "L", "L", "W", "L"], "playoffLine": false, "playInLine": false}, {"tri": "DAL", "name": "Mavericks", "c1": "#00538C", "c2": "#002B5E", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png", "isMine": false, "rank": 14, "wl": "1-13", "pct": ".071", "gb": "10.0", "streak": "D8", "streakColor": "#f87171", "last5": ["L", "L", "L", "L", "L"], "playoffLine": false, "playInLine": false}, {"tri": "UTA", "name": "Jazz", "c1": "#002B5C", "c2": "#00471B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "isMine": false, "rank": 15, "wl": "1-14", "pct": ".067", "gb": "10.5", "streak": "D4", "streakColor": "#f87171", "last5": ["L", "L", "L", "L", "W"], "playoffLine": false, "playInLine": false}], "leaderCats": [{"title": "Pontos", "unit": "PPG", "accent": "#F58426", "topName": "Cade Cunningham", "topTeam": "Pistons", "topVal": "30.7", "topFace": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630595.png", "topHasFace": true, "rest": [{"rank": 1, "tri": "OKC", "name": "S. Gilgeous-Alexander", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "val": "30.5"}, {"rank": 2, "tri": "LAL", "name": "A. Reaves", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "val": "30.1"}, {"rank": 3, "tri": "DEN", "name": "N. Jokić", "c1": "#0E2240", "c2": "#FEC524", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "isMine": false, "val": "29.9"}, {"rank": 4, "tri": "PHO", "name": "D. Booker", "c1": "#1D1160", "c2": "#E56020", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "isMine": false, "val": "29.1"}, {"rank": 5, "tri": "BOS", "name": "J. Brown", "c1": "#007A33", "c2": "#BA9653", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "isMine": true, "val": "28.4"}, {"rank": 6, "tri": "LAC", "name": "K. Leonard", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "val": "28.0"}, {"rank": 7, "tri": "GS", "name": "S. Curry", "c1": "#1D428A", "c2": "#FFC72C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "isMine": false, "val": "27.8"}, {"rank": 8, "tri": "NYC", "name": "J. Brunson", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "val": "27.1"}, {"rank": 9, "tri": "POR", "name": "D. Avdija", "c1": "#E03A3E", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "isMine": false, "val": "26.8"}]}, {"title": "Rebotes", "unit": "RPG", "accent": "#1D6FB8", "topName": "Nikola Jokić", "topTeam": "Nuggets", "topVal": "14.6", "topFace": "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png", "topHasFace": true, "rest": [{"rank": 1, "tri": "SA", "name": "V. Wembanyama", "c1": "#C4CED4", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "isMine": false, "val": "13.2"}, {"rank": 2, "tri": "MIL", "name": "G. Antetokounmpo", "c1": "#00471B", "c2": "#EEE1C6", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "isMine": false, "val": "12.7"}, {"rank": 3, "tri": "IND", "name": "I. Zubac", "c1": "#002D62", "c2": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "isMine": false, "val": "12.7"}, {"rank": 4, "tri": "MIN", "name": "R. Gobert", "c1": "#0C2340", "c2": "#236192", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "isMine": false, "val": "11.8"}, {"rank": 5, "tri": "POR", "name": "D. Clingan", "c1": "#E03A3E", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "isMine": false, "val": "11.5"}, {"rank": 6, "tri": "HOU", "name": "A. Şengün", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "val": "11.4"}, {"rank": 7, "tri": "ATL", "name": "J. Johnson", "c1": "#E03A3E", "c2": "#C1D32F", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "isMine": false, "val": "11.2"}, {"rank": 8, "tri": "DET", "name": "J. Duren", "c1": "#C8102E", "c2": "#1D42BA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "isMine": false, "val": "10.7"}, {"rank": 9, "tri": "NYC", "name": "K. Towns", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "val": "10.6"}]}, {"title": "Assistências", "unit": "APG", "accent": "#22c55e", "topName": "Nikola Jokić", "topTeam": "Nuggets", "topVal": "11.4", "topFace": "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png", "topHasFace": true, "rest": [{"rank": 1, "tri": "DET", "name": "C. Cunningham", "c1": "#C8102E", "c2": "#1D42BA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "isMine": false, "val": "10.4"}, {"rank": 2, "tri": "WAS", "name": "T. Young", "c1": "#002B5C", "c2": "#E31837", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "isMine": false, "val": "10.1"}, {"rank": 3, "tri": "LAC", "name": "D. Garland", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "val": "9.1"}, {"rank": 4, "tri": "CHI", "name": "J. Giddey", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "isMine": false, "val": "8.4"}, {"rank": 5, "tri": "MIA", "name": "D. Mitchell", "c1": "#98002E", "c2": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "isMine": false, "val": "8.4"}, {"rank": 6, "tri": "MIL", "name": "G. Antetokounmpo", "c1": "#00471B", "c2": "#EEE1C6", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "isMine": false, "val": "8.2"}, {"rank": 7, "tri": "HOU", "name": "A. Şengün", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "val": "7.9"}, {"rank": 8, "tri": "NYC", "name": "J. Brunson", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "val": "7.8"}, {"rank": 9, "tri": "PHI", "name": "T. Maxey", "c1": "#006BB6", "c2": "#ED174C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "isMine": false, "val": "7.5"}]}, {"title": "Tocos", "unit": "BPG", "accent": "#8B5CF6", "topName": "Victor Wembanyama", "topTeam": "Spurs", "topVal": "3.5", "topFace": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png", "topHasFace": true, "rest": [{"rank": 1, "tri": "OKC", "name": "C. Holmgren", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "val": "2.9"}, {"rank": 2, "tri": "CLE", "name": "E. Mobley", "c1": "#860038", "c2": "#041E42", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "isMine": false, "val": "2.8"}, {"rank": 3, "tri": "IND", "name": "J. Huff", "c1": "#002D62", "c2": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "isMine": false, "val": "2.6"}, {"rank": 4, "tri": "MIL", "name": "M. Turner", "c1": "#00471B", "c2": "#EEE1C6", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "isMine": false, "val": "2.0"}, {"rank": 5, "tri": "CHA", "name": "R. Kalkbrenner", "c1": "#1D1160", "c2": "#00788C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "isMine": false, "val": "2.0"}, {"rank": 6, "tri": "BOS", "name": "N. Queta", "c1": "#007A33", "c2": "#BA9653", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "isMine": true, "val": "1.9"}, {"rank": 7, "tri": "ATL", "name": "O. Okongwu", "c1": "#E03A3E", "c2": "#C1D32F", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "isMine": false, "val": "1.8"}, {"rank": 8, "tri": "LAC", "name": "I. Jackson", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "val": "1.8"}, {"rank": 9, "tri": "MEM", "name": "S. Aldama", "c1": "#5D76A9", "c2": "#12173F", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "isMine": false, "val": "1.8"}]}, {"title": "Roubos", "unit": "SPG", "accent": "#0891b2", "topName": "Herbert Jones", "topTeam": "Pelicans", "topVal": "2.8", "topFace": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630529.png", "topHasFace": true, "rest": [{"rank": 1, "tri": "LAC", "name": "K. Leonard", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "val": "2.1"}, {"rank": 2, "tri": "ATL", "name": "J. Johnson", "c1": "#E03A3E", "c2": "#C1D32F", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "isMine": false, "val": "2.1"}, {"rank": 3, "tri": "OKC", "name": "S. Gilgeous-Alexander", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "val": "2.1"}, {"rank": 4, "tri": "HOU", "name": "T. Eason", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "val": "2.1"}, {"rank": 5, "tri": "DET", "name": "C. Cunningham", "c1": "#C8102E", "c2": "#1D42BA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "isMine": false, "val": "2.0"}, {"rank": 6, "tri": "PHI", "name": "T. Maxey", "c1": "#006BB6", "c2": "#ED174C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "isMine": false, "val": "2.0"}, {"rank": 7, "tri": "HOU", "name": "A. Thompson", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "val": "2.0"}, {"rank": 8, "tri": "CLE", "name": "D. Mitchell", "c1": "#860038", "c2": "#041E42", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "isMine": false, "val": "2.0"}, {"rank": 9, "tri": "IND", "name": "P. Siakam", "c1": "#002D62", "c2": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "isMine": false, "val": "2.0"}]}, {"title": "Cestas de 3", "unit": "3PM/G", "accent": "#eab308", "topName": "Stephen Curry", "topTeam": "Warriors", "topVal": "4.5", "topFace": "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", "topHasFace": true, "rest": [{"rank": 1, "tri": "LAL", "name": "A. Reaves", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "val": "4.4"}, {"rank": 2, "tri": "BKN", "name": "M. Porter Jr.", "c1": "#000000", "c2": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "isMine": false, "val": "4.0"}, {"rank": 3, "tri": "MIA", "name": "T. Herro", "c1": "#98002E", "c2": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "isMine": false, "val": "3.9"}, {"rank": 4, "tri": "ORL", "name": "D. Bane", "c1": "#0077C0", "c2": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "isMine": false, "val": "3.9"}, {"rank": 5, "tri": "NOL", "name": "T. Murphy III", "c1": "#0C2340", "c2": "#C8102E", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "isMine": false, "val": "3.6"}, {"rank": 6, "tri": "PHI", "name": "T. Maxey", "c1": "#006BB6", "c2": "#ED174C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "isMine": false, "val": "3.5"}, {"rank": 7, "tri": "LAL", "name": "L. Dončić", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "val": "3.3"}, {"rank": 8, "tri": "CHA", "name": "C. White", "c1": "#1D1160", "c2": "#00788C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "isMine": false, "val": "3.3"}, {"rank": 9, "tri": "UTA", "name": "L. Markkanen", "c1": "#002B5C", "c2": "#00471B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "isMine": false, "val": "3.2"}]}], "power": [{"rank": 1, "tri": "OKC", "name": "Thunder", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "note": "10-3 · elenco entre os melhores", "move": "▲1", "moveColor": "#22c55e", "rankColor": "#F5C542"}, {"rank": 2, "tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "note": "10-4 · elenco entre os melhores", "move": "▲2", "moveColor": "#22c55e", "rankColor": "#c9d3e2"}, {"rank": 3, "tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "note": "11-3 · elenco entre os melhores", "move": "▲8", "moveColor": "#22c55e", "rankColor": "#c9d3e2"}, {"rank": 4, "tri": "BOS", "name": "Celtics", "c1": "#007A33", "c2": "#BA9653", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "isMine": true, "note": "8-6 · elenco entre os melhores", "move": "▼2", "moveColor": "#f87171", "rankColor": "#c9d3e2"}, {"rank": 5, "tri": "HOU", "name": "Rockets", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "note": "10-4 · elenco entre os melhores", "move": "▲1", "moveColor": "#22c55e", "rankColor": "#c9d3e2"}], "headlines": [{"dot": "#22c55e", "text": "SF Brandon Miller has recovered from his injury."}, {"dot": "#F58426", "text": "G Keyonte George was injured! (Sprained Foot, out for 4 games)"}, {"dot": "#1D6FB8", "text": "GF Gary Trent Jr. was injured! (Sprained Ankle, out for 5 games)"}, {"dot": "#8B5CF6", "text": "Nikola Jokić had 24 points, 11 rebounds and 10 assists in a 130-107 win over the Pacers."}], "eastR1": [{"a": {"tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#006BB6cc,#F5842655)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "isMine": false, "seed": 8, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "BOS", "name": "Celtics", "c1": "#007A33", "c2": "#BA9653", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "isMine": true, "seed": 4, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,rgba(245,132,38,.30),rgba(245,132,38,.08))", "nameColor": "#fff", "seedColor": "#F58426", "winsColor": "#F58426"}, "b": {"tri": "IND", "name": "Pacers", "c1": "#002D62", "c2": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "isMine": false, "seed": 5, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "MIA", "name": "Heat", "c1": "#98002E", "c2": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "isMine": false, "seed": 3, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#98002Ecc,#F9A01B55)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "CLE", "name": "Cavaliers", "c1": "#860038", "c2": "#041E42", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "isMine": false, "seed": 6, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "ORL", "name": "Magic", "c1": "#0077C0", "c2": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "isMine": false, "seed": 2, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#0077C0cc,#C4CED455)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "BKN", "name": "Nets", "c1": "#000000", "c2": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "isMine": false, "seed": 7, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}], "eastSF": [{"a": {"tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#006BB6cc,#F5842655)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "BOS", "name": "Celtics", "c1": "#007A33", "c2": "#BA9653", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "isMine": true, "seed": 4, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "ORL", "name": "Magic", "c1": "#0077C0", "c2": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "isMine": false, "seed": 2, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#0077C0cc,#C4CED455)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "MIA", "name": "Heat", "c1": "#98002E", "c2": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "isMine": false, "seed": 3, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}], "eastCF": [{"a": {"tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#006BB6cc,#F5842655)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "ORL", "name": "Magic", "c1": "#0077C0", "c2": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "isMine": false, "seed": 2, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}], "westR1": [{"a": {"tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#552583cc,#FDB92755)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "PHO", "name": "Suns", "c1": "#1D1160", "c2": "#E56020", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "isMine": false, "seed": 8, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "HOU", "name": "Rockets", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "seed": 4, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#CE1141cc,#00000055)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "POR", "name": "Trail Blazers", "c1": "#E03A3E", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "isMine": false, "seed": 5, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "OKC", "name": "Thunder", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "seed": 3, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#007AC1cc,#EF3B2455)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "GS", "name": "Warriors", "c1": "#1D428A", "c2": "#FFC72C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "isMine": false, "seed": 6, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "DEN", "name": "Nuggets", "c1": "#0E2240", "c2": "#FEC524", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "isMine": false, "seed": 2, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#0E2240cc,#FEC52455)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "MIN", "name": "Timberwolves", "c1": "#0C2340", "c2": "#236192", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "isMine": false, "seed": 7, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}], "westSF": [{"a": {"tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#552583cc,#FDB92755)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "HOU", "name": "Rockets", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "isMine": false, "seed": 4, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}, {"a": {"tri": "DEN", "name": "Nuggets", "c1": "#0E2240", "c2": "#FEC524", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "isMine": false, "seed": 2, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#0E2240cc,#FEC52455)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "OKC", "name": "Thunder", "c1": "#007AC1", "c2": "#EF3B24", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "isMine": false, "seed": 3, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}], "westCF": [{"a": {"tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#552583cc,#FDB92755)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "DEN", "name": "Nuggets", "c1": "#0E2240", "c2": "#FEC524", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "isMine": false, "seed": 2, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}}], "finals": {"a": {"tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "isMine": false, "seed": 1, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#006BB6cc,#F5842655)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff"}, "b": {"tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "isMine": false, "seed": 1, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82"}, "note": "Finais da Liga · projeção pelas cabeças de chave"}, "playInEast": [{"tag": "7º x 8º → 7ª vaga", "tagColor": "#22c55e", "a": {"tri": "BKN", "name": "Nets", "c1": "#000000", "c2": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "isMine": false, "seed": 7, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#000000cc,#FFFFFF55)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff", "pts": 0, "ptsColor": "#5a6a82"}, "b": {"tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "isMine": false, "seed": 8, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82", "pts": 0, "ptsColor": "#5a6a82"}}, {"tag": "9º x 10º", "tagColor": "#f87171", "a": {"tri": "CHA", "name": "Hornets", "c1": "#1D1160", "c2": "#00788C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "isMine": false, "seed": 9, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#1D1160cc,#00788C55)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff", "pts": 0, "ptsColor": "#5a6a82"}, "b": {"tri": "DET", "name": "Pistons", "c1": "#C8102E", "c2": "#1D42BA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "isMine": false, "seed": 10, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82", "pts": 0, "ptsColor": "#5a6a82"}}, {"tag": "Disputa da 8ª vaga", "tagColor": "#F5C542", "a": {"tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "isMine": false, "seed": 8, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#CE1141cc,#00000055)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff", "pts": 0, "ptsColor": "#5a6a82"}, "b": {"tri": "CHA", "name": "Hornets", "c1": "#1D1160", "c2": "#00788C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "isMine": false, "seed": 9, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82", "pts": 0, "ptsColor": "#5a6a82"}}], "playInWest": [{"tag": "7º x 8º → 7ª vaga", "tagColor": "#22c55e", "a": {"tri": "MIN", "name": "Timberwolves", "c1": "#0C2340", "c2": "#236192", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "isMine": false, "seed": 7, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#0C2340cc,#23619255)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff", "pts": 0, "ptsColor": "#5a6a82"}, "b": {"tri": "PHO", "name": "Suns", "c1": "#1D1160", "c2": "#E56020", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "isMine": false, "seed": 8, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82", "pts": 0, "ptsColor": "#5a6a82"}}, {"tag": "9º x 10º", "tagColor": "#f87171", "a": {"tri": "LAC", "name": "Clippers", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "seed": 9, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#C8102Ecc,#1D428A55)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff", "pts": 0, "ptsColor": "#5a6a82"}, "b": {"tri": "SA", "name": "Spurs", "c1": "#C4CED4", "c2": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "isMine": false, "seed": 10, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82", "pts": 0, "ptsColor": "#5a6a82"}}, {"tag": "Disputa da 8ª vaga", "tagColor": "#F5C542", "a": {"tri": "PHO", "name": "Suns", "c1": "#1D1160", "c2": "#E56020", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "isMine": false, "seed": 8, "wins": 0, "won": true, "rowBg": "linear-gradient(90deg,#1D1160cc,#E5602055)", "nameColor": "#fff", "seedColor": "#dbe3ef", "winsColor": "#fff", "pts": 0, "ptsColor": "#5a6a82"}, "b": {"tri": "LAC", "name": "Clippers", "c1": "#C8102E", "c2": "#1D428A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "isMine": false, "seed": 9, "wins": 0, "won": false, "rowBg": "rgba(255,255,255,.025)", "nameColor": "#7e8da0", "seedColor": "#5a6a82", "winsColor": "#5a6a82", "pts": 0, "ptsColor": "#5a6a82"}}], "confEastName": "Eastern Conference", "confWestName": "Western Conference"};
+
+class Component extends DCLogic {
+  state = { tab: 'class', conf: 'E' };
+
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._u = () => this.forceUpdate();
+    window.addEventListener('crt:data', this._u);
+    window.addEventListener('crt:role', this._u);
+    window.addEventListener('crt:turn', this._u);
+    // CRTGM_EMAIL/__CRT_ROLE/__CRT_TURN podem chegar logo após o mount.
+    this._pt = setTimeout(this._u, 400);
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._pt) clearTimeout(this._pt);
+    if (this._u) { window.removeEventListener('crt:data', this._u); window.removeEventListener('crt:role', this._u); window.removeEventListener('crt:turn', this._u); }
+  }
+
+  // Identidade do GM logado + GMs conectados (derivado do cliente; nada fabricado).
+  _client() {
+    const email = (typeof window !== 'undefined' && window.CRTGM_EMAIL) || '';
+    const handle = email ? email.split('@')[0] : '';
+    const profInitials = (handle.slice(0, 2) || 'GM').toUpperCase();
+    const lt = (typeof window !== 'undefined' && window.__CRT_TURN) || null;
+    const clients = lt && lt.clients ? lt.clients : 0;
+    const others = clients > 1 ? clients - 1 : 0;
+    return {
+      profInitials,
+      hasOthersOnline: others > 0,
+      othersOnline: '+' + others,
+      onlineLabel: clients > 0 ? (clients + ' online') : '',
+    };
+  }
+
+  // HUD nativo de turno (relógio + comandos do Comissário), igual ao de Trocas/Elenco —
+  // substitui o injetor do casco (renderCommishHud), que estourava/cortava no topo (Item 6).
+  _hud() {
+    const lt = (typeof window !== 'undefined' && window.__CRT_TURN) || null;
+    const lr = (typeof window !== 'undefined' && window.__CRT_ROLE) || null;
+    const fmt = (x) => { x = Math.max(0, Math.round(x)); const m = Math.floor(x / 60), r = x % 60; return m + ':' + (r < 10 ? '0' : '') + r; };
+    const DURS = [30, 60, 90, 120]; const LBL = { 30: '30s', 60: '60s', 90: '90s', 120: '2min' };
+    const isComm = !!(lr && lr.commissioner);
+    const setPace = (p) => { if (window.crtSetPace) window.crtSetPace(p); };
+    const advance = () => { if (window.crtAdvance) window.crtAdvance(); };
+    const ST = { open: 'Aberto', simulating: 'Simulando', watching: 'Assistindo', locked: 'Trancado', done: '—' };
+    if (!lt) {
+      return {
+        hudClock: '—', hudPct: 0, hudTurnLabel: 'Turno —', hudSub: 'Aguardando turno',
+        isCommissioner: isComm, hudIsTimed: true, hudPaceLabel: '⏱ Cronometrado', hudDurLabel: '30s',
+        hudTogglePace: () => setPace('free'), hudCycleDur: () => { if (window.crtSetDuration) window.crtSetDuration(60); }, hudAdvance: advance,
+      };
+    }
+    const open = lt.status === 'open', free = lt.pace === 'free';
+    let secs = 0, pct = 0;
+    if (open && lt.deadline && !free) { secs = Math.max(0, (lt.deadline - Date.now()) / 1000); const total = (lt.turnMs || 30000) / 1000; pct = Math.max(0, Math.min(100, secs / total * 100)); }
+    else if (free && open) pct = 100;
+    const durSecs = Math.round((lt.turnMs || 30000) / 1000);
+    const nextDur = DURS[(DURS.indexOf(durSecs) + 1) % DURS.length] || 30;
+    return {
+      hudClock: (open && !free && lt.deadline) ? fmt(secs) : (free ? '∞' : '—'),
+      hudPct: Math.round(pct),
+      hudTurnLabel: 'Turno ' + (lt.turn != null ? lt.turn : '—') + ' · ' + (ST[lt.status] || lt.status),
+      hudSub: open ? (free ? 'Aguardando o Comissário' : 'Faça suas jogadas') : (lt.status === 'simulating' ? 'Simulando a rodada…' : lt.status === 'watching' ? 'Assistindo aos jogos…' : 'Intervalo'),
+      isCommissioner: isComm, hudIsTimed: !free,
+      hudPaceLabel: free ? '∞ Livre' : '⏱ Cronometrado',
+      hudDurLabel: LBL[durSecs] || (durSecs + 's'),
+      hudTogglePace: () => setPace(free ? 'timed' : 'free'),
+      hudCycleDur: () => { if (window.crtSetDuration) window.crtSetDuration(nextDur); },
+      hudAdvance: advance,
+    };
+  }
+
+  realVals(CRT) {
+    const conf = this.state.conf, tab = this.state.tab;
+    const mkPill = (ch, i) => React.createElement('span', { key: i, style: {
+      width: 15, height: 15, borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 9, fontWeight: 800, fontFamily: "'Saira Condensed',sans-serif",
+      color: ch === 'W' ? '#0a1a10' : '#2a1012', background: ch === 'W' ? '#22c55e' : '#f87171' } }, ch === 'W' ? 'V' : 'D');
+    const decorRow = (r) => ({
+      ...r, hasLogo: !!r.logoUrl, noLogo: !r.logoUrl, logo: '#fff',
+      last5: (r.last5 || []).map((ch, i) => mkPill(ch, i)),
+      rankColor: r.rank <= 6 ? '#22c55e' : r.rank <= 10 ? '#F5C542' : '#5a6a82',
+      nameColor: r.isMine ? '#F58426' : '#e6ebf3',
+      rowBg: r.isMine ? 'rgba(245,132,38,.09)' : (r.rank <= 6 ? 'rgba(34,197,94,.04)' : 'rgba(255,255,255,.02)'),
+      rowBorder: r.isMine ? '1px solid rgba(245,132,38,.35)' : '1px solid rgba(255,255,255,.05)',
+    });
+    const addLogo = (x) => ({ ...x, hasLogo: !!x.logoUrl, noLogo: !x.logoUrl, logo: '#fff' });
+    const cell = (c) => ({ ...c, hasLogo: !!c.logoUrl });
+    const sr = (s) => ({ a: cell(s.a), b: cell(s.b) });
+    const pi = (g) => ({ ...g, a: cell(g.a), b: cell(g.b) });
+    const standings = (conf === 'E' ? CRT.standE : CRT.standW).map(decorRow);
+    const leaderCats = (CRT.leaderCats || []).map(c => ({ ...c, rest: (c.rest || []).map(addLogo) }));
+    const tabStyle = k => ({ bg: tab === k ? '#F58426' : 'transparent', color: tab === k ? '#0a0f1a' : '#9aa7bd', on: () => this.setState({ tab: k }) });
+    const confStyle = k => ({ bg: conf === k ? (k === 'E' ? '#1D6FB8' : '#F58426') : 'rgba(255,255,255,.05)', color: conf === k ? '#fff' : '#9aa7bd', border: conf === k ? 'none' : '1px solid rgba(255,255,255,.1)', on: () => this.setState({ conf: k }) });
+    return {
+      ...this._client(),
+      ...this._hud(),
+      seasonLabel: CRT.seasonLabel || '',
+      tClass: tabStyle('class'), tLead: tabStyle('lead'), tPO: tabStyle('po'),
+      isClass: tab === 'class', isLead: tab === 'lead', isPO: tab === 'po',
+      cEast: confStyle('E'), cWest: confStyle('W'),
+      confName: conf === 'E' ? (CRT.confEastName || 'Leste') : (CRT.confWestName || 'Oeste'),
+      confColor: conf === 'E' ? '#1D6FB8' : '#F58426',
+      standings, power: (CRT.power || []).map(addLogo), headlines: CRT.headlines || [], leaderCats,
+      eastR1: (CRT.eastR1 || []).map(sr), eastSF: (CRT.eastSF || []).map(sr), eastCF: (CRT.eastCF || []).map(sr),
+      westR1: (CRT.westR1 || []).map(sr), westSF: (CRT.westSF || []).map(sr), westCF: (CRT.westCF || []).map(sr),
+      finals: CRT.finals ? { a: cell(CRT.finals.a), b: cell(CRT.finals.b), note: CRT.finals.note } : {},
+      playInEast: (CRT.playInEast || []).map(pi), playInWest: (CRT.playInWest || []).map(pi),
+    };
+  }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (CRT.standE) return this.realVals(CRT);
+    const T = {
+      TOR: { name: 'Raptors', c1: '#753BBD', c2: '#3b1d70', logo: '#fff' },
+      MIL: { name: 'Bucks', c1: '#00471B', c2: '#00250e', logo: '#EEE1C6' },
+      NY:  { name: 'Knicks', c1: '#1D6FB8', c2: '#0d2a52', logo: '#F58426', mine: true },
+      CLE: { name: 'Cavaliers', c1: '#860038', c2: '#40001b', logo: '#FDBB30' },
+      MIA: { name: 'Heat', c1: '#98002E', c2: '#4d0017', logo: '#F9A01B' },
+      DET: { name: 'Pistons', c1: '#1D428A', c2: '#0e2144', logo: '#C8102E' },
+      ORL: { name: 'Magic', c1: '#0077C0', c2: '#003a5e', logo: '#C4CED4' },
+      IND: { name: 'Pacers', c1: '#002D62', c2: '#00152e', logo: '#FDBB30' },
+      ATL: { name: 'Hawks', c1: '#E03A3E', c2: '#7a1013', logo: '#C1D32F' },
+      BOS: { name: 'Celtics', c1: '#007A33', c2: '#00340f', logo: '#fff' },
+      PHI: { name: 'Sixers', c1: '#006BB6', c2: '#00355a', logo: '#ED174C' },
+      CHI: { name: 'Bulls', c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+      BKN: { name: 'Nets', c1: '#1a1a1a', c2: '#000', logo: '#fff' },
+      TOR2: {}, WAS: { name: 'Wizards', c1: '#002B5C', c2: '#00132b', logo: '#E31837' },
+      CHA: { name: 'Hornets', c1: '#1D1160', c2: '#0c0730', logo: '#00788C' },
+      OKC: { name: 'Thunder', c1: '#007AC1', c2: '#003a5e', logo: '#EF3B24' },
+      DEN: { name: 'Nuggets', c1: '#0E2240', c2: '#050d1a', logo: '#FEC524' },
+      MIN: { name: 'Wolves', c1: '#0C2340', c2: '#050f1c', logo: '#78BE20' },
+      DAL: { name: 'Mavericks', c1: '#00538C', c2: '#00294a', logo: '#B8C4CA' },
+      LAL: { name: 'Lakers', c1: '#552583', c2: '#2a1242', logo: '#FDB927' },
+      MEM: { name: 'Grizzlies', c1: '#5D76A9', c2: '#2c3a55', logo: '#12173F' },
+      PHX: { name: 'Suns', c1: '#1D1160', c2: '#0c0730', logo: '#E56020' },
+      GSW: { name: 'Warriors', c1: '#1D428A', c2: '#0e2144', logo: '#FFC72C' },
+      SAC: { name: 'Kings', c1: '#5A2D81', c2: '#2c1540', logo: '#fff' },
+      LAC: { name: 'Clippers', c1: '#C8102E', c2: '#640816', logo: '#1D428A' },
+      NOP: { name: 'Pelicans', c1: '#0C2340', c2: '#050f1c', logo: '#C8102E' },
+      SAS: { name: 'Spurs', c1: '#4A4A4A', c2: '#1f1f1f', logo: '#fff' },
+      HOU: { name: 'Rockets', c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+      UTA: { name: 'Jazz', c1: '#002B5C', c2: '#00132b', logo: '#F9A01B' },
+      POR: { name: 'Blazers', c1: '#E03A3E', c2: '#7a1013', logo: '#fff' },
+    };
+
+    const east = [
+      ['TOR', 6, 1, 'V3', 'WWWLW'], ['MIL', 5, 0, 'V5', 'WWWWW'], ['NY', 5, 0, 'V5', 'WWWWW'],
+      ['CLE', 4, 2, 'V1', 'WLWLW'], ['MIA', 3, 1, 'D1', 'WWLW'], ['DET', 3, 3, 'V1', 'LWLWW'],
+      ['ORL', 3, 3, 'D2', 'WWLLL'], ['IND', 3, 3, 'V1', 'LLWLW'], ['ATL', 3, 3, 'D1', 'WLWWL'],
+      ['PHI', 2, 4, 'V1', 'LLWLW'], ['BOS', 3, 4, 'D2', 'WWLLL'], ['CHI', 2, 4, 'D1', 'LWLLW'],
+      ['BKN', 1, 5, 'D3', 'LLWLL'], ['CHA', 1, 5, 'D2', 'LLLWL'], ['WAS', 1, 6, 'D4', 'LLLLL'],
+    ];
+    const west = [
+      ['OKC', 7, 0, 'V7', 'WWWWW'], ['DEN', 5, 1, 'V2', 'WLWWW'], ['MIN', 5, 1, 'V1', 'WWWLW'],
+      ['DAL', 4, 2, 'D1', 'WWWLL'], ['LAL', 4, 3, 'V2', 'LWLWW'], ['MEM', 4, 3, 'V1', 'WLWLW'],
+      ['GSW', 3, 3, 'D1', 'WLWWL'], ['LAC', 3, 3, 'V1', 'LWLWW'], ['PHX', 3, 4, 'D2', 'WWLLL'],
+      ['SAC', 3, 4, 'V1', 'LLWLW'], ['NOP', 2, 4, 'D1', 'LWLLW'], ['HOU', 2, 5, 'D3', 'LLWLL'],
+      ['SAS', 2, 5, 'V1', 'LLLLW'], ['POR', 1, 5, 'D2', 'LLWLL'], ['UTA', 1, 6, 'D4', 'LLLLL'],
+    ];
+
+    const conf = this.state.conf;
+    const rows = conf === 'E' ? east : west;
+    const leader = rows[0];
+    const mkPill = (ch, i) => React.createElement('span', {
+      key: i, style: {
+        width: 15, height: 15, borderRadius: 4, display: 'flex', alignItems: 'center',
+        justifyContent: 'center', fontSize: 9, fontWeight: 800, fontFamily: "'Saira Condensed',sans-serif",
+        color: ch === 'W' ? '#0a1a10' : '#2a1012',
+        background: ch === 'W' ? '#22c55e' : '#f87171',
+      }
+    }, ch === 'W' ? 'V' : 'D');
+
+    const standings = rows.map((r, i) => {
+      const [tri, w, l, streak] = r;
+      const t = T[tri];
+      const rank = i + 1;
+      const gbNum = ((leader[1] - leader[2]) - (w - l)) / 2;
+      const gb = gbNum <= 0 ? '—' : gbNum.toFixed(1);
+      const pct = (w / (w + l || 1)).toFixed(3).replace(/^0/, '');
+      return {
+        rank, tri, name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, isMine: !!t.mine,
+        wl: w + '-' + l, pct, gb, streak,
+        streakColor: streak[0] === 'V' ? '#22c55e' : '#f87171',
+        last5: r[4].split('').map(mkPill),
+        rankColor: rank <= 6 ? '#22c55e' : rank <= 10 ? '#F5C542' : '#5a6a82',
+        nameColor: t.mine ? '#F58426' : '#e6ebf3',
+        rowBg: t.mine ? 'rgba(245,132,38,.09)' : (rank <= 6 ? 'rgba(34,197,94,.04)' : 'rgba(255,255,255,.02)'),
+        rowBorder: t.mine ? '1px solid rgba(245,132,38,.35)' : '1px solid rgba(255,255,255,.05)',
+        playoffLine: rank === 6, playInLine: rank === 10,
+      };
+    });
+
+    const power = [
+      ['OKC', 'Invicto no Oeste (7-0)', '▲2', '#22c55e'],
+      ['MIL', '5-0, defesa nº1', '▲1', '#22c55e'],
+      ['NY', 'Brunson em MVP form', '▲3', '#22c55e'],
+      ['TOR', 'Surpresa no Leste', '▲4', '#22c55e'],
+      ['DEN', 'Jokić dominante', '▼1', '#f87171'],
+    ].map((p, i) => {
+      const t = T[p[0]];
+      return { rank: i + 1, tri: p[0], name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, note: p[1], move: p[2], moveColor: p[3],
+        rankColor: i === 0 ? '#F5C542' : '#c9d3e2' };
+    });
+
+    const headlines = [
+      { dot: '#22c55e', text: 'Knicks e Bucks seguem invictos; confronto direto no turno 12.' },
+      { dot: '#F58426', text: 'Thunder abrem 7-0 e assumem o melhor ataque da liga.' },
+      { dot: '#1D6FB8', text: 'Raptors surpreendem e lideram o Leste com 6-1.' },
+      { dot: '#8B5CF6', text: 'Wizards demitem técnico após início de 1-6.' },
+    ];
+
+    const mkRest = (arr) => arr.map((x, i) => {
+      const t = T[x[0]] || { c1: '#334155', c2: '#1f2937', logo: '#fff' };
+      return { rank: i + 2, tri: x[0], c1: t.c1, c2: t.c2, logo: t.logo, name: x[1], val: x[2] };
+    });
+    const leaderCats = [
+      { title: 'Pontos', unit: 'PPG', accent: '#F58426', topName: 'S. Gilgeous-Alexander', topTeam: 'Thunder', topVal: '32.4',
+        rest: mkRest([['DAL', 'L. Dončić', '31.1'], ['MIL', 'G. Antetokounmpo', '30.8'], ['NY', 'J. Brunson', '28.4'], ['MIN', 'A. Edwards', '27.9'], ['PHX', 'D. Booker', '27.1'], ['DEN', 'N. Jokić', '26.8'], ['MIA', 'T. Herro', '25.9'], ['SAC', "D'A. Fox", '25.4'], ['ATL', 'T. Young', '24.7']]) },
+      { title: 'Rebotes', unit: 'RPG', accent: '#1D6FB8', topName: 'N. Jokić', topTeam: 'Nuggets', topVal: '13.6',
+        rest: mkRest([['NY', 'KA Towns', '13.1'], ['PHI', 'J. Embiid', '12.4'], ['SAS', 'V. Wembanyama', '12.0'], ['CLE', 'J. Allen', '11.2'], ['MIL', 'G. Antetokounmpo', '11.0'], ['DET', 'J. Duren', '10.8'], ['SAC', 'D. Sabonis', '10.6'], ['MEM', 'J. Jackson Jr.', '10.1'], ['ORL', 'W. Carter Jr.', '9.9']]) },
+      { title: 'Assistências', unit: 'APG', accent: '#22c55e', topName: 'T. Haliburton', topTeam: 'Pacers', topVal: '11.2',
+        rest: mkRest([['DEN', 'N. Jokić', '10.1'], ['DAL', 'L. Dončić', '9.4'], ['NY', 'J. Brunson', '7.2'], ['CLE', 'D. Garland', '7.0'], ['ATL', 'T. Young', '6.9'], ['GSW', 'S. Curry', '6.4'], ['MIN', 'M. Conley', '6.1'], ['CHI', 'C. White', '5.9'], ['LAL', 'A. Reaves', '5.7']]) },
+      { title: 'Tocos', unit: 'BPG', accent: '#8B5CF6', topName: 'V. Wembanyama', topTeam: 'Spurs', topVal: '3.9',
+        rest: mkRest([['MEM', 'J. Jackson Jr.', '2.4'], ['PHI', 'J. Embiid', '2.1'], ['NY', 'M. Robinson', '1.8'], ['MIL', 'B. Lopez', '1.7'], ['CLE', 'E. Mobley', '1.6'], ['DET', 'J. Duren', '1.5'], ['ORL', 'P. Banchero', '1.4'], ['MIN', 'R. Gobert', '1.4'], ['HOU', 'A. Sengun', '1.3']]) },
+      { title: 'Roubos', unit: 'SPG', accent: '#0891b2', topName: 'D. Daniels', topTeam: 'Hawks', topVal: '2.8',
+        rest: mkRest([['OKC', 'S. Gilgeous-Alexander', '2.3'], ['MIN', 'A. Edwards', '1.9'], ['NY', 'OG Anunoby', '1.8'], ['MEM', 'J. Jackson Jr.', '1.6'], ['ORL', 'J. Suggs', '1.6'], ['SAC', "D'A. Fox", '1.5'], ['IND', 'A. Nembhard', '1.4'], ['GSW', 'D. Green', '1.3'], ['BOS', 'J. Holiday', '1.3']]) },
+      { title: 'Cestas de 3', unit: '3PM/G', accent: '#eab308', topName: 'A. Edwards', topTeam: 'Wolves', topVal: '4.6',
+        rest: mkRest([['GSW', 'S. Curry', '4.4'], ['DAL', 'L. Dončić', '4.1'], ['BOS', 'P. Pritchard', '3.8'], ['NY', 'M. Bridges', '3.1'], ['IND', 'T. Haliburton', '3.0'], ['MIA', 'T. Herro', '2.9'], ['PHX', 'D. Booker', '2.8'], ['CHI', 'C. White', '2.7'], ['SAC', 'K. Huerter', '2.6']]) },
+    ];
+
+    // ===== PLAYOFF BRACKET =====
+    const seedMap = (arr) => { const m = {}; arr.forEach((r, i) => m[r[0]] = i + 1); return m; };
+    const eSeed = seedMap(east), wSeed = seedMap(west);
+    const teamCell = (tri, wins, won, seedOverride) => {
+      const t = T[tri] || { name: tri, c1: '#334155', c2: '#1f2937', logo: '#fff' };
+      const seed = seedOverride != null ? seedOverride : (eSeed[tri] || wSeed[tri] || '');
+      return {
+        tri, seed, name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, wins, isMine: !!t.mine,
+        rowBg: won ? (t.mine ? 'linear-gradient(90deg,rgba(245,132,38,.30),rgba(245,132,38,.08))' : 'linear-gradient(90deg,' + t.c1 + 'cc,' + t.c2 + '55)')
+                   : 'rgba(255,255,255,.025)',
+        nameColor: won ? '#fff' : '#7e8da0',
+        seedColor: won ? (t.mine ? '#F58426' : '#dbe3ef') : '#5a6a82',
+        winsColor: won ? (t.mine ? '#F58426' : '#fff') : '#5a6a82',
+      };
+    };
+    const SR = (a, b) => ({ a, b });
+
+    const westR1 = [
+      SR(teamCell('OKC', 4, true, 1), teamCell('NOP', 0, false, 8)),
+      SR(teamCell('DAL', 4, true, 4), teamCell('LAL', 2, false, 5)),
+      SR(teamCell('MIN', 4, true, 3), teamCell('MEM', 1, false, 6)),
+      SR(teamCell('DEN', 4, true, 2), teamCell('GSW', 3, false, 7)),
+    ];
+    const westSF = [
+      SR(teamCell('OKC', 4, true, 1), teamCell('DAL', 2, false, 4)),
+      SR(teamCell('MIN', 4, true, 3), teamCell('DEN', 3, false, 2)),
+    ];
+    const westCF = [ SR(teamCell('OKC', 4, true, 1), teamCell('MIN', 2, false, 3)) ];
+
+    const eastR1 = [
+      SR(teamCell('MIL', 4, true, 1), teamCell('IND', 1, false, 8)),
+      SR(teamCell('NY', 4, true, 4), teamCell('MIA', 2, false, 5)),
+      SR(teamCell('TOR', 4, true, 3), teamCell('CLE', 2, false, 6)),
+      SR(teamCell('BOS', 4, true, 2), teamCell('ORL', 0, false, 7)),
+    ];
+    const eastSF = [
+      SR(teamCell('MIL', 4, true, 1), teamCell('NY', 3, false, 4)),
+      SR(teamCell('BOS', 4, true, 2), teamCell('TOR', 1, false, 3)),
+    ];
+    const eastCF = [ SR(teamCell('BOS', 4, true, 2), teamCell('MIL', 2, false, 1)) ];
+
+    const finals = { a: teamCell('OKC', 2, true, 1), b: teamCell('BOS', 1, false, 2), note: 'Finais da Liga · OKC lidera 2-1' };
+
+    // ===== PLAY-IN (seeds 7-10) =====
+    const piTeam = (tri, seed, pts, won) => {
+      const t = T[tri] || { name: tri, c1: '#334155', c2: '#1f2937', logo: '#fff' };
+      return { tri, seed, name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, pts, isMine: !!t.mine,
+        nameColor: won ? '#fff' : '#7e8da0', seedColor: won ? '#c9d3e2' : '#5a6a82',
+        ptsColor: won ? '#fff' : '#5a6a82',
+        rowBg: won ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.02)' };
+    };
+    const piGame = (tag, tagColor, a, b) => ({ tag, tagColor, a, b });
+    const playInEast = [
+      piGame('Vencedor → 7º', '#22c55e', piTeam('ORL', 7, 112, true), piTeam('IND', 8, 105, false)),
+      piGame('Perdedor eliminado', '#f87171', piTeam('ATL', 9, 120, true), piTeam('PHI', 10, 118, false)),
+      piGame('Vencedor → 8º', '#F5C542', piTeam('IND', 8, 109, true), piTeam('ATL', 9, 101, false)),
+    ];
+    const playInWest = [
+      piGame('Vencedor → 7º', '#22c55e', piTeam('GSW', 7, 118, true), piTeam('NOP', 8, 110, false)),
+      piGame('Perdedor eliminado', '#f87171', piTeam('SAC', 9, 125, true), piTeam('LAC', 10, 121, false)),
+      piGame('Vencedor → 8º', '#F5C542', piTeam('NOP', 8, 114, true), piTeam('SAC', 9, 108, false)),
+    ];
+
+    const tab = this.state.tab;
+    const tabStyle = k => ({ bg: tab === k ? '#F58426' : 'transparent', color: tab === k ? '#0a0f1a' : '#9aa7bd', on: () => this.setState({ tab: k }) });
+    const confStyle = k => ({
+      bg: conf === k ? (k === 'E' ? '#1D6FB8' : '#F58426') : 'rgba(255,255,255,.05)',
+      color: conf === k ? '#fff' : '#9aa7bd',
+      border: conf === k ? 'none' : '1px solid rgba(255,255,255,.1)',
+      on: () => this.setState({ conf: k }),
+    });
+
+    return {
+      ...this._client(),
+      ...this._hud(),
+      seasonLabel: CRT.seasonLabel || '',
+      tClass: tabStyle('class'), tLead: tabStyle('lead'), tPO: tabStyle('po'),
+      isClass: tab === 'class', isLead: tab === 'lead', isPO: tab === 'po',
+      cEast: confStyle('E'), cWest: confStyle('W'),
+      confName: conf === 'E' ? 'Leste' : 'Oeste', confColor: conf === 'E' ? '#1D6FB8' : '#F58426',
+      standings, power, headlines, leaderCats,
+      westR1, westSF, westCF, eastR1, eastSF, eastCF, finals, playInEast, playInWest,
+    };
+  }
+}
+</script>
+</body>
+</html>

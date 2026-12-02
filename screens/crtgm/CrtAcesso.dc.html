@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  input{font-family:'Barlow',sans-serif}
+  input:focus{outline:none}
+  ::placeholder{color:#5a6a82}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crSpin{to{transform:rotate(360deg)}}
+  @keyframes crSlideUp{0%{transform:translateY(30px);opacity:0}100%{transform:translateY(0);opacity:1}}
+  @keyframes crBeam{0%{transform:translateX(-40%) rotate(8deg);opacity:0}25%{opacity:.5}75%{opacity:.5}100%{transform:translateX(40%) rotate(8deg);opacity:0}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.85);background:#05070b;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- LEFT: BRAND HERO -->
+    <div style="width:640px;flex:0 0 640px;position:relative;overflow:hidden;background:radial-gradient(700px 500px at 30% 10%,#16233d 0%,#0a1018 55%,#05070b 85%);display:flex;flex-direction:column;justify-content:space-between;padding:48px 46px">
+      <div style="position:absolute;top:-8%;left:20%;width:180px;height:120%;background:linear-gradient(180deg,rgba(245,132,38,.16),transparent 70%);filter:blur(8px);animation:crBeam 9s ease-in-out infinite"></div>
+      <div style="position:absolute;top:-8%;left:60%;width:160px;height:120%;background:linear-gradient(180deg,rgba(29,111,184,.18),transparent 70%);filter:blur(8px);animation:crBeam 11s ease-in-out infinite 1.6s"></div>
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(255,255,255,.014) 60px 61px)"></div>
+
+      <div style="position:relative;display:flex;align-items:center;gap:13px">
+        <img src="assets/crt-emblem.png" alt="CRT" style="height:58px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+        <div style="line-height:1"><div class="cr-cond" style="font-weight:900;font-size:22px;color:#fff;letter-spacing:.04em"><img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:30px;width:auto"></div><div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7e8da0;margin-top:3px">Basketball GM · Multiplayer</div></div>
+      </div>
+
+      <div style="position:relative;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#F5C542">Multiplayer · ao vivo</span>
+          <h2 class="cr-cond" style="font-weight:900;font-size:52px;line-height:.94;color:#fff;text-transform:uppercase;letter-spacing:-.01em">Assuma o comando<br>da sua franquia</h2>
+          <p style="font-size:15px;color:#9fb0c6;max-width:460px;line-height:1.55">Dirija elenco, trocas e draft numa liga online onde cada rodada é simulada ao mesmo tempo para todos os GMs. Estratégia em tempo real, do lobby ao título.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <sc-for list="{{ features }}" as="f">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:34px;height:34px;border-radius:9px;background:rgba(245,132,38,.14);border:1px solid rgba(245,132,38,.3);display:flex;align-items:center;justify-content:center;flex:0 0 34px;color:#F58426">{{ f.icon }}</div>
+              <div style="line-height:1.2"><span class="cr-cond" style="font-weight:700;font-size:15px;color:#e6ebf3">{{ f.title }}</span><span style="display:block;font-size:12px;color:#8fa0ba">{{ f.desc }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:relative;display:flex;align-items:center;gap:14px">
+        <div style="display:flex;align-items:center"><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1D6FB8,#0e4d86);border:2px solid #0a1018"></div><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#6d28d9);border:2px solid #0a1018;margin-left:-9px"></div><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);border:2px solid #0a1018;margin-left:-9px"></div></div>
+        <span style="font-size:12.5px;color:#8fa0ba">Dispute com outros GMs em <b style="color:#c9d3e2">ligas online</b> — cada rodada simulada ao mesmo tempo.</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM PANEL -->
+    <div style="flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 56px;background:linear-gradient(180deg,#0b0f18,#080b12);min-width:0">
+      <div style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:22px">
+
+        <!-- brand lockup -->
+        <div style="display:flex;justify-content:center;margin-bottom:-4px"><img src="assets/crt-lockup-dark.png" alt="CRT Basquetebol" style="height:88px;width:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))"></div>
+
+        <!-- tab switch -->
+        <div style="display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px">
+          <span class="cr-cond" onClick="{{ vLogin.on }}" style="flex:1;text-align:center;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ vLogin.color }};background:{{ vLogin.bg }};padding:9px;border-radius:8px;cursor:pointer">Entrar</span>
+          <span class="cr-cond" onClick="{{ vSignup.on }}" style="flex:1;text-align:center;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:{{ vSignup.color }};background:{{ vSignup.bg }};padding:9px;border-radius:8px;cursor:pointer">Criar conta</span>
+        </div>
+
+        <!-- ===== LOGIN ===== -->
+        <sc-if value="{{ isLogin }}">
+        <div style="display:flex;flex-direction:column;gap:16px;animation:crSlideUp .4s ease">
+          <div style="display:flex;flex-direction:column;gap:4px"><h3 class="cr-cond" style="font-weight:900;font-size:28px;color:#fff;text-transform:uppercase">Bem-vindo de volta</h3><span style="font-size:13px;color:#8fa0ba">Entre para gerir sua franquia</span></div>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">E-mail</span><input id="crt-login-email" type="email" placeholder="voce@email.com" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Senha</span><input id="crt-login-pass" type="password" placeholder="••••••••" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><span onClick="{{ toggleRemember }}" style="width:18px;height:18px;border-radius:5px;border:1px solid {{ rememberBorder }};background:{{ rememberBg }};display:flex;align-items:center;justify-content:center;flex:0 0 18px">{{ rememberCheck }}</span><span style="font-size:12.5px;color:#9fb0c6">Manter conectado</span></label>
+            <span class="cr-cond" onClick="{{ vForgot.on }}" style="font-size:12.5px;font-weight:700;color:#F58426;cursor:pointer">Esqueci a senha</span>
+          </div>
+          <div onClick="{{ doLogin }}" class="cr-cond" style="text-align:center;font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:13px;border-radius:11px;cursor:pointer;box-shadow:0 12px 28px -12px rgba(245,132,38,.8)" style-hover="filter:brightness(1.07)">{{ loginLabel }}</div>
+          <div style="text-align:center;min-height:16px;font-size:12.5px;font-weight:600;color:{{ msgColor }}">{{ msg }}</div>
+        </div>
+        </sc-if>
+
+        <!-- ===== SIGNUP ===== -->
+        <sc-if value="{{ isSignup }}">
+        <div style="display:flex;flex-direction:column;gap:14px;animation:crSlideUp .4s ease">
+          <div style="display:flex;flex-direction:column;gap:4px"><h3 class="cr-cond" style="font-weight:900;font-size:28px;color:#fff;text-transform:uppercase">Crie sua conta</h3><span style="font-size:13px;color:#8fa0ba">Leva menos de um minuto</span></div>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Nome de GM</span><input placeholder="Ex.: João Vitor" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">E-mail</span><input id="crt-signup-email" type="email" placeholder="voce@email.com" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Senha</span><input id="crt-signup-pass" type="password" placeholder="mínimo 8 caracteres" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer"><span onClick="{{ toggleTerms }}" style="width:18px;height:18px;border-radius:5px;border:1px solid {{ termsBorder }};background:{{ termsBg }};display:flex;align-items:center;justify-content:center;flex:0 0 18px;margin-top:1px">{{ termsCheck }}</span><span style="font-size:12px;color:#9fb0c6;line-height:1.4">Li e aceito os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a> (LGPD).</span></label>
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer"><span onClick="{{ toggleMktg }}" style="width:18px;height:18px;border-radius:5px;border:1px solid {{ mktgBorder }};background:{{ mktgBg }};display:flex;align-items:center;justify-content:center;flex:0 0 18px;margin-top:1px">{{ mktgCheck }}</span><span style="font-size:12px;color:#9fb0c6;line-height:1.4">Aceito receber novidades e comunicações da liga (opcional).</span></label>
+          <div onClick="{{ doSignup }}" class="cr-cond" style="text-align:center;font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:{{ signupColor }};background:{{ signupBg }};padding:13px;border-radius:11px;cursor:{{ signupCursor }};box-shadow:0 12px 28px -12px rgba(245,132,38,.7)">{{ signupLabel }}</div>
+          <div style="text-align:center;min-height:16px;font-size:12.5px;font-weight:600;color:{{ msgColor }}">{{ msg }}</div>
+          <span style="text-align:center;font-size:12px;color:#7e8da0">Seus dados são tratados conforme a LGPD. Você pode exportá-los ou excluí-los a qualquer momento.</span>
+        </div>
+        </sc-if>
+
+        <!-- ===== AGUARDANDO CONFIRMAÇÃO DE E-MAIL ===== -->
+        <sc-if value="{{ awaiting }}">
+        <div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;animation:crSlideUp .4s ease">
+          <div style="width:58px;height:58px;border-radius:50%;border:3px solid rgba(245,132,38,.25);border-top-color:#F58426;animation:crSpin 1s linear infinite"></div>
+          <h3 class="cr-cond" style="font-weight:900;font-size:24px;color:#fff;text-transform:uppercase;margin:0">Confirme seu e-mail</h3>
+          <p style="font-size:13.5px;color:#9fb0c6;line-height:1.5;margin:0;max-width:340px">Enviamos um link de confirmação para <b style="color:#e6ebf3">{{ awaitingEmail }}</b>. Abra o e-mail e clique no link — assim que você confirmar, entraremos <b style="color:#F58426">automaticamente</b>. Pode deixar esta tela aberta.</p>
+          <div style="font-size:12px;color:#7e8da0">Não recebeu? Verifique o spam ou <span onClick="{{ resendConfirm }}" style="color:#F58426;font-weight:700;cursor:pointer">reenvie o link</span>.</div>
+          <span class="cr-cond" onClick="{{ cancelAwait }}" style="text-align:center;font-weight:700;font-size:13px;color:#8fa0ba;cursor:pointer">← Usar outro e-mail</span>
+        </div>
+        </sc-if>
+
+        <!-- ===== FORGOT ===== -->
+        <sc-if value="{{ isForgot }}">
+        <div style="display:flex;flex-direction:column;gap:16px;animation:crSlideUp .4s ease">
+          <div style="display:flex;flex-direction:column;gap:4px"><h3 class="cr-cond" style="font-weight:900;font-size:28px;color:#fff;text-transform:uppercase">Recuperar acesso</h3><span style="font-size:13px;color:#8fa0ba">Enviaremos um link de redefinição ao seu e-mail</span></div>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">E-mail da conta</span><input id="crt-forgot-email" type="email" placeholder="voce@email.com" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <div onClick="{{ doForgot }}" class="cr-cond" style="text-align:center;font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:13px;border-radius:11px;cursor:pointer" style-hover="filter:brightness(1.07)">{{ forgotLabel }}</div>
+          <div style="text-align:center;min-height:16px;font-size:12.5px;font-weight:600;color:{{ msgColor }}">{{ msg }}</div>
+          <span class="cr-cond" onClick="{{ vLogin.on }}" style="text-align:center;font-weight:700;font-size:13px;color:#F58426;cursor:pointer">← Voltar para entrar</span>
+        </div>
+        </sc-if>
+
+        <!-- ===== NOVA SENHA (após clicar no link de redefinição) ===== -->
+        <sc-if value="{{ isReset }}">
+        <div style="display:flex;flex-direction:column;gap:16px;animation:crSlideUp .4s ease">
+          <div style="display:flex;flex-direction:column;gap:4px"><h3 class="cr-cond" style="font-weight:900;font-size:28px;color:#fff;text-transform:uppercase">Nova senha</h3><span style="font-size:13px;color:#8fa0ba">Escolha uma nova senha para sua conta</span></div>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Nova senha</span><input id="crt-reset-pass" type="password" placeholder="mínimo 6 caracteres" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <label style="display:flex;flex-direction:column;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ba">Confirme a nova senha</span><input id="crt-reset-pass2" type="password" placeholder="repita a senha" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6ebf3" style-focus="border-color:#F58426;background:rgba(245,132,38,.06)"></label>
+          <div onClick="{{ doReset }}" class="cr-cond" style="text-align:center;font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:13px;border-radius:11px;cursor:pointer" style-hover="filter:brightness(1.07)">{{ resetLabel }}</div>
+          <div style="text-align:center;min-height:16px;font-size:12.5px;font-weight:600;color:{{ msgColor }}">{{ msg }}</div>
+        </div>
+        </sc-if>
+
+        <span style="text-align:center;font-size:11.5px;color:#5a6a82;line-height:1.5">Ao continuar, você concorda com nossos Termos e reconhece nossa Política de Privacidade e uso de cookies.</span>
+      </div>
+    </div>
+
+    <!-- ===== COOKIE BANNER ===== -->
+    <sc-if value="{{ showCookie }}">
+    <div style="position:absolute;left:24px;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:20px;padding:18px 22px;border-radius:15px;background:rgba(9,13,20,.94);backdrop-filter:blur(10px);border:1px solid rgba(245,132,38,.28);box-shadow:0 24px 60px -20px rgba(0,0,0,.85);animation:crSlideUp .5s ease">
+      <div style="width:44px;height:44px;border-radius:12px;background:rgba(245,132,38,.14);border:1px solid rgba(245,132,38,.3);display:flex;align-items:center;justify-content:center;flex:0 0 44px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1" fill="#F58426"/><circle cx="14" cy="14" r="1.1" fill="#F58426"/><circle cx="15" cy="8" r="1" fill="#F58426"/></svg>
+      </div>
+      <div style="flex:1;min-width:0"><div class="cr-cond" style="font-weight:800;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Privacidade & cookies</div><p style="font-size:12.5px;color:#9fb0c6;line-height:1.45;margin-top:2px">Usamos cookies essenciais para o funcionamento e, com seu consentimento, cookies de análise e preferências. Você controla tudo — conforme a <b style="color:#c9d3e2">LGPD</b>. <a href="#">Saiba mais</a></p></div>
+      <div style="display:flex;align-items:center;gap:9px;flex:0 0 auto">
+        <span class="cr-cond" onClick="{{ cookieManage }}" style="font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#c9d3e2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:10px 16px;border-radius:9px;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">Preferências</span>
+        <span class="cr-cond" onClick="{{ cookieReject }}" style="font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#c9d3e2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:10px 16px;border-radius:9px;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">Só essenciais</span>
+        <span class="cr-cond" onClick="{{ cookieAccept }}" style="font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:10px 20px;border-radius:9px;cursor:pointer" style-hover="filter:brightness(1.07)">Aceitar todos</span>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== COOKIE PREFERENCES MODAL ===== -->
+    <sc-if value="{{ showCookieModal }}">
+    <div style="position:absolute;inset:0;z-index:50;background:rgba(3,5,9,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:40px">
+      <div style="width:100%;max-width:520px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#0e1524,#0a0f18);box-shadow:0 40px 90px -30px rgba(0,0,0,.9);animation:crSlideUp .4s ease">
+        <div style="display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.07)"><span class="cr-cond" style="font-weight:900;font-size:19px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Preferências de cookies</span><span onClick="{{ cookieCloseModal }}" style="margin-left:auto;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#9fb0c6;cursor:pointer;font-size:16px">✕</span></div>
+        <div style="padding:14px 24px;display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto">
+          <sc-for list="{{ cookieCats }}" as="c">
+            <div style="display:flex;align-items:flex-start;gap:14px;padding:14px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)">
+              <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><span class="cr-cond" style="font-weight:800;font-size:15px;color:#e6ebf3">{{ c.title }}</span><sc-if value="{{ c.required }}"><span class="cr-cond" style="font-weight:700;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#F5C542;background:rgba(245,197,66,.14);padding:2px 7px;border-radius:5px">Sempre ativo</span></sc-if></div><p style="font-size:12px;color:#8fa0ba;line-height:1.45;margin-top:3px">{{ c.desc }}</p></div>
+              <span onClick="{{ c.toggle }}" style="width:44px;height:25px;border-radius:13px;background:{{ c.trackBg }};border:1px solid {{ c.trackBorder }};position:relative;cursor:{{ c.cursor }};flex:0 0 44px;transition:background .2s"><span style="position:absolute;top:2px;left:{{ c.knobLeft }};width:19px;height:19px;border-radius:50%;background:{{ c.knobBg }};transition:left .2s"></span></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;padding:16px 24px;border-top:1px solid rgba(255,255,255,.07)">
+          <span class="cr-cond" onClick="{{ cookieReject }}" style="flex:1;text-align:center;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#c9d3e2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:11px;border-radius:10px;cursor:pointer">Recusar opcionais</span>
+          <span class="cr-cond" onClick="{{ cookieSave }}" style="flex:1;text-align:center;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:11px;border-radius:10px;cursor:pointer">Salvar preferências</span>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = {
+    view: 'login', remember: true, terms: false, mktg: false,
+    cookieDecided: false, cookieModal: false,
+    awaiting: false, awaitingEmail: '',
+    cats: { essential: true, analytics: true, prefs: true, marketing: false },
+  };
+
+  componentWillUnmount() { this._stopPolling(); }
+  _stopPolling() { if (this._pollTimer) { clearInterval(this._pollTimer); this._pollTimer = null; } }
+
+  // Ao voltar do link de redefinição, o Supabase devolve a sessão no #hash da URL
+  // (type=recovery). Guardamos o token, mostramos o formulário de nova senha e limpamos
+  // o hash (para não deixar o token exposto na barra de endereços). Rodamos isto a partir
+  // do renderVals (uma única vez) porque o componentDidMount não é chamado nesta tela.
+  _checkRecovery() {
+    if (this._recoveryChecked) return;
+    this._recoveryChecked = true;
+    try {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      const p = new URLSearchParams(h);
+      const clearHash = () => window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (p.get('error_description') || p.get('error')) {
+        const emsg = decodeURIComponent(p.get('error_description') || 'O link de redefinição expirou ou é inválido. Peça um novo.');
+        clearHash();
+        setTimeout(() => this.setState({ view: 'login', msg: emsg, msgErr: true }), 0);
+        return;
+      }
+      if (p.get('type') === 'recovery' && p.get('access_token')) {
+        this._recovery = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token') || '' };
+        clearHash();
+        setTimeout(() => this.setState({ view: 'reset', msg: '', msgErr: false }), 0);
+      }
+    } catch (e) {}
+  }
+
+  // Após o cadastro no Supabase, aguarda o usuário confirmar o link no e-mail: tenta o
+  // login por senha a cada 4s; enquanto não confirmado o Supabase recusa ("email not
+  // confirmed"); quando confirmar, o login passa → salva a sessão e entra no lobby.
+  startConfirmPolling(email, pass) {
+    this._stopPolling();
+    const started = Date.now();
+    this._pollTimer = setInterval(() => {
+      if (Date.now() - started > 15 * 60 * 1000) { this._stopPolling(); return; } // desiste após 15 min
+      if (!window.crtAuthReq) return;
+      window.crtAuthReq('token?grant_type=password', { email: email, password: pass }).then((res) => {
+        if (res.ok && res.j && res.j.access_token) {
+          this._stopPolling();
+          window.crtSaveAuth(res.j);
+          this.setState({ awaiting: false, busy: false, msg: 'E-mail confirmado! Entrando…', msgErr: false });
+          if (window.crtGo) window.crtGo('lobby');
+        }
+      }).catch(() => {});
+    }, 4000);
+  }
+
+  chk(on, color) {
+    return on ? React.createElement('svg', { width: 12, height: 12, viewBox: '0 0 24 24', fill: 'none', stroke: color || '#0a0f1a', strokeWidth: 3.4, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      React.createElement('path', { d: 'M20 6 9 17l-5-5' })) : null;
+  }
+
+  renderVals() {
+    this._checkRecovery();
+    const s = this.state;
+    const view = s.view;
+    const tab = (k) => ({
+      bg: (view === k || (k === 'signup' && view === 'forgot')) ? 'linear-gradient(135deg,#F58426,#e0680f)' : 'transparent',
+      color: (view === k || (k === 'signup' && view === 'forgot')) ? '#0a0f1a' : '#9aa7bd',
+      on: () => this.setState({ view: k }),
+    });
+
+    const features = [
+      { title: 'Simulação simultânea', desc: 'Todos os jogos da rodada de uma vez', icon: React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('circle', { cx: 12, cy: 12, r: 9 }), React.createElement('path', { d: 'M12 7v5l3 2' })) },
+      { title: 'Ligas privadas', desc: 'Pública, por solicitação ou por convite', icon: React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('rect', { x: 4, y: 11, width: 16, height: 9, rx: 2 }), React.createElement('path', { d: 'M8 11V8a4 4 0 0 1 8 0v3' })) },
+      { title: 'Draft e trocas ao vivo', desc: 'Loteria, rookies e mercado em tempo real', icon: React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('path', { d: 'M4 8h13l-3-3' }), React.createElement('path', { d: 'M20 16H7l3 3' })) },
+    ];
+    const box = (on) => ({ border: on ? '#F58426' : 'rgba(255,255,255,.2)', bg: on ? '#F58426' : 'transparent' });
+    const rb = box(s.remember), tb = box(s.terms), mb = box(s.mktg);
+
+    // cookie categories
+    const defs = [
+      { key: 'essential', title: 'Essenciais', desc: 'Necessários para login, sessão e segurança. Não podem ser desativados.', required: true },
+      { key: 'analytics', title: 'Análise & desempenho', desc: 'Métricas anônimas de uso para melhorarmos a plataforma.', required: false },
+      { key: 'prefs', title: 'Preferências', desc: 'Lembram idioma, tema e ajustes da sua experiência.', required: false },
+      { key: 'marketing', title: 'Marketing', desc: 'Comunicações e conteúdos relevantes sobre a liga.', required: false },
+    ];
+    const cookieCats = defs.map(d => {
+      const on = s.cats[d.key];
+      return {
+        title: d.title, desc: d.desc, required: d.required,
+        trackBg: on ? '#22c55e' : 'rgba(255,255,255,.1)',
+        trackBorder: on ? '#22c55e' : 'rgba(255,255,255,.18)',
+        knobBg: on ? '#fff' : '#8fa0ba', knobLeft: on ? '22px' : '2px',
+        cursor: d.required ? 'not-allowed' : 'pointer',
+        toggle: () => { if (d.required) return; this.setState(st => ({ cats: { ...st.cats, [d.key]: !st.cats[d.key] } })); },
+      };
+    });
+
+    const acceptAll = () => this.setState({ cookieDecided: true, cookieModal: false, cats: { essential: true, analytics: true, prefs: true, marketing: true } });
+    const rejectOpt = () => this.setState({ cookieDecided: true, cookieModal: false, cats: { essential: true, analytics: false, prefs: false, marketing: false } });
+
+    // ==== AUTH (Supabase, via casco crt-app.js) ====
+    const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+    const busy = s.busy;
+    const auth = (path, email, pass) => {
+      if (!window.crtAuthReq) { this.setState({ msg: 'Login indisponível (sem Supabase).', msgErr: true }); return; }
+      if (!email || !pass) { this.setState({ msg: 'Preencha e-mail e senha.', msgErr: true }); return; }
+      this.setState({ busy: true, msg: 'Conectando…', msgErr: false });
+      window.crtAuthReq(path, { email: email, password: pass }).then((res) => {
+        if (res.ok && res.j && res.j.access_token) {
+          window.crtSaveAuth(res.j);
+          this.setState({ busy: false, msg: 'Pronto! Entrando…', msgErr: false });
+          window.crtGo('lobby');
+        } else {
+          const m = (res.j && (res.j.error_description || res.j.msg || res.j.message)) || 'Falha na autenticação.';
+          this.setState({ busy: false, msg: m, msgErr: true });
+        }
+      }).catch(() => this.setState({ busy: false, msg: 'Erro de conexão.', msgErr: true }));
+    };
+    const doLogin = () => { if (busy) return; auth('token?grant_type=password', val('crt-login-email'), val('crt-login-pass')); };
+    const doSignup = () => {
+      if (busy) return;
+      if (!s.terms) { this.setState({ msg: 'Aceite os Termos e a Política de Privacidade.', msgErr: true }); return; }
+      const email = val('crt-signup-email'), pass = val('crt-signup-pass');
+      if (!email || !pass) { this.setState({ msg: 'Preencha e-mail e senha.', msgErr: true }); return; }
+      if (pass.length < 6) { this.setState({ msg: 'A senha precisa de ao menos 6 caracteres.', msgErr: true }); return; }
+      if (!window.crtAuthReq) { this.setState({ msg: 'Cadastro indisponível (sem Supabase).', msgErr: true }); return; }
+      // Cadastro DIRETO no Supabase Auth (mantém toda a segurança nativa). Se o projeto
+      // exige confirmação de e-mail, o signup não devolve sessão: mostramos a tela de
+      // espera e ficamos tentando o login em segundo plano; assim que o usuário clica no
+      // link do e-mail, o login passa e o redirecionamento automático acontece.
+      this.setState({ busy: true, msg: 'Criando conta…', msgErr: false });
+      window.crtAuthReq('signup', { email: email, password: pass }).then((res) => {
+        if (res.ok && res.j && res.j.access_token) {
+          // Confirmação de e-mail desligada no projeto → já vem a sessão.
+          window.crtSaveAuth(res.j);
+          this.setState({ busy: false, msg: 'Pronto! Entrando…', msgErr: false });
+          window.crtGo('lobby');
+        } else if (res.ok) {
+          // Conta criada, aguardando confirmação por e-mail.
+          this.setState({
+            busy: false, awaiting: true, awaitingEmail: email,
+            msg: 'Conta criada! Enviamos um link de confirmação para ' + email + '. Abra o e-mail e confirme — você entrará automaticamente.',
+            msgErr: false,
+          });
+          this.startConfirmPolling(email, pass);
+        } else {
+          const m = (res.j && (res.j.error_description || res.j.msg || res.j.message)) || 'Falha ao criar a conta.';
+          this.setState({ busy: false, msg: m, msgErr: true });
+        }
+      }).catch(() => this.setState({ busy: false, msg: 'Erro de conexão.', msgErr: true }));
+    };
+    const cancelAwait = () => { this._stopPolling(); this.setState({ awaiting: false, msg: '', busy: false }); };
+    const resendConfirm = () => {
+      if (!s.awaitingEmail || !window.crtAuthReq) return;
+      window.crtAuthReq('resend', { type: 'signup', email: s.awaitingEmail }).then(() => {
+        this.setState({ msg: 'Link reenviado para ' + s.awaitingEmail + '. Confira sua caixa de entrada e o spam.', msgErr: false });
+      }).catch(() => {});
+    };
+    // Envia o e-mail de redefinição. O Supabase responde 200 mesmo se o e-mail não existir
+    // (para não vazar quem tem conta), então a mensagem é sempre neutra.
+    const doForgot = () => {
+      if (busy) return;
+      const email = val('crt-forgot-email');
+      if (!email) { this.setState({ msg: 'Informe o e-mail da conta.', msgErr: true }); return; }
+      if (!window.crtRecover) { this.setState({ msg: 'Redefinição indisponível (sem Supabase).', msgErr: true }); return; }
+      this.setState({ busy: true, msg: 'Enviando…', msgErr: false });
+      window.crtRecover(email).then(() => {
+        this.setState({ busy: false, msg: 'Se houver uma conta para ' + email + ', enviamos um link de redefinição. Confira o e-mail (e o spam).', msgErr: false });
+      }).catch(() => this.setState({ busy: false, msg: 'Erro de conexão.', msgErr: true }));
+    };
+    // Define a nova senha usando o token de recuperação; em sucesso, entra automaticamente.
+    const doReset = () => {
+      if (busy) return;
+      const p1 = val('crt-reset-pass'), p2 = val('crt-reset-pass2');
+      if (p1.length < 6) { this.setState({ msg: 'A senha precisa de ao menos 6 caracteres.', msgErr: true }); return; }
+      if (p1 !== p2) { this.setState({ msg: 'As senhas não coincidem.', msgErr: true }); return; }
+      if (!this._recovery || !window.crtUpdatePassword) { this.setState({ msg: 'Sessão de redefinição expirada. Peça um novo link.', msgErr: true }); return; }
+      this.setState({ busy: true, msg: 'Salvando…', msgErr: false });
+      window.crtUpdatePassword(this._recovery.access_token, p1).then((res) => {
+        if (res.ok) {
+          window.crtSaveAuth({ access_token: this._recovery.access_token, refresh_token: this._recovery.refresh_token, user: res.j });
+          this._recovery = null;
+          this.setState({ busy: false, msg: 'Senha redefinida! Entrando…', msgErr: false });
+          window.crtGo('lobby');
+        } else {
+          const m = (res.j && (res.j.error_description || res.j.msg || res.j.message)) || 'Não foi possível redefinir a senha. Peça um novo link.';
+          this.setState({ busy: false, msg: m, msgErr: true });
+        }
+      }).catch(() => this.setState({ busy: false, msg: 'Erro de conexão.', msgErr: true }));
+    };
+
+    return {
+      features,
+      doLogin, doSignup, doForgot, doReset,
+      msg: s.msg || '', msgColor: s.msgErr ? '#fca5a5' : '#7ee0a3',
+      loginLabel: busy ? 'Entrando…' : 'Entrar',
+      signupLabel: busy ? 'Criando…' : 'Criar conta',
+      forgotLabel: busy ? 'Enviando…' : 'Enviar link',
+      resetLabel: busy ? 'Salvando…' : 'Salvar nova senha',
+      vLogin: tab('login'), vSignup: tab('signup'), vForgot: { on: () => this.setState({ view: 'forgot', msg: '' }) },
+      isLogin: view === 'login' && !s.awaiting, isSignup: view === 'signup' && !s.awaiting,
+      isForgot: view === 'forgot' && !s.awaiting, isReset: view === 'reset' && !s.awaiting,
+      // espera pela confirmação de e-mail (mantém o Auth do Supabase)
+      awaiting: !!s.awaiting, awaitingEmail: s.awaitingEmail || '',
+      cancelAwait, resendConfirm,
+      // remember
+      rememberBorder: rb.border, rememberBg: rb.bg, rememberCheck: this.chk(s.remember), toggleRemember: () => this.setState({ remember: !s.remember }),
+      // terms/mktg
+      termsBorder: tb.border, termsBg: tb.bg, termsCheck: this.chk(s.terms), toggleTerms: () => this.setState({ terms: !s.terms }),
+      mktgBorder: mb.border, mktgBg: mb.bg, mktgCheck: this.chk(s.mktg), toggleMktg: () => this.setState({ mktg: !s.mktg }),
+      signupBg: s.terms ? 'linear-gradient(135deg,#F58426,#e0680f)' : 'rgba(255,255,255,.09)',
+      signupColor: s.terms ? '#0a0f1a' : '#5a6a82', signupCursor: s.terms ? 'pointer' : 'not-allowed',
+      // cookies
+      showCookie: !s.cookieDecided && !s.cookieModal,
+      showCookieModal: s.cookieModal,
+      cookieCats,
+      cookieAccept: acceptAll, cookieReject: rejectOpt,
+      cookieManage: () => this.setState({ cookieModal: true }),
+      cookieCloseModal: () => this.setState({ cookieModal: false }),
+      cookieSave: () => this.setState({ cookieDecided: true, cookieModal: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

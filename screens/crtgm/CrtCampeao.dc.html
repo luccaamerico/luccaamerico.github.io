@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#050709;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+  @keyframes crBeamSweep{0%{transform:translateX(-40%) rotate(8deg);opacity:.0}20%{opacity:.5}80%{opacity:.5}100%{transform:translateX(40%) rotate(8deg);opacity:0}}
+  @keyframes crFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes crGlow{0%,100%{filter:drop-shadow(0 0 18px rgba(245,197,66,.55))}50%{filter:drop-shadow(0 0 42px rgba(245,197,66,.95))}}
+  @keyframes crShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+  @keyframes crRingPulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+  @keyframes crPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.85);background:#05070b;position:relative;font-family:'Barlow',sans-serif">
+
+    <!-- arena backdrop -->
+    <div style="position:absolute;inset:0;background:radial-gradient(900px 620px at 50% 8%,#16233d 0%,#0a1018 46%,#05070b 78%)"></div>
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.015) 58px 59px)"></div>
+    <!-- light beams -->
+    <div style="position:absolute;top:-8%;left:22%;width:150px;height:120%;background:linear-gradient(180deg,rgba(245,197,66,.16),transparent 70%);filter:blur(6px);animation:crBeamSweep 7s ease-in-out infinite"></div>
+    <div style="position:absolute;top:-8%;left:62%;width:150px;height:120%;background:linear-gradient(180deg,rgba(29,111,184,.18),transparent 70%);filter:blur(6px);animation:crBeamSweep 8.5s ease-in-out infinite 1.2s"></div>
+
+    <!-- confetti canvas -->
+    <canvas ref="{{ canvasRef }}" width="1460" height="986" style="position:absolute;inset:0;z-index:6;pointer-events:none"></canvas>
+
+    <!-- PHASE 0/1: buzzer + score -->
+    <div style="{{ scoreStyle }}">
+      <span class="cr-cond" style="font-weight:800;font-size:15px;letter-spacing:.4em;text-transform:uppercase;color:#F5C542">{{ topLabel }}</span>
+      <div style="display:flex;align-items:center;gap:34px;margin-top:10px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="width:80px;height:80px;border-radius:18px;background:linear-gradient(135deg,{{ champC1 }},{{ champC2 }});display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.18)"><span class="cr-cond" style="font-weight:900;font-size:30px;color:{{ champLogo }}">{{ champTri }}</span></div>
+          <span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;letter-spacing:.05em">{{ champName }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <span class="cr-cond" style="font-weight:900;font-size:96px;line-height:.9;color:#fff;letter-spacing:-.02em">{{ scoreLine }}</span>
+          <span class="cr-cond" style="font-weight:800;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#8fa0ba;margin-top:6px">Série {{ seriesLine }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="width:80px;height:80px;border-radius:18px;background:linear-gradient(135deg,{{ runC1 }},{{ runC2 }});display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.12)"><span class="cr-cond" style="font-weight:900;font-size:28px;color:{{ runLogo }}">{{ runTri }}</span></div>
+          <span class="cr-cond" style="font-weight:800;font-size:16px;color:#9fb0c6;letter-spacing:.05em">{{ runName }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: champions -->
+    <div style="{{ champStyle }}">
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+        <!-- rings -->
+        <div style="{{ ringStyle }}"></div>
+        <!-- trophy -->
+        <div style="position:relative;z-index:2;animation:crFloat 3.4s ease-in-out infinite">
+          <div style="animation:crGlow 2.6s ease-in-out infinite">
+            <svg width="132" height="150" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset="0.5" stop-color="#F5C542"/><stop offset="1" stop-color="#C98A12"/></linearGradient></defs>
+              <path d="M6 4h12v5a6 6 0 0 1-12 0Z" fill="rgba(245,197,66,.16)"/>
+              <path d="M6 5H3.2v2.2a3 3 0 0 0 3 3M18 5h2.8v2.2a3 3 0 0 1-3 3"/>
+              <path d="M9.2 15.2h5.6M9.8 20.4h4.4M12 15.2v5.2" />
+            </svg>
+          </div>
+        </div>
+        <span class="cr-cond" style="font-weight:800;font-size:16px;letter-spacing:.5em;text-transform:uppercase;color:#F5C542;margin-top:6px">{{ seasonTitle }}</span>
+        <div style="position:relative;overflow:hidden;margin-top:2px">
+          <span class="cr-cond" style="display:block;font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#F5C542 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Campeões</span>
+          <div style="position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:crShine 3.2s ease-in-out infinite 1s"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:8px">
+          <div style="width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,{{ champC1 }},{{ champC2 }});display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.2)"><span class="cr-cond" style="font-weight:900;font-size:18px;color:{{ champLogo }}">{{ champTri }}</span></div>
+          <span class="cr-cond" style="font-weight:900;font-size:34px;color:#fff;text-transform:uppercase;letter-spacing:.02em">{{ champName }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3: MVP card -->
+    <div style="{{ mvpStyle }}">
+      <div style="display:flex;align-items:stretch;gap:0;border-radius:16px;overflow:hidden;border:1px solid rgba(245,197,66,.4);background:linear-gradient(120deg,#121a2e 0%,#0c1320 100%);box-shadow:0 30px 70px -24px rgba(0,0,0,.8),0 0 40px -10px rgba(245,197,66,.3);width:640px">
+        <div style="width:190px;flex:0 0 190px;background:repeating-linear-gradient(135deg,#182742,#182742 6px,#14203a 6px,#14203a 12px);position:relative;display:flex;align-items:flex-end;justify-content:center">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(245,197,66,.14))"></div>
+          <span class="cr-cond" style="position:relative;font-weight:900;font-size:72px;color:rgba(255,255,255,.14);margin-bottom:6px">11</span>
+        </div>
+        <div style="flex:1;padding:22px 24px;display:flex;flex-direction:column;gap:12px">
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#F5C542">MVP das Finais</span>
+          <div style="line-height:1"><div class="cr-cond" style="font-weight:900;font-size:38px;color:#fff;text-transform:uppercase">{{ mvpName }}</div><div style="font-size:14px;color:#9fb0c6;margin-top:4px">{{ mvpMeta }}</div></div>
+          <div style="display:flex;gap:22px;margin-top:6px">
+            <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:30px;color:#F58426">{{ mvpPts }}</span><span style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Pts</span></div>
+            <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:30px;color:#fff">{{ mvpAst }}</span><span style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Ast</span></div>
+            <div style="display:flex;flex-direction:column"><span class="cr-cond" style="font-weight:900;font-size:30px;color:#fff">{{ mvpReb }}</span><span style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">Reb</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE / CONTROLS -->
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:16px;padding:16px 24px;background:linear-gradient(0deg,rgba(5,7,11,.92),transparent)">
+      <div onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:linear-gradient(135deg,#F58426,#e0680f);cursor:pointer;box-shadow:0 10px 24px -12px rgba(245,132,38,.8)" style-hover="filter:brightness(1.08)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a0f1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a">Repetir</span>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;gap:10px">
+        <sc-for list="{{ steps }}" as="s">
+          <div onClick="{{ s.go }}" style="flex:1;display:flex;flex-direction:column;gap:5px;cursor:pointer">
+            <div style="height:4px;border-radius:2px;background:{{ s.barColor }}"></div>
+            <span class="cr-cond" style="font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ s.labelColor }}">{{ s.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span class="cr-cond" onClick="{{ toDash }}" style="font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:9px 16px;border-radius:10px;cursor:pointer">Continuar ▸</span>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { phase: 0 };
+
+  componentDidMount() {
+    this.timers = [];
+    this._raf = null;
+    this.parts = [];
+    this.confettiOn = false;
+    this.setupCanvas();
+    this.play();
+    if (typeof window !== 'undefined') {
+      this._crt = () => this.forceUpdate();
+      window.addEventListener('crt:data', this._crt);
+    }
+  }
+  componentWillUnmount() {
+    (this.timers || []).forEach(clearTimeout);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._crt && typeof window !== 'undefined') window.removeEventListener('crt:data', this._crt);
+  }
+
+  setupCanvas() {
+    const c = this._canvas;
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    const COLORS = ['#F5C542', '#F58426', '#1D6FB8', '#ffffff', '#FFE68A'];
+    const spawn = (n) => {
+      for (let i = 0; i < n; i++) {
+        this.parts.push({
+          x: W * (0.2 + Math.random() * 0.6), y: H * 0.32 + Math.random() * 40,
+          vx: (Math.random() - 0.5) * 9, vy: -6 - Math.random() * 8,
+          g: 0.16 + Math.random() * 0.1, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+          rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+          color: COLORS[(Math.random() * COLORS.length) | 0], life: 0,
+        });
+      }
+    };
+    this._spawn = spawn;
+    let last = performance.now();
+    const loop = (t) => {
+      const dt = Math.min(2, (t - last) / 16.67); last = t;
+      ctx.clearRect(0, 0, W, H);
+      for (let i = this.parts.length - 1; i >= 0; i--) {
+        const p = this.parts[i];
+        p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.life += dt;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, 1 - p.life / 240);
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        if (p.y > H + 40 || p.life > 240) this.parts.splice(i, 1);
+      }
+      if (this.confettiOn && this.parts.length < 220 && Math.random() < 0.5) spawn(6);
+      this._raf = requestAnimationFrame(loop);
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  play() {
+    (this.timers || []).forEach(clearTimeout);
+    this.timers = [];
+    this.parts = []; this.confettiOn = false;
+    this.setState({ phase: 0 });
+    const at = (ms, fn) => this.timers.push(setTimeout(fn, ms));
+    at(700, () => this.setState({ phase: 1 }));
+    at(2600, () => { this.setState({ phase: 2 }); this.confettiOn = true; if (this._spawn) this._spawn(120); });
+    at(3400, () => { if (this._spawn) this._spawn(80); });
+    at(5200, () => this.setState({ phase: 3 }));
+    at(7200, () => { this.confettiOn = false; });
+  }
+
+  goTo(p) {
+    (this.timers || []).forEach(clearTimeout); this.timers = [];
+    this.confettiOn = p === 2;
+    if (p === 2 && this._spawn) this._spawn(120);
+    if (p < 2) this.parts = [];
+    this.setState({ phase: p });
+  }
+
+  renderVals() {
+    const phase = this.state.phase;
+    const show = (cond, base) => base + (cond ? 'opacity:1;transform:translate(-50%,-50%) scale(1);' : 'opacity:0;transform:translate(-50%,-50%) scale(.92);');
+    const center = 'position:absolute;left:50%;top:44%;z-index:8;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.3,1);';
+
+    // score: visible in phase 0-1, hidden after
+    const scoreStyle = center + (phase <= 1 ? 'opacity:1;transform:translate(-50%,-50%) scale(1);' : 'opacity:0;transform:translate(-50%,-50%) scale(1.15);pointer-events:none;');
+    // champions: phase >= 2
+    const champStyle = 'position:absolute;left:50%;top:42%;z-index:8;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.3,1);'
+      + (phase >= 2 ? 'opacity:1;transform:translate(-50%,-50%) scale(1);' : 'opacity:0;transform:translate(-50%,-40%) scale(.9);pointer-events:none;');
+    // mvp: phase >= 3, sits lower
+    const mvpStyle = 'position:absolute;left:50%;bottom:96px;z-index:9;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.3,1);'
+      + (phase >= 3 ? 'opacity:1;transform:translateX(-50%) translateY(0);' : 'opacity:0;transform:translateX(-50%) translateY(30px);pointer-events:none;');
+    const ringStyle = 'position:absolute;top:36px;left:50%;width:200px;height:200px;margin-left:-100px;border-radius:50%;border:2px solid rgba(245,197,66,.5);'
+      + (phase === 2 ? 'animation:crRingPulse 1.4s ease-out 2;' : 'opacity:0;');
+
+    const labels = ['Apito Final', 'Placar da Série', 'Campeões', 'MVP das Finais'];
+    const steps = labels.map((label, i) => ({
+      label, go: () => this.goTo(i),
+      barColor: phase >= i ? (i === 2 ? '#F5C542' : '#F58426') : 'rgba(255,255,255,.14)',
+      labelColor: phase >= i ? '#e6ebf3' : '#5a6a82',
+    }));
+
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    const R = CRT.hasData ? {
+      seasonTitle: CRT.seasonTitle || 'Campeões',
+      champTri: CRT.champTri || '', champName: CRT.champName || '—', champC1: CRT.champC1 || '#1D6FB8', champC2: CRT.champC2 || '#0d2a52', champLogo: CRT.champLogo || '#fff',
+      runTri: CRT.runnerTri || '', runName: CRT.runnerName || '', runC1: CRT.runnerC1 || '#334155', runC2: CRT.runnerC2 || '#1f2937', runLogo: CRT.runnerLogo || '#fff',
+      series: CRT.seriesLine || '—',
+      mvpName: CRT.mvpName || '—', mvpMeta: [CRT.mvpPos, CRT.mvpTeam].filter(Boolean).join(' · '),
+      mvpPts: CRT.mvpPts || '0', mvpAst: CRT.mvpAst || '0', mvpReb: CRT.mvpReb || '0',
+    } : {
+      seasonTitle: 'Liga Elite · 2025-26',
+      champTri: 'NY', champName: 'New York Knicks', champC1: '#1D6FB8', champC2: '#0d2a52', champLogo: '#F58426',
+      runTri: 'OKC', runName: 'OKC Thunder', runC1: '#007AC1', runC2: '#003a5e', runLogo: '#EF3B24',
+      series: '4–2',
+      mvpName: 'Jalen Brunson', mvpMeta: 'PG · New York Knicks', mvpPts: '31.4', mvpAst: '8.2', mvpReb: '5.1',
+    };
+
+    return {
+      canvasRef: (el) => { this._canvas = el; },
+      topLabel: phase === 0 ? 'Apito Final' : 'Vencedor da Série',
+      scoreLine: phase === 0 ? '—' : R.series,
+      seriesLine: phase === 0 ? '· · ·' : R.series,
+      scoreStyle, champStyle, mvpStyle, ringStyle, steps,
+      ...R,
+      replay: () => this.play(),
+      toDash: () => { if (window.crtGo) window.crtGo('dashboard'); },
+    };
+  }
+}
+</script>
+</body>
+</html>

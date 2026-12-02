@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtm,.crtm *{box-sizing:border-box;margin:0;padding:0}
+  .crtm a{color:#F58426;text-decoration:none}
+  .crtm input{font-family:'Barlow',sans-serif}
+  .crtm input:focus{outline:none}
+  .crtm ::placeholder{color:#5a6a82}
+  .crtm ::-webkit-scrollbar{width:0;height:0}
+  .mscroll{scrollbar-width:none}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+
+<div class="crtm" style="width:100%;max-width:560px;margin:0 auto;height:calc(100svh - var(--dock,0px));min-height:600px;overflow:hidden;background:#06090f;position:relative;font-family:'Barlow',sans-serif">
+
+    <!-- status bar -->
+    <div style="position:absolute;top:0;left:0;right:0;height:34px;z-index:30;display:none;align-items:center;justify-content:space-between;padding:0 24px;background:#0b0f18">
+      <span class="cr-cond" style="font-weight:700;font-size:13px;color:#e6ebf3;letter-spacing:.02em">9:41</span>
+      <div style="display:flex;align-items:center;gap:6px;color:#e6ebf3">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2 0 3.9.8 5.3 2.1l1.2-1.3A9.5 9.5 0 0 0 8 .3 9.5 9.5 0 0 0 1.5 3l1.2 1.3A7.5 7.5 0 0 1 8 2.2zm0 3.1c1.1 0 2.2.4 3 1.2l1.2-1.3A6 6 0 0 0 8 3.4a6 6 0 0 0-4.2 1.8L5 6.5c.8-.8 1.9-1.2 3-1.2zM8 8l1.7-1.8a2.4 2.4 0 0 0-3.4 0z"/></svg>
+        <div style="display:flex;align-items:center;gap:2px"><div style="width:22px;height:11px;border:1px solid #e6ebf3;border-radius:3px;padding:1.5px"><div style="width:70%;height:100%;background:#e6ebf3;border-radius:1px"></div></div><div style="width:1.5px;height:4px;background:#e6ebf3;border-radius:0 1px 1px 0"></div></div>
+      </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div style="position:absolute;top:34px;left:0;right:0;height:52px;z-index:25;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(11,15,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)">
+      <a href="#crt-dashboard" data-railnav style="display:flex;align-items:center;color:#9fb0c6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase">Lobby de Ligas</span>
+      <span style="margin-left:auto;font-size:11px;color:#8fa0ba">{{ activeCount }} ativas</span>
+    </div>
+
+    <!-- SEARCH + FILTERS -->
+    <div style="position:absolute;top:86px;left:0;right:0;z-index:20;background:#080c14;border-bottom:1px solid rgba(255,255,255,.06);padding:10px 14px 10px">
+      <div style="display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);margin-bottom:9px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7e8da0" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Buscar liga por nome ou código…" style="flex:1;background:transparent;border:none;font-size:13.5px;color:#e6ebf3">
+      </div>
+      <div class="mscroll" style="display:flex;gap:6px;overflow-x:auto">
+        <sc-for list="{{ filters }}" as="f">
+          <span class="cr-cond" onClick="{{ f.on }}" style="flex:0 0 auto;font-weight:800;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:{{ f.color }};background:{{ f.bg }};border:{{ f.border }};padding:7px 14px;border-radius:9px;cursor:pointer">{{ f.label }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- SCROLL CONTENT -->
+    <div class="mscroll" style="position:absolute;top:192px;left:0;right:0;bottom:80px;overflow-y:auto;padding:12px 12px 20px;display:block">
+      <sc-for list="{{ leagues }}" as="l">
+        <div style="margin-bottom:10px;border-radius:14px;overflow:hidden;border:1px solid {{ l.border }};background:linear-gradient(160deg,#101a2b,#0b111c)">
+          <div style="padding:13px 14px 11px;display:flex;align-items:center;gap:11px">
+            <div style="width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,{{ l.c1 }},{{ l.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 42px"><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff">{{ l.mono }}</span></div>
+            <div style="flex:1;min-width:0;line-height:1.25"><div class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.name }}</div><div style="font-size:11px;color:#8fa0ba">{{ l.era }} · {{ l.gms }} GMs</div></div>
+            <span class="cr-cond" style="font-weight:800;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:{{ l.visColor }};background:{{ l.visBg }};border:{{ l.visBorder }};padding:3px 8px;border-radius:6px;flex:0 0 auto">{{ l.vis }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:0 14px 12px">
+            <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:{{ l.phaseColor }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ l.phaseColor }}"></span>{{ l.phase }}</span>
+            <span style="font-size:11px;color:#8fa0ba">· {{ l.slots }}</span>
+            <span onClick="{{ l.del }}" title="Excluir liga" style="margin-left:auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;color:#f87171;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);flex:0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></span>
+            <span onClick="{{ l.enter }}" class="cr-cond" style="font-weight:800;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:{{ l.btnColor }};background:{{ l.btnBg }};border:{{ l.btnBorder }};padding:8px 15px;border-radius:9px;cursor:{{ l.btnCursor }}">{{ l.btn }}</span>
+          </div>
+        </div>
+      </sc-for>
+      <div style="margin-top:6px;display:flex;align-items:flex-start;gap:9px;padding:12px 13px;border-radius:12px;background:rgba(245,197,66,.06);border:1px solid rgba(245,197,66,.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="2" style="flex:0 0 16px;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span style="font-size:11.5px;color:#c9d3e2;line-height:1.45">Um novo GM só entra durante a <b style="color:#F5C542">inter-temporada</b>. Ligas com senha não aparecem aqui — use o link de convite.</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:25;padding:14px 14px 18px;background:linear-gradient(0deg,#06090f 60%,transparent);display:flex;gap:9px">
+      <div onClick="{{ criar }}" class="cr-cond" style="flex:1;text-align:center;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#F58426,#e0680f);padding:14px;border-radius:12px;box-shadow:0 12px 28px -12px rgba(245,132,38,.8);cursor:pointer">＋ Criar liga</div>
+      <span class="cr-cond" style="width:56px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#c9d3e2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg></span>
+    </div>
+
+    <!-- ===== BOTTOM SHEET: CRIAR LIGA ===== -->
+    <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:60;background:rgba(4,7,12,.6);backdrop-filter:blur(2px);transition:opacity .28s ease;{{ sheetOverlay }}"></div>
+    <div class="mscroll" style="position:absolute;left:0;right:0;bottom:0;z-index:61;max-height:90dvh;overflow-y:auto;display:block;background:#0e1524;border-top:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;padding:14px 16px calc(22px + env(safe-area-inset-bottom));transition:transform .3s cubic-bezier(.3,.7,.2,1);{{ sheetPanel }}">
+      <div style="width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);margin:0 auto 14px"></div>
+      <h3 class="cr-cond" style="font-weight:900;font-size:22px;color:#fff;text-transform:uppercase;margin-bottom:14px">Criar liga</h3>
+
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Nome da liga</span>
+      <input id="crt-league-name" placeholder="Ex.: Liga dos Amigos" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:13px 14px;font-size:15px;color:#e6ebf3;font-family:'Barlow',sans-serif;margin-bottom:16px" style-focus="border-color:#F58426">
+
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Era</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+        <sc-for list="{{ eras }}" as="e"><div onClick="{{ e.on }}" style="border:{{ e.border }};background:{{ e.bg }};border-radius:11px;padding:10px 12px;cursor:pointer"><div class="cr-cond" style="font-weight:800;font-size:14px;color:#fff">{{ e.name }}</div><div style="font-size:11px;color:#8fa0ba">{{ e.years }}</div></div></sc-for>
+      </div>
+
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Times &amp; jogadores</span>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <span onClick="{{ setReal }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sRealColor }};background:{{ sRealBg }};border:{{ sRealBorder }};padding:11px;border-radius:10px;text-transform:uppercase;cursor:pointer">NBA Real</span>
+        <span onClick="{{ setFic }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sFicColor }};background:{{ sFicBg }};border:{{ sFicBorder }};padding:11px;border-radius:10px;text-transform:uppercase;cursor:pointer">Genérico</span>
+      </div>
+
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Atribuição de times</span>
+      <div style="display:flex;gap:6px;margin-bottom:16px">
+        <span onClick="{{ setMan }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:12px;color:{{ sManColor }};background:{{ sManBg }};border:{{ sManBorder }};padding:11px 4px;border-radius:10px;text-transform:uppercase;cursor:pointer">Manual</span>
+        <span onClick="{{ setRnd }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:12px;color:{{ sRndColor }};background:{{ sRndBg }};border:{{ sRndBorder }};padding:11px 4px;border-radius:10px;text-transform:uppercase;cursor:pointer">Aleatório</span>
+        <span onClick="{{ setDrf }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:12px;color:{{ sDrfColor }};background:{{ sDrfBg }};border:{{ sDrfBorder }};padding:11px 4px;border-radius:10px;text-transform:uppercase;cursor:pointer">Draft</span>
+      </div>
+
+      <span class="cr-cond" style="display:block;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba;margin-bottom:6px">Ritmo do turno</span>
+      <div style="display:flex;gap:8px;margin-bottom:18px">
+        <span onClick="{{ setTimed }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sTimedColor }};background:{{ sTimedBg }};border:{{ sTimedBorder }};padding:11px;border-radius:10px;text-transform:uppercase;cursor:pointer">Cronometrado 30s</span>
+        <span onClick="{{ setFree }}" class="cr-cond" style="flex:1;text-align:center;font-weight:700;font-size:13px;color:{{ sFreeColor }};background:{{ sFreeBg }};border:{{ sFreeBorder }};padding:11px;border-radius:10px;text-transform:uppercase;cursor:pointer">Livre</span>
+      </div>
+
+      <div onClick="{{ fundar }}" class="cr-cond" style="text-align:center;font-weight:900;font-size:16px;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:14px;border-radius:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:0 12px 28px -12px rgba(34,197,94,.7)">{{ fundarLabel }}</div>
+    </div>
+
+  </div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { filter: 'all', sheet: false, mode: 'real', assign: 'manual', pace: 'timed', era: 'moderna', creating: false };
+
+  componentDidMount() {
+    window.addEventListener('crt:data', () => this.forceUpdate());
+    // Liga criada → guarda o lid e vai para a Sala da Liga.
+    window.addEventListener('crt:leagueCreated', (e) => {
+      const lid = e.detail && e.detail.lid;
+      if (window.crtSetLeague && lid != null) window.crtSetLeague(lid);
+      if (window.crtGo) window.crtGo('sala');
+    });
+    // Erro na criação (nome/servidor) → libera o botão.
+    window.addEventListener('crt:error', () => this.setState({ creating: false }));
+  }
+
+  _mono(name) { const w = (name || '').trim().split(/\s+/); const s = ((w[0] || '?')[0] || '') + ((w[1] || '')[0] || (w[0] || '')[1] || ''); return s.toUpperCase().slice(0, 2); }
+
+  // Bindings do bottom sheet de criação de liga (mesmas opções do desktop).
+  _sheet() {
+    const s = this.state;
+    const seg = (on, accent) => ({ color: on ? '#0a0f1a' : '#9aa7bd', bg: on ? (accent || '#F58426') : 'rgba(255,255,255,.05)', border: on ? 'none' : '1px solid rgba(255,255,255,.12)' });
+    const mode = s.mode, assign = s.assign, pace = s.pace, era = s.era;
+    const sReal = seg(mode === 'real'), sFic = seg(mode === 'fictional');
+    const sMan = seg(assign === 'manual'), sRnd = seg(assign === 'random'), sDrf = seg(assign === 'fantasyDraft');
+    const sTimed = seg(pace === 'timed', '#22c55e'), sFree = seg(pace === 'free', '#22c55e');
+    const mkEra = (id, name, years) => ({ name, years, border: era === id ? '2px solid #F58426' : '2px solid rgba(255,255,255,.1)', bg: era === id ? 'rgba(245,132,38,.12)' : 'rgba(255,255,255,.03)', on: () => this.setState({ era: id }) });
+    const eras = [mkEra('moderna', 'Moderna', '2025-26'), mkEra('2000', 'Anos 2000', '2004-05'), mkEra('90', 'Anos 90', '1995-96'), mkEra('draft', 'Expansão', 'Do zero')];
+    const fundar = () => {
+      if (s.creating) return;
+      const el = document.getElementById('crt-league-name');
+      let name = el ? String(el.value || '').trim() : '';
+      if (!name) name = 'Minha Liga';
+      this.setState({ creating: true });
+      if (window.crtCreateLeague) window.crtCreateLeague({ name: name, mode: mode, teamAssign: assign, pace: pace, turnSeconds: 30, era: era });
+    };
+    return {
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false, creating: false }),
+      sheetOverlay: s.sheet ? 'opacity:1;pointer-events:auto;' : 'opacity:0;pointer-events:none;',
+      sheetPanel: s.sheet ? 'transform:translateY(0);' : 'transform:translateY(105%);',
+      eras,
+      sRealBg: sReal.bg, sRealColor: sReal.color, sRealBorder: sReal.border, sFicBg: sFic.bg, sFicColor: sFic.color, sFicBorder: sFic.border,
+      setReal: () => this.setState({ mode: 'real' }), setFic: () => this.setState({ mode: 'fictional' }),
+      sManBg: sMan.bg, sManColor: sMan.color, sManBorder: sMan.border, sRndBg: sRnd.bg, sRndColor: sRnd.color, sRndBorder: sRnd.border, sDrfBg: sDrf.bg, sDrfColor: sDrf.color, sDrfBorder: sDrf.border,
+      setMan: () => this.setState({ assign: 'manual' }), setRnd: () => this.setState({ assign: 'random' }), setDrf: () => this.setState({ assign: 'fantasyDraft' }),
+      sTimedBg: sTimed.bg, sTimedColor: sTimed.color, sTimedBorder: sTimed.border, sFreeBg: sFree.bg, sFreeColor: sFree.color, sFreeBorder: sFree.border,
+      setTimed: () => this.setState({ pace: 'timed' }), setFree: () => this.setState({ pace: 'free' }),
+      fundar, fundarLabel: s.creating ? 'Criando…' : 'Fundar liga',
+    };
+  }
+
+  // Ligas REAIS do servidor (__CRTD.leagues via crtLobbyLeagues).
+  realVals(CRT) {
+    const s = this.state;
+    const vis = {
+      public: { label: 'Pública', color: '#22c55e', bg: 'rgba(34,197,94,.14)', border: '1px solid rgba(34,197,94,.3)' },
+      request: { label: 'Solicitação', color: '#F5C542', bg: 'rgba(245,197,66,.14)', border: '1px solid rgba(245,197,66,.3)' },
+    };
+    const list = (CRT.leagues || []).map(l => {
+      const off = l.state === 'off';
+      const vagas = Math.max(0, (l.gmMax || 30) - (l.gmCount || 0));
+      return { lid: l.lid, name: l.name, mono: this._mono(l.name), c1: l.c1 || '#F58426', c2: l.c2 || '#e0680f',
+        era: l.era || 'Moderna', gms: l.gmCount || 0, v: 'public', phase: l.phase || 'Intertemporada',
+        phaseColor: off ? '#22c55e' : '#f87171', slots: off ? (vagas + (vagas === 1 ? ' vaga' : ' vagas')) : 'Em curso',
+        canJoin: off, locked: !off };
+    });
+    const filtered = s.filter === 'all' ? list : s.filter === 'public' ? list.filter(l => l.v === 'public') : list.filter(l => l.v === 'request');
+    const leagues = filtered.map(l => {
+      const v = vis[l.v]; const canJoin = l.canJoin;
+      return { name: l.name, mono: l.mono, c1: l.c1, c2: l.c2, era: l.era, gms: l.gms,
+        vis: v.label, visColor: v.color, visBg: v.bg, visBorder: v.border,
+        phase: l.phase, phaseColor: l.phaseColor, slots: l.slots,
+        border: canJoin ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.05)',
+        btn: l.locked ? 'Em curso' : 'Entrar', btnColor: canJoin ? '#0a0f1a' : '#5a6a82',
+        btnBg: l.locked ? 'rgba(255,255,255,.04)' : '#F58426', btnBorder: l.locked ? '1px solid rgba(255,255,255,.1)' : 'none',
+        btnCursor: canJoin ? 'pointer' : 'not-allowed',
+        enter: () => { if (!canJoin) return; if (window.crtSetLeague) window.crtSetLeague(l.lid); if (window.crtGo) window.crtGo('sala'); },
+        // Excluir liga (o servidor valida que só o Comissário/dono pode). Confirma antes.
+        del: () => { if (l.lid == null) return; var nm = l.name || ('Liga ' + l.lid); if (typeof window !== 'undefined' && window.confirm && !window.confirm('Excluir a liga "' + nm + '"?\n\nEsta ação é permanente: a sala e o progresso salvo serão apagados.')) return; if (window.crtDeleteLeague) window.crtDeleteLeague(l.lid); } };
+    });
+    const ft = k => ({ color: s.filter === k ? '#0a0f1a' : '#9aa7bd', bg: s.filter === k ? '#F58426' : 'rgba(255,255,255,.04)', border: s.filter === k ? 'none' : '1px solid rgba(255,255,255,.1)', on: () => this.setState({ filter: k }) });
+    const filters = [{ label: 'Todas', ...ft('all') }, { label: 'Públicas', ...ft('public') }, { label: 'Solicitação', ...ft('request') }];
+    // Contador do topo: total real de ligas no servidor (nada de "184" fixo).
+    const activeCount = (CRT.leagues || []).length;
+    return { filters, leagues, activeCount, criar: () => this.setState({ sheet: true }), ...this._sheet() };
+  }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (CRT.leagues) return this.realVals(CRT);
+    const s = this.state;
+    const vis = {
+      public: { label: 'Pública', color: '#22c55e', bg: 'rgba(34,197,94,.14)', border: '1px solid rgba(34,197,94,.3)' },
+      request: { label: 'Solicitação', color: '#F5C542', bg: 'rgba(245,197,66,.14)', border: '1px solid rgba(245,197,66,.3)' },
+    };
+    const L = [
+      { name: 'Liga Elite BR', mono: 'EB', c1: '#F58426', c2: '#e0680f', era: 'Era Moderna', gms: 9, v: 'public', phase: 'Inter-temporada', phaseColor: '#22c55e', slots: '3 vagas', open: true },
+      { name: 'Lendas dos 90s', mono: '90', c1: '#753BBD', c2: '#3b1d70', era: 'Era 1990', gms: 11, v: 'request', phase: 'Inter-temporada', phaseColor: '#22c55e', slots: '1 vaga', open: true, req: true },
+      { name: 'Dinastia CRT', mono: 'DC', c1: '#1D6FB8', c2: '#0d4a80', era: 'Era Atual', gms: 12, v: 'public', phase: 'Temporada em curso', phaseColor: '#f87171', slots: 'Cheia', locked: true },
+      { name: 'Draft Histórico', mono: 'DH', c1: '#22c55e', c2: '#15803d', era: 'Todas as eras', gms: 6, v: 'public', phase: 'Inter-temporada', phaseColor: '#22c55e', slots: '6 vagas', open: true },
+      { name: 'Run It Back 08', mono: '08', c1: '#98002E', c2: '#4d0017', era: 'Era 2008', gms: 10, v: 'request', phase: 'Temporada em curso', phaseColor: '#f87171', slots: 'Cheia', locked: true },
+      { name: 'Expansão 2026', mono: 'EX', c1: '#0891b2', c2: '#075985', era: 'Expansão', gms: 4, v: 'public', phase: 'Inter-temporada', phaseColor: '#22c55e', slots: '8 vagas', open: true },
+    ];
+    const filtered = s.filter === 'all' ? L : s.filter === 'public' ? L.filter(l => l.v === 'public') : L.filter(l => l.v === 'request');
+    const leagues = filtered.map(l => {
+      const v = vis[l.v];
+      const canJoin = l.open && !l.locked;
+      return { name: l.name, mono: l.mono, c1: l.c1, c2: l.c2, era: l.era, gms: l.gms,
+        vis: v.label, visColor: v.color, visBg: v.bg, visBorder: v.border,
+        phase: l.phase, phaseColor: l.phaseColor, slots: l.slots,
+        border: canJoin ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.05)',
+        btn: l.locked ? 'Em curso' : l.req ? 'Solicitar' : 'Entrar',
+        btnColor: canJoin ? (l.req ? '#F5C542' : '#0a0f1a') : '#5a6a82',
+        btnBg: l.locked ? 'rgba(255,255,255,.04)' : l.req ? 'rgba(245,197,66,.12)' : '#F58426',
+        btnBorder: l.locked ? '1px solid rgba(255,255,255,.1)' : l.req ? '1px solid rgba(245,197,66,.3)' : 'none',
+        btnCursor: canJoin ? 'pointer' : 'not-allowed', del: () => {} };
+    });
+
+    const ft = k => ({ color: s.filter === k ? '#0a0f1a' : '#9aa7bd', bg: s.filter === k ? '#F58426' : 'rgba(255,255,255,.04)', border: s.filter === k ? 'none' : '1px solid rgba(255,255,255,.1)', on: () => this.setState({ filter: k }) });
+    const filters = [{ label: 'Todas', ...ft('all') }, { label: 'Públicas', ...ft('public') }, { label: 'Solicitação', ...ft('request') }];
+
+    return { filters, leagues, activeCount: L.length, criar: () => this.setState({ sheet: true }), ...this._sheet() };
+  }
+}
+</script>
+</body>
+</html>

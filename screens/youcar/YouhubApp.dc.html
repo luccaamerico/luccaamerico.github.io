@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Youhub — painel Youcar</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.yh *{box-sizing:border-box}.yh-card{background:#fff;border:1px solid #E4E8F1;border-radius:14px;box-shadow:0 1px 2px rgba(20,24,33,.05),0 1px 3px rgba(20,24,33,.04)}
+.yh-b{font:inherit;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.32,.5,1),background .2s,box-shadow .2s}.yh-b:hover{transform:translateY(-1px)}.yh-b:disabled{opacity:.45;cursor:default;transform:none}
+.yh-row{transition:background .15s}.yh-row:hover{background:#F4F6FB}
+.yh input,.yh select{border:1px solid #E4E8F1;border-radius:10px;background:#fff;color:#141821;font:inherit;font-size:14px;padding:10px 12px;outline-color:#1B58B9}
+.yh-in{animation:yhIn .4s cubic-bezier(.22,1,.36,1) both}@keyframes yhIn{from{opacity:0;transform:translateY(8px)}}@keyframes yhGrow{from{transform:scaleY(0)}}@keyframes yhToast{from{opacity:0;transform:translate(-50%,14px)}}
+/* mobile — mesmos breakpoints do static/style.css do Youhub */
+@media (max-width:760px){
+.yh{min-height:calc(100svh - var(--dock,0px))!important}
+.yh-login{min-height:calc(100svh - var(--dock,0px))!important;padding:16px}
+.yh-login>.yh-card{width:100%!important;max-width:400px;padding:26px!important}
+.yh-top{gap:14px!important;padding:0 16px!important;overflow-x:auto;scrollbar-width:none}
+.yh-top::-webkit-scrollbar{display:none}
+.yh-top nav button{white-space:nowrap}
+.yh-sync{display:none!important}
+.yh-menu{position:fixed!important;left:16px!important;right:16px!important;top:70px!important;width:auto!important}
+.yh-main{padding:18px 16px 36px!important}
+.yh-main h1{font-size:22px!important}
+.yh-acts{width:100%}
+.yh-acts input{width:100%!important;flex-basis:100%}
+.yh-acts button{flex:1}
+.yh-tabs{overflow-x:auto;scrollbar-width:none}
+.yh-tabs button{flex:none;white-space:nowrap}
+.yh-blocks{gap:12px!important}
+.yh-blocks>section{grid-column:1/-1!important}
+.yh-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (prefers-reduced-motion:reduce){.yh *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="yh" style="position: relative; min-height: 900px; background: #F4F6FB; color: #141821; font-family: 'Open Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+
+  <!-- LOGIN -->
+  <sc-if value="{{ isLogin }}">
+    <div class="yh-login" style="min-height: 900px; display: grid; place-items: center; background: radial-gradient(800px 400px at 50% 0%, #EAF1FC, #F4F6FB)">
+      <div class="yh-card yh-in" style="width: 400px; padding: 34px; display: flex; flex-direction: column; gap: 16px">
+        <img src="assets/youcar-logo.png" alt="Youcar" style="height: 26px; width: auto; align-self: flex-start">
+        <div><h1 style="font-family: Sora; font-size: 22px; margin: 0">Painel Youcar</h1><p style="margin: 4px 0 0; color: #5B6475; font-size: 14px">Documentos, associados e financeiro</p></div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Usuário<input value="consultor.demo" aria-label="Usuário" readonly></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Senha<input type="password" value="demonstracao" aria-label="Senha" readonly></label>
+        <button type="button" class="yh-b" onClick="{{ doLogin }}" style="height: 48px; border: none; border-radius: 10px; background: #1B58B9; color: #fff; font-family: Sora; font-weight: 600; font-size: 15px">Entrar</button>
+        <p style="margin: 0; font-size: 12px; color: #9AA2B1">Login por usuário nomeado · cada alteração fica na auditoria</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isApp }}">
+    <!-- topo -->
+    <header class="yh-top" style="position: relative; z-index: 10; background: #fff; border-bottom: 1px solid #E4E8F1; height: 64px; display: flex; align-items: center; gap: 22px; padding: 0 28px">
+      <button type="button" class="yh-b" onClick="{{ goDash }}" aria-label="Youcar — início" style="border: none; background: transparent; padding: 0"><img src="assets/youcar-logo.png" alt="Youcar" style="height: 22px; width: auto; display: block"></button>
+      <nav aria-label="Navegação principal" style="display: flex; align-items: center; gap: 4px">
+        <sc-for list="{{ nav }}" as="n">
+          <div style="position: relative">
+            <button type="button" class="yh-b" onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button>
+            <sc-if value="{{ n.open }}">
+              <div class="yh-card yh-in yh-menu" role="menu" style="position: absolute; left: 0; top: calc(100% + 8px); width: 290px; padding: 6px; z-index: 40">
+                <sc-for list="{{ n.items }}" as="mi">
+                  <button type="button" role="menuitem" class="yh-b yh-row" onClick="{{ mi.go }}" style="width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 9px 10px; border-radius: 10px; color: #141821">
+                    <span style="width: 32px; height: 32px; flex: none; border-radius: 8px; display: grid; place-items: center; background: #EAF1FC; color: #1B58B9; font-weight: 800">{{ mi.ic }}</span>
+                    <span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 13.5px">{{ mi.t }}</b><span style="font-size: 12px; color: #5B6475">{{ mi.s }}</span></span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5B6475"><span class="yh-sync">↻ SIPROV sincronizado há 3 min</span><span style="width: 34px; height: 34px; border-radius: 50%; background: #1B58B9; color: #fff; display: grid; place-items: center; font-family: Sora; font-weight: 700; font-size: 12px">CD</span></div>
+    </header>
+
+    <main class="yh-main" style="padding: 24px 28px 48px" onClick="{{ closeMenus }}">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px">
+        <div>
+          <sc-if value="{{ page.hasCrumb }}"><button type="button" class="yh-b" onClick="{{ page.back }}" style="border: none; background: transparent; padding: 0; color: #1B58B9; font-weight: 700; font-size: 13px">← {{ page.crumb }}</button></sc-if>
+          <h1 style="font-family: Sora; font-weight: 700; font-size: 26px; letter-spacing: -.02em; margin: 2px 0 0">{{ page.title }}</h1>
+          <p style="margin: 4px 0 0; color: #5B6475; font-size: 14px">{{ page.sub }}</p>
+        </div>
+        <div class="yh-acts" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+          <sc-if value="{{ page.hasSearch }}"><input aria-label="Buscar" placeholder="{{ page.ph }}" value="{{ q }}" onInput="{{ setQ }}" style="width: 300px"></sc-if>
+          <sc-for list="{{ page.actions }}" as="a"><button type="button" class="yh-b" onClick="{{ a.go }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ page.hasTabs }}">
+        <div class="yh-tabs" style="display: flex; gap: 4px; border-bottom: 1px solid #E4E8F1; margin-bottom: 18px">
+          <sc-for list="{{ page.tabs }}" as="t"><button type="button" class="yh-b" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+        </div>
+      </sc-if>
+
+      <div class="yh-blocks" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px">
+        <sc-for list="{{ blocks }}" as="b">
+          <section class="yh-card yh-in" style="{{ b.box }}">
+            <sc-if value="{{ b.hasHead }}">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px"><h2 style="font-family: Sora; font-weight: 600; font-size: 15px; margin: 0">{{ b.title }}</h2><span style="font-size: 12.5px; color: #5B6475">{{ b.note }}</span></div>
+            </sc-if>
+            <sc-if value="{{ b.isKpi }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5B6475">{{ b.l }}</span><div style="font-family: Sora; font-weight: 800; font-size: 30px; margin-top: 10px; font-variant-numeric: tabular-nums">{{ b.v }}</div><div style="{{ b.dStyle }}">{{ b.d }}</div></sc-if>
+            <sc-if value="{{ b.isTable }}">
+              <div style="overflow-x: auto"><div style="min-width: 680px">
+                <div style="{{ b.headStyle }}"><sc-for list="{{ b.cols }}" as="h"><span>{{ h }}</span></sc-for></div>
+                <sc-for list="{{ b.rows }}" as="r">
+                  <div class="yh-row" style="{{ r.style }}"><sc-for list="{{ r.cells }}" as="cl"><span style="{{ cl.st }}">{{ cl.t }}</span></sc-for>
+                    <sc-if value="{{ r.hasBtn }}"><button type="button" class="yh-b" onClick="{{ r.go }}" style="justify-self: end; height: 32px; padding: 0 12px; border: 1px solid #E4E8F1; border-radius: 9px; background: #fff; color: #1B58B9; font-weight: 700; font-size: 12.5px">{{ r.btn }}</button></sc-if>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ b.empty }}"><p style="color: #9AA2B1; font-size: 13.5px; padding: 14px 12px; margin: 0">{{ b.emptyText }}</p></sc-if>
+              </div></div>
+            </sc-if>
+            <sc-if value="{{ b.isBars }}">
+              <div style="display: flex; align-items: flex-end; gap: 6px; height: 200px; border-bottom: 1px solid #EEF2F8">
+                <sc-for list="{{ b.bars }}" as="br"><div title="{{ br.v }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end"><span style="font-size: 10.5px; color: #5B6475">{{ br.v }}</span><div style="{{ br.style }}"></div><span style="font-size: 10.5px; color: #9AA2B1">{{ br.l }}</span></div></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isDonut }}">
+              <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap"><div aria-hidden="true" style="{{ b.ring }}"></div>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px"><sc-for list="{{ b.legend }}" as="lg"><span style="display: flex; align-items: center; gap: 8px"><span style="{{ lg.dot }}"></span>{{ lg.l }} <strong>{{ lg.v }}</strong></span></sc-for></div></div>
+            </sc-if>
+            <sc-if value="{{ b.isList }}">
+              <div style="display: flex; flex-direction: column">
+                <sc-for list="{{ b.items }}" as="it">
+                  <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #EEF2F8">
+                    <span style="flex: 1; min-width: 0"><strong style="display: block; font-size: 14px">{{ it.t }}</strong><span style="font-size: 12.5px; color: #5B6475">{{ it.s }}</span></span>
+                    <span style="{{ it.badge }}">{{ it.b }}</span>
+                    <sc-if value="{{ it.hasBtn }}"><button type="button" class="yh-b" onClick="{{ it.go }}" style="height: 32px; padding: 0 12px; border: 1px solid #E4E8F1; border-radius: 9px; background: #fff; color: #1B58B9; font-weight: 700; font-size: 12.5px">{{ it.btn }}</button></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isToggles }}">
+              <sc-for list="{{ b.toggles }}" as="tg">
+                <div style="display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid #EEF2F8">
+                  <span style="flex: 1"><strong style="display: block; font-size: 14px">{{ tg.t }}</strong><span style="font-size: 12.5px; color: #5B6475">{{ tg.s }}</span></span>
+                  <button type="button" class="yh-b" role="switch" aria-checked="{{ tg.aria }}" aria-label="{{ tg.t }}" onClick="{{ tg.go }}" style="{{ tg.track }}"><span style="{{ tg.knob }}"></span></button>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ b.isTimeline }}">
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-left: 8px; border-left: 2px solid #EAF1FC">
+                <sc-for list="{{ b.steps }}" as="st"><div style="position: relative; padding-left: 16px"><span style="position: absolute; left: -15px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #1B58B9; box-shadow: 0 0 0 4px #EAF1FC"></span><strong style="font-size: 13.5px">{{ st.t }}</strong><div style="font-size: 12.5px; color: #5B6475">{{ st.s }}</div></div></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isNotes }}">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <sc-for list="{{ b.notes }}" as="nt"><div class="yh-in" style="background: #F4F6FB; border-radius: 10px; padding: 10px 12px; font-size: 13.5px"><span style="display: block; font-size: 11.5px; color: #9AA2B1; margin-bottom: 2px">{{ nt.who }}</span>{{ nt.t }}</div></sc-for>
+                <div style="display: flex; gap: 8px"><input aria-label="Nova anotação" placeholder="+ nova anotação" value="{{ b.draft }}" onInput="{{ b.setDraft }}" style="flex: 1"><button type="button" class="yh-b" onClick="{{ b.add }}" style="border: none; border-radius: 10px; background: #1B58B9; color: #fff; padding: 0 16px; font-weight: 700">Anotar</button></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isPhone }}">
+              <div style="background: #ECE5DD; border-radius: 14px; padding: 16px"><div style="background: #fff; color: #111B21; border-radius: 0 10px 10px 10px; padding: 9px 11px 18px; font-size: 13px; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,.12)">{{ b.text }}</div></div>
+              <p style="font-size: 12.5px; color: #5B6475; white-space: pre-line; margin: 10px 0 0">{{ b.cfg }}</p>
+            </sc-if>
+            <sc-if value="{{ b.isProfile }}">
+              <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap">
+                <span style="width: 64px; height: 64px; border-radius: 50%; background: #EAF1FC; color: #1B58B9; display: grid; place-items: center; font-family: Sora; font-weight: 800; font-size: 22px">{{ b.ini }}</span>
+                <div style="flex: 1; min-width: 260px"><strong style="font-family: Sora; font-size: 20px">{{ b.name }}</strong><div style="font-size: 13.5px; color: #5B6475; margin-top: 2px">{{ b.meta }}</div><div style="font-size: 12.5px; color: #9AA2B1; margin-top: 4px">{{ b.sync }}</div></div>
+                <span style="{{ b.badge }}">{{ b.sit }}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isFields }}">
+              <div class="yh-fields" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 18px">
+                <sc-for list="{{ b.fields }}" as="fd"><div><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9AA2B1">{{ fd.l }}</span><span style="font-size: 14px; font-weight: 600">{{ fd.v }}</span></div></sc-for>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ hasModal }}">
+    <div style="position: absolute; inset: 0; z-index: 50; background: rgba(20,24,33,.45); display: grid; place-items: center">
+      <div class="yh-card yh-in" role="dialog" aria-label="{{ modal.title }}" style="width: min(560px, 92%); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <strong style="font-family: Sora; font-size: 18px">{{ modal.title }}</strong>
+        <sc-if value="{{ modal.hasDoc }}"><div style="border: 1px solid #E4E8F1; border-radius: 10px; padding: 18px; font-size: 13px; line-height: 1.6; white-space: pre-line; background: #FBFCFE; max-height: 320px; overflow: auto">{{ modal.doc }}</div></sc-if>
+        <sc-for list="{{ modal.fields }}" as="f">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{ f.label }}
+            <sc-if value="{{ f.isSelect }}"><select value="{{ f.value }}" onChange="{{ f.set }}"><sc-for list="{{ f.options }}" as="op"><option value="{{ op }}">{{ op }}</option></sc-for></select></sc-if>
+            <sc-if value="{{ f.isInput }}"><input value="{{ f.value }}" onInput="{{ f.set }}" placeholder="{{ f.ph }}"></sc-if>
+          </label>
+        </sc-for>
+        <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="yh-b" onClick="{{ closeModal }}" style="height: 40px; padding: 0 16px; border: 1px solid #E4E8F1; border-radius: 10px; background: #fff; font-weight: 700">Cancelar</button><button type="button" class="yh-b" onClick="{{ modal.ok }}" style="height: 40px; padding: 0 18px; border: none; border-radius: 10px; background: #1B58B9; color: #fff; font-weight: 700">{{ modal.okLabel }}</button></div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ hasToast }}"><div style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 60; background: #141821; color: #fff; border-radius: 12px; padding: 12px 18px; font-weight: 600; font-size: 13.5px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.4); animation: yhToast .35s cubic-bezier(.22,1,.36,1) both">{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["login","dash","assocs","assoc","eventos","fluxo","comissoes","regua","fila","bling","assistme","audit","users"],"default":"dash"},"$preview":{"width":1440,"height":900}}'>
+const ASSOC = [
+  { id: 1, n: 'Ana Clara Ribeiro', cpf: '•••.586.936-••', placa: 'ABC1D23', modelo: 'Onix LT 1.0 · 2021', plano: 'Gold', sit: 'Ativo', cons: 'Tiago Santos', mens: 'R$ 189,90', reg: 'Curitiba', since: '03/2022' },
+  { id: 2, n: 'Bruno Tavares Lima', cpf: '•••.112.480-••', placa: 'KLM7H88', modelo: 'HB20 Sense · 2020', plano: 'Silver', sit: 'Inadimplente', cons: 'Mariana Ramos', mens: 'R$ 149,90', reg: 'São José dos Pinhais', since: '08/2021' },
+  { id: 3, n: 'Carla Mendes Souza', cpf: '•••.903.277-••', placa: 'RTX2F41', modelo: 'Compass Longitude · 2022', plano: 'Diamond', sit: 'Ativo', cons: 'Tiago Santos', mens: 'R$ 329,90', reg: 'Curitiba', since: '11/2023' },
+  { id: 4, n: 'Diego Fernandes', cpf: '•••.448.015-••', placa: 'PQR4A09', modelo: 'CG 160 Fan · 2023', plano: 'Moto', sit: 'Revistoria Pendente', cons: 'Otávio Melo', mens: 'R$ 79,90', reg: 'Araucária', since: '10/2026' },
+  { id: 5, n: 'Eduarda Nogueira', cpf: '•••.720.664-••', placa: 'GHT8K22', modelo: 'Kwid Zen · 2022', plano: 'Silver', sit: 'Ativo', cons: 'Luana Prado', mens: 'R$ 139,90', reg: 'Colombo', since: '01/2024' },
+  { id: 6, n: 'Felipe Araújo', cpf: '•••.335.902-••', placa: 'MNO5C71', modelo: 'Strada Freedom · 2021', plano: 'Gold', sit: 'Cancelado', cons: 'Mariana Ramos', mens: 'R$ 199,90', reg: 'Curitiba', since: '05/2020' },
+  { id: 7, n: 'Gabriela Pires', cpf: '•••.209.118-••', placa: 'STU6B30', modelo: 'Corolla XEi · 2019', plano: 'Diamond', sit: 'Ativo', cons: 'Otávio Melo', mens: 'R$ 299,90', reg: 'Pinhais', since: '07/2022' },
+  { id: 8, n: 'Henrique Dias', cpf: '•••.871.546-••', placa: 'VWX9D14', modelo: 'Polo Track · 2024', plano: 'Gold', sit: 'Inadimplente', cons: 'Luana Prado', mens: 'R$ 209,90', reg: 'Curitiba', since: '02/2025' },
+];
+const EVENTOS0 = [
+  { id: 'EV-2611', a: 1, tipo: 'Colisão', etapa: 'Em análise', fonte: 'SIPROV', data: '28/11/2026', desc: 'Colisão traseira em semáforo, sem feridos.' },
+  { id: 'EV-2604', a: 3, tipo: 'Vidros', etapa: 'Aprovado', fonte: 'SIPROV', data: '24/11/2026', desc: 'Para-brisa trincado por pedra na BR-277.' },
+  { id: 'EV-2590', a: 7, tipo: 'Roubo/Furto', etapa: 'Aberto', fonte: 'SIPROV', data: '19/11/2026', desc: 'Furto em estacionamento; B.O. registrado.' },
+  { id: 'EV-1877', a: 2, tipo: 'Colisão', etapa: 'Concluído', fonte: 'SGA/Hinova', data: '02/03/2025', desc: 'Migrado do SGA com termo de acionamento.' },
+  { id: 'EV-0932', a: 5, tipo: 'Assistência 24h', etapa: 'Concluído', fonte: 'Aeasy', data: '15/07/2023', desc: 'Guincho por pane elétrica.' },
+];
+const FASES = ['Aberto', 'Em análise', 'Aprovado', 'Concluído'];
+const FILA0 = [['Ana Clara Ribeiro', 'ABC1D23', 'D−3 lembrete', '05/12', 'R$ 189,90', 'pendente'], ['Bruno Tavares Lima', 'KLM7H88', 'D+1 vencido', '01/12', 'R$ 149,90', 'pendente'], ['Henrique Dias', 'VWX9D14', 'D+1 vencido', '01/12', 'R$ 209,90', 'erro'], ['Eduarda Nogueira', 'GHT8K22', 'D−3 lembrete', '05/12', 'R$ 139,90', 'pago'], ['Gabriela Pires', 'STU6B30', 'D−3 lembrete', '05/12', 'R$ 299,90', 'pendente']];
+const RANK = [['Tiago Santos', 'Ouro', 31, 25, 'R$ 41.230', 'R$ 1.140', 'R$ 600', 'R$ 3.802'], ['Mariana Ramos', 'Ouro', 27, 25, 'R$ 38.910', 'R$ 820', 'R$ 400', 'R$ 3.334'], ['Otávio Melo', 'Prata', 19, 18, 'R$ 22.470', 'R$ 310', 'R$ 200', 'R$ 1.857'], ['Luana Prado', 'Bronze', 9, 12, 'R$ 11.820', 'R$ 0', 'R$ 0', 'retida · abaixo da meta']];
+const AUDIT0 = [['02/12 11:41', 'consultor.demo', 'Associado · Ana Clara Ribeiro', 'Telefone alterado'], ['02/12 10:15', 'mariana', 'Comissão · nível Ouro', 'Meta mínima 22 → 25'], ['01/12 18:02', 'otavio', 'Evento · EV-2604', 'Etapa: Em análise → Aprovado'], ['01/12 09:30', 'sistema', 'Régua · D+1 vencido', '14 enviados · 3 já pagos'], ['30/11 16:47', 'mariana', 'Associado · Felipe Araújo', 'Situação: Ativo → Cancelado']];
+const DIVERG0 = [['RTX2F41', 'Carla Mendes Souza', '9BD•••••••4471', '9BD•••••••4417'], ['MNO5C71', 'Felipe Araújo', '93Y•••••••0921', '—'], ['STU6B30', 'Gabriela Pires', '9BR•••••••6630', '9BR•••••••6603']];
+const BLING0 = [['02/12 08:00', 'Ana Clara Ribeiro', '05/12', 'R$ 189,90', 'Conta a receber', 'ok'], ['02/12 08:00', 'Carla Mendes Souza', '05/12', 'R$ 329,90', 'Conta a receber', 'ok'], ['01/12 17:12', 'Gabriela Pires', '28/11', 'R$ 299,90', 'Baixa (pago via Pix)', 'ok'], ['01/12 17:12', 'Henrique Dias', '01/12', 'R$ 209,90', 'Conta a receber', 'err']];
+const USERS0 = [['consultor.demo', 'Consultor', '10/2026'], ['mariana', 'Admin', '09/2026'], ['otavio', 'Financeiro', '09/2026'], ['luana', 'Leitura', '11/2026']];
+const DOCS = [['Termo de adesão · Youcar Premium', 'Aeasy · cadastro · 14/03/2022'], ['Vistoria · 32 fotos', 'Aeasy · vistoria · 14/03/2022'], ['CNH e CRLV', 'SGA/Hinova · documentação · 02/02/2024'], ['Comprovante de residência', 'SIPROV · pessoas · 10/09/2026']];
+const SITK = { Ativo: 'ok', Inadimplente: 'err', 'Revistoria Pendente': 'warn', Cancelado: 'muted' };
+const tone = (k) => ({ ok: 'background: #E7F6EC; color: #15803D', warn: 'background: #FEF3E0; color: #92600A', err: 'background: #FBE9E9; color: #B02424', info: 'background: #EAF1FC; color: #1B58B9', muted: 'background: #EEF2F8; color: #5B6475' })[k] || '';
+const badge = (k) => 'display: inline-flex; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; ' + tone(k);
+const BTN1 = 'height: 40px; padding: 0 16px; border: none; border-radius: 10px; background: #1B58B9; color: #fff; font-family: Sora; font-weight: 600; font-size: 13.5px';
+const BTN2 = 'height: 40px; padding: 0 14px; border: 1px solid #E4E8F1; border-radius: 10px; background: #fff; color: #141821; font-weight: 700; font-size: 13.5px';
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: null, sub: null, menu: null, q: '', fase: 'Todos', sitF: 'Todos', aid: 1, eid: 'EV-2611', day: null, rk: null, notes: { 1: [['migração', 'Associado migrado do Aeasy com 32 fotos de vistoria.']] }, ndraft: '', fila: FILA0.map((r) => r[5]), filaErros: 3, diverg: DIVERG0, bling: BLING0, users: USERS0, regras: [true, true, false], bcfg: [true, true], acfg: [true, false], logged: false, modal: null, form: {}, toast: '', eventos: EVENTOS0 }; this._tk = p.tourKey; }
+  componentDidUpdate() { if (this.props.tourKey !== undefined && this.props.tourKey !== this._tk) { this._tk = this.props.tourKey; const [v, sub] = String(this.props.view || 'dash').split(':'); this.setState({ view: v, sub: sub || null, menu: null, modal: null, q: '' }); } }
+  componentWillUnmount() { clearTimeout(this._tt); }
+  notify(t) { clearTimeout(this._tt); this.setState({ toast: t }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  renderVals() {
+    const s = this.state, [rv, rs] = String(s.view || this.props.view || 'dash').split(':'), view = rv, F = s.form;
+    const sub = s.sub || rs || ({ dash: 'base', comissoes: 'ranking', regua: 'painel' })[view] || null;
+    const go = (v, extra) => () => this.setState({ view: v, sub: null, menu: null, q: '', ...(extra || {}) });
+    const span = (n, extra) => 'grid-column: span ' + n + '; padding: 18px 20px; ' + (extra || '');
+    const kpi = (l, v, d, n, k) => ({ isKpi: true, box: span(n || 3), l, v, d, dStyle: 'font-size: 12.5px; font-weight: 600; margin-top: 4px; color: ' + (k === 'err' ? '#B02424' : k === 'ok' ? '#15803D' : '#5B6475') });
+    const table = (title, note, cols, rows, n, grid, emptyText) => { const g = grid || 'repeat(' + cols.length + ', minmax(0,1fr))'; return { isTable: true, hasHead: !!title, title, note, box: span(n || 12), cols, empty: !rows.length, emptyText: emptyText || 'Nada por aqui.', headStyle: 'display: grid; grid-template-columns: ' + g + '; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9AA2B1; padding: 0 12px 10px; border-bottom: 1px solid #EEF2F8', rows: rows.map((r) => ({ cells: r.cells.map((c) => (typeof c === 'object' ? { t: c.t, st: c.b ? badge(c.b) + '; justify-self: start' : (c.st || '') } : { t: String(c), st: 'min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap' })), hasBtn: !!r.btn, btn: r.btn, go: r.go, style: 'display: grid; grid-template-columns: ' + g + '; gap: 12px; align-items: center; padding: 11px 12px; border-bottom: 1px solid #EEF2F8; font-size: 13.5px; font-variant-numeric: tabular-nums' })) }; };
+    const bars = (title, note, data, n, c) => { const mx = Math.max(...data.map((d) => d[1])) || 1; return { isBars: true, hasHead: true, title, note, box: span(n || 8), bars: data.map(([l, v, lab]) => ({ l, v: lab || '', style: 'width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; transform-origin: bottom; animation: yhGrow .7s cubic-bezier(.22,1,.36,1) both; background: ' + (c || '#1B58B9') + '; height: ' + Math.max(2, Math.round(v / mx * 80)) + '%' })) }; };
+    const donut = (title, note, segs, n) => { const tot = segs.reduce((a, x) => a + x[1], 0); let acc = 0; const parts = segs.map(([l, v, c]) => { const a = acc; acc += v / tot * 100; return c + ' ' + a + '% ' + acc + '%'; }); return { isDonut: true, hasHead: true, title, note, box: span(n || 4), ring: 'width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(' + parts.join(',') + '); -webkit-mask: radial-gradient(circle, transparent 54%, #000 55%); mask: radial-gradient(circle, transparent 54%, #000 55%)', legend: segs.map(([l, v, c, lab]) => ({ l, v: lab || (Math.round(v / tot * 100) + '%'), dot: 'width: 10px; height: 10px; border-radius: 3px; background: ' + c })) }; };
+    const list = (title, note, items, n) => ({ isList: true, hasHead: !!title, title, note, box: span(n || 6), items: items.map((it) => ({ ...it, hasBtn: !!it.btn, badge: it.bk ? badge(it.bk) : 'display: none' })) });
+    const toggles = (title, note, items, n) => ({ isToggles: true, hasHead: true, title, note, box: span(n || 6), toggles: items.map(([t, sx, on, fn]) => ({ t, s: sx, aria: on ? 'true' : 'false', go: fn, track: 'flex: none; width: 44px; height: 24px; border: none; border-radius: 999px; padding: 3px; ' + (on ? 'background: #1B58B9' : 'background: #CBD2DE'), knob: 'display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.34,1.32,.5,1); transform: translateX(' + (on ? 20 : 0) + 'px)' })) });
+    const tabs = (arr) => arr.map(([k, l]) => ({ label: l, go: () => this.setState({ sub: k }), style: 'border: none; background: transparent; padding: 10px 14px; font-family: Sora; font-weight: 600; font-size: 13.5px; margin-bottom: -1px; border-bottom: 2px solid ' + (sub === k ? '#1B58B9; color: #1B58B9' : 'transparent; color: #5B6475') }));
+    const A = ASSOC.find((x) => x.id === s.aid) || ASSOC[0], q = s.q.toLowerCase();
+    const openAssoc = (id) => () => this.setState({ view: 'assoc', aid: id, q: '' });
+    let page = { title: '', sub: '', actions: [], tabs: [] }, blocks = [];
+
+    if (view === 'dash') {
+      page = { title: sub === 'integridade' ? 'Integridade de Base' : sub === 'docs' ? 'Panorama da base' : 'Panorama de Base', sub: 'em tempo real · SIPROV, Aeasy e SGA/Hinova', tabs: tabs([['base', 'Panorama de Base'], ['integridade', 'Integridade de Base'], ['docs', 'Documentos']]) };
+      if (sub === 'base') blocks = [kpi('Associados ativos', '4.812', 'benefícios ativos agora'), kpi('Cancelados no mês', '37', '− R$ 6.410 de mensalidade saindo da base', 3, 'err'), kpi('Vendas do mês', '128', '119 ativadas · + R$ 23.980 entrando', 3, 'ok'), kpi('Revistoria pendente', '22', '9 entraram no mês'),
+        list('Inadimplência', 'atualizado às 08:00', [['Mês atual', '6,8% em aberto', 'warn'], ['Trimestre', '5,9% em aberto', 'warn'], ['Ano', '5,2% em aberto', 'ok']].map(([t, b, bk]) => ({ t, s: 'boletos vencidos e não pagos', b, bk })), 4),
+        donut('Faturamento do mês', '4.977 títulos emitidos', [['Pago', 3901, '#16A34A', '3.901'], ['Em aberto', 812, '#F59E0B', '812'], ['Isento', 189, '#93B9EC', '189'], ['Cancelado', 75, '#CF2E2E', '75']], 4),
+        donut('Fechamento de cotações', '61% de fechamento', [['Ganhos', 128, '#1B58B9', '128'], ['Perdidos', 82, '#CBD2DE', '82']], 4),
+        table('Ranking de vendedores', 'no mês', ['#', 'Consultor', 'Vendas', 'Ativadas', 'Mensalidade nova'], RANK.map((r, i) => ({ cells: [String(i + 1), r[0], String(r[2] + 3), String(r[2]), 'R$ ' + (r[2] * 186).toLocaleString('pt-BR')] })), 12, '50px 2fr 1fr 1fr 1.4fr')];
+      if (sub === 'integridade') blocks = [table('Divergências com o SIPROV — correção direta', s.diverg.length + ' pendente(s)', ['Placa', 'Associado', 'Nosso VIN ✓', 'No SIPROV (errado)'], s.diverg.map((d) => ({ cells: d, btn: 'Corrigir no SIPROV', go: () => { this.setState({ diverg: s.diverg.filter((x) => x !== d) }); this.notify('VIN da placa ' + d[0] + ' corrigido no SIPROV e registrado na auditoria.'); } })), 12, '1fr 2fr 1.6fr 1.6fr 170px', 'Sem divergências. Base íntegra ✓'),
+        donut('Associados por situação', '', [['Ativo', 4812, '#16A34A'], ['Inadimplente', 351, '#CF2E2E'], ['Revistoria Pendente', 22, '#F59E0B'], ['Cancelado', 1290, '#9AA2B1']], 5),
+        bars('Cobertura por sistema', '% de associados com termo e vistoria', [['Aeasy', 96, '96%'], ['SGA/Hinova', 88, '88%'], ['SIPROV', 99, '99%']], 7, '#2EA3F2')];
+      if (sub === 'docs') { const hit = q ? [['Termo de adesão', 'ABC1D23', 'Aeasy', 'cadastro'], ['Vistoria · foto 12', 'ABC1D23', 'Aeasy', 'vistoria'], ['Evento EV-2611 · B.O.', 'ABC1D23', 'SIPROV', 'evento']] : [];
+        page.hasSearch = true; page.ph = 'CPF, placa ou protocolo — ex.: ABC1D23';
+        blocks = [kpi('Documentos no acervo', '~400 mil', 'recuperados listando o bucket', 4), kpi('Sistemas de origem', '3', 'Aeasy · SGA/Hinova · SIPROV', 4), kpi('Índice', '~1 min', 'para reconstruir 400k objetos', 4),
+          table(q ? 'Resultado para "' + s.q + '"' : 'Busca de documentos', q ? hit.length + ' documento(s)' : 'digite CPF, placa ou protocolo no campo acima', ['Documento', 'Placa', 'Sistema', 'Categoria'], hit.map((h) => ({ cells: [h[0], h[1], { t: h[2], b: 'info' }, h[3]], btn: 'Abrir', go: () => this.notify('Abrindo ' + h[0] + ' (streaming do RustFS)…') })), 12, '2fr 1fr 1fr 1fr 90px', 'Experimente buscar uma placa.'),
+          bars('Documentos por sistema', 'milhares', [['Aeasy', 212, '212k'], ['SGA/Hinova', 131, '131k'], ['SIPROV', 61, '61k']], 6), donut('Documentos por categoria', '', [['Vistoria', 58, '#1B58B9'], ['Cadastro', 24, '#2EA3F2'], ['Eventos', 18, '#93B9EC']], 6)]; }
+    }
+    if (view === 'assocs') {
+      const sits = ['Todos', 'Ativo', 'Inadimplente', 'Revistoria Pendente', 'Cancelado'];
+      const rows = ASSOC.filter((a) => (s.sitF === 'Todos' || a.sit === s.sitF) && (!q || (a.n + a.placa + a.cpf).toLowerCase().includes(q)));
+      page = { title: 'Associados', sub: ASSOC.length + ' de 6.475 associados · banco vivo, editável e auditado', hasSearch: true, ph: 'Nome, CPF ou placa', actions: [{ label: '+ Novo associado', style: BTN1, go: () => this.setState({ modal: { kind: 'assoc', title: 'Novo associado', okLabel: 'Salvar', fields: [['nome', 'Nome completo', ''], ['placa', 'Placa', 'AAA0A00'], ['plano', 'Plano', '', ['Silver', 'Gold', 'Diamond', 'Moto']]] }, form: { plano: 'Gold' } }) }], tabs: sits.map((x) => ({ label: x, go: () => this.setState({ sitF: x }), style: 'border: none; background: transparent; padding: 10px 14px; font-family: Sora; font-weight: 600; font-size: 13.5px; margin-bottom: -1px; border-bottom: 2px solid ' + (s.sitF === x ? '#1B58B9; color: #1B58B9' : 'transparent; color: #5B6475') })) };
+      blocks = [table('', '', ['Associado', 'Placa', 'Plano', 'Consultor', 'Situação'], rows.map((a) => ({ cells: [a.n, a.placa, a.plano, a.cons, { t: a.sit, b: SITK[a.sit] }], btn: 'Abrir', go: openAssoc(a.id) })), 12, '2fr 1fr .8fr 1.4fr 1.3fr 90px', 'Nenhum associado com essa busca.')];
+    }
+    if (view === 'assoc') {
+      const ev = s.eventos.filter((e) => e.a === A.id), notes = s.notes[A.id] || [];
+      page = { title: A.n, sub: 'CPF ' + A.cpf + ' · Placa ' + A.placa + ' · Consultor ' + A.cons, hasCrumb: true, crumb: 'Associados', back: go('assocs'), actions: [{ label: 'Ver auditoria', style: BTN2, go: go('audit') }, { label: 'Editar cadastro', style: BTN2, go: () => this.notify('Modo edição liberado para o seu usuário (writer).') }, { label: 'Emitir termo de adesão', style: BTN1, go: () => this.setState({ modal: { kind: 'termo', title: 'Termo de Adesão · Youcar Premium', okLabel: 'Emitir e baixar', doc: 'TERMO DE ADESÃO — YOUCAR PROTEÇÃO VEICULAR\n\nAssociado: ' + A.n + '\nCPF: ' + A.cpf + '\nVeículo: ' + A.modelo + ' · Placa ' + A.placa + '\nPlano: ' + A.plano + ' · Mensalidade ' + A.mens + '\n\nBenefícios: colisão, roubo/furto, vidros, assistência 24h (até 400 km)…\n\nCuritiba, 02 de dezembro de 2026.', fields: [] } }) }] };
+      blocks = [{ isProfile: true, box: span(12), ini: A.n.split(' ').map((x) => x[0]).slice(0, 2).join(''), name: A.n, meta: A.modelo + ' · Plano ' + A.plano + ' · ' + A.reg, sync: '↻ Sincronizado do SIPROV às 11:38 · mensalidade ' + A.mens, sit: A.sit, badge: badge(SITK[A.sit]) },
+        { isFields: true, hasHead: true, title: 'Cadastro', note: 'somente leitura', box: span(7), fields: [['CPF', A.cpf], ['Placa', A.placa], ['Veículo', A.modelo], ['Plano', A.plano], ['Mensalidade', A.mens], ['Associado desde', A.since], ['Consultor', A.cons], ['Regional', A.reg], ['Contrato', 'YC-' + (40000 + A.id * 37)]].map(([l, v]) => ({ l, v })) },
+        table('Boletos · SIPROV', 'consulta ao vivo', ['Vencimento', 'Valor', 'Situação'], [['05/12/2026', A.mens, A.sit === 'Inadimplente' ? { t: 'Em aberto', b: 'warn' } : { t: 'A vencer', b: 'info' }], ['05/11/2026', A.mens, A.sit === 'Inadimplente' ? { t: 'Vencido', b: 'err' } : { t: 'Pago · Pix', b: 'ok' }], ['05/10/2026', A.mens, { t: 'Pago · boleto', b: 'ok' }]].map((c) => ({ cells: c })), 5, '1fr 1fr 1fr'),
+        list('Documentos da placa', DOCS.length + ' documento(s) · termos presentes', DOCS.map(([t, sx]) => ({ t, s: sx, btn: 'Abrir', go: () => this.notify('Abrindo "' + t + '"…') })), 6),
+        list('Eventos (sinistros)', '', ev.length ? ev.map((e) => ({ t: e.id + ' · ' + e.tipo, s: e.data + ' · ' + e.fonte, b: e.etapa, bk: e.etapa === 'Concluído' ? 'ok' : 'warn', btn: 'Ver', go: () => this.setState({ view: 'evento', eid: e.id }) })) : [{ t: 'Nenhum evento para este veículo/CPF.', s: '' }], 6),
+        { isNotes: true, hasHead: true, title: 'Anotações', note: notes.length + ' anotação(ões)', box: span(12), notes: notes.map(([who, t]) => ({ who, t })), draft: s.ndraft, setDraft: (e) => this.setState({ ndraft: e.target.value }), add: () => { if (!s.ndraft.trim()) return; this.setState({ ndraft: '', notes: { ...s.notes, [A.id]: notes.concat([['consultor.demo · agora', s.ndraft.trim()]]) } }); this.notify('Anotação salva e registrada na auditoria.'); } }];
+    }
+    if (view === 'eventos') {
+      const rows = s.eventos.filter((e) => (s.fase === 'Todos' || e.etapa === s.fase) && (!q || (e.id + e.tipo + ASSOC.find((a) => a.id === e.a).n + ASSOC.find((a) => a.id === e.a).placa).toLowerCase().includes(q)));
+      page = { title: 'Eventos', sub: s.eventos.length + ' eventos · sinistros e acionamentos · Aeasy · SGA · SIPROV', hasSearch: true, ph: 'Protocolo, placa, CPF, nome ou tipo', tabs: ['Todos'].concat(FASES).map((x) => ({ label: x, go: () => this.setState({ fase: x }), style: 'border: none; background: transparent; padding: 10px 14px; font-family: Sora; font-weight: 600; font-size: 13.5px; margin-bottom: -1px; border-bottom: 2px solid ' + (s.fase === x ? '#1B58B9; color: #1B58B9' : 'transparent; color: #5B6475') })) };
+      blocks = [donut('Funil de eventos', 'por etapa', FASES.map((f, i) => [f, s.eventos.filter((e) => e.etapa === f).length || .0001, ['#F59E0B', '#2EA3F2', '#1B58B9', '#16A34A'][i], String(s.eventos.filter((e) => e.etapa === f).length)]), 4),
+        table('', '', ['Protocolo', 'Associado', 'Tipo', 'Fonte', 'Etapa'], rows.map((e) => ({ cells: [e.id, ASSOC.find((a) => a.id === e.a).n, e.tipo, e.fonte, { t: e.etapa, b: e.etapa === 'Concluído' ? 'ok' : e.etapa === 'Aprovado' ? 'info' : 'warn' }], btn: 'Ver', go: () => this.setState({ view: 'evento', eid: e.id }) })), 8, '1fr 1.8fr 1.1fr 1fr 1fr 70px', 'Nenhum evento encontrado com essa busca e esses filtros.')];
+    }
+    if (view === 'evento') {
+      const E = s.eventos.find((e) => e.id === s.eid) || s.eventos[0], EA = ASSOC.find((a) => a.id === E.a), fi = FASES.indexOf(E.etapa);
+      page = { title: 'Evento ' + E.id + ' · ' + E.tipo, sub: EA.n + ' · Placa ' + EA.placa + ' · ' + E.fonte, hasCrumb: true, crumb: 'Eventos', back: go('eventos'), actions: [{ label: 'Ver associado', style: BTN2, go: openAssoc(EA.id) }, { label: fi < 3 ? 'Avançar para "' + FASES[fi + 1] + '"' : 'Concluído ✓', style: BTN2, go: () => { if (fi < 3) { this.setState({ eventos: s.eventos.map((e) => (e.id === E.id ? { ...e, etapa: FASES[fi + 1] } : e)) }); this.notify('Etapa atualizada e registrada na auditoria.'); } } }, { label: 'Emitir termo de acionamento', style: BTN1, go: () => this.setState({ modal: { kind: 'termo', title: 'Termo de acionamento · ' + E.id, okLabel: 'Emitir e baixar', doc: 'TERMO DE ACIONAMENTO\n\nProtocolo: ' + E.id + '\nAssociado: ' + EA.n + ' · Placa ' + EA.placa + '\nTipo: ' + E.tipo + ' · Data: ' + E.data + '\n\nDescrição do evento: ' + E.desc + '\n\nDeclaro serem verdadeiras as informações acima.', fields: [] } }) }] };
+      blocks = [{ isFields: true, hasHead: true, title: 'Dados do evento', box: span(7), fields: [['Protocolo', E.id], ['Tipo', E.tipo], ['Data', E.data], ['Fonte', E.fonte], ['Etapa', E.etapa], ['Veículo', EA.modelo]].map(([l, v]) => ({ l, v })) },
+        { isTimeline: true, hasHead: true, title: 'Histórico', box: span(5), steps: FASES.slice(0, fi + 1).map((f, i) => ({ t: f, s: i === 0 ? E.data + ' · aberto pelo WhatsApp (YouAtende)' : 'atualizado por otavio' })) },
+        list('Documentos do evento', '', [['Fotos do dano · 6', 'SIPROV · eventos'], ['Boletim de ocorrência', 'SIPROV · eventos'], ['CNH do condutor', 'SIPROV · pessoas']].map(([t, sx]) => ({ t, s: sx, btn: 'Abrir', go: () => this.notify('Abrindo "' + t + '"…') })), 7),
+        list('Sinistro', '', [{ t: 'Descrição do acidente', s: E.desc }, { t: 'Terceiros deste sinistro', s: E.tipo === 'Colisão' ? '1 terceiro · placa no cadastro' : 'nenhum' }], 5)];
+    }
+    if (view === 'fluxo') {
+      const days = [[1, 41.2], [2, 18.6], [3, 9.4], [4, 12.1], [5, 63.8], [6, 22.0], [7, 4.1], [8, 31.5], [9, 14.2], [10, 58.7], [11, 19.9], [12, 8.3], [13, 6.1], [14, 12.4], [15, 49.6]];
+      page = { title: 'Fluxo de caixa', sub: 'Dia a dia de dezembro: o que entrou, o que pagamos à Rumo e o que ficou em aberto · entradas pela data de liquidação', actions: [{ label: '‹ Nov', style: BTN2, go: () => this.notify('Novembro: R$ 902.114 recebidos · inadimplência 6,1%.') }, { label: 'Hoje', style: BTN2, go: () => this.setState({ day: 2 }) }, { label: 'Relatório PDF', style: BTN1, go: () => this.notify('Relatório do mês gerado em PDF.') }] };
+      blocks = [kpi('Recebido no mês', 'R$ 371.900', '1.962 boleto(s) pago(s) · ticket R$ 189', 3, 'ok'), kpi('Tarifas pagas à Rumo', 'R$ 4.120', '1,1% do recebido'), kpi('Líquido em caixa', 'R$ 367.780', 'inclui R$ 2.310 de juros/multa'), kpi('Inadimplência do mês', '6,8%', '351 boleto(s) vencido(s) e não pagos', 3, 'err'),
+        bars('Entradas por dia', 'clique em "Ver" no dia a dia', days.map(([d, v]) => [String(d), v, 'R$ ' + v.toFixed(0) + 'k']), 8, '#6D28D9'),
+        table('Meios de pagamento', '', ['Meio', 'Boletos', 'Recebido', 'Tarifa média'], [['Pix', '1.124', 'R$ 212.380', 'R$ 0,99'], ['Boleto', '701', 'R$ 132.410', 'R$ 3,49'], ['Cartão', '137', 'R$ 27.110', '3,1%']].map((c) => ({ cells: c })), 4, '1fr 1fr 1.2fr 1fr'),
+        table('Dia a dia', 'dezembro', ['Dia', 'Boletos', 'Recebido', 'Tarifa Rumo', 'Líquido', 'Inadimplência do dia'], days.slice(0, 8).map(([d, v]) => ({ cells: [String(d).padStart(2, '0') + '/12', String(Math.round(v * 5.3)), 'R$ ' + (v * 1000).toLocaleString('pt-BR'), 'R$ ' + Math.round(v * 11), 'R$ ' + Math.round(v * 989).toLocaleString('pt-BR'), d === 5 ? { t: '41 boletos', b: 'warn' } : '—'], btn: 'Ver', go: () => this.setState({ day: d }) })), s.day ? 8 : 12, '.7fr .8fr 1.2fr 1fr 1.2fr 1.2fr 70px')];
+      if (s.day) blocks.push(list('Boletos de ' + String(s.day).padStart(2, '0') + '/12', 'liquidados · recebidos · tarifa', ASSOC.slice(0, 5).map((a, i) => ({ t: a.n, s: a.placa + ' · ' + a.mens + ' · ' + ['Pix', 'Boleto', 'Pix', 'Cartão', 'Pix'][i], b: i === 3 ? 'Venceu e segue em aberto' : 'Liquidado', bk: i === 3 ? 'warn' : 'ok' })), 4));
+    }
+    if (view === 'comissoes') {
+      page = { title: 'Comissões', sub: 'Dezembro · vendas e comissões computadas pelas adesões ativadas no mês', tabs: tabs([['ranking', 'Ranking do mês'], ['niveis', 'Níveis'], ['campanhas', 'Campanhas'], ['consultores', 'Consultores']]) };
+      if (sub === 'ranking') { blocks = [kpi('Comissão total do mês', 'R$ 8.993', '4 consultores'), kpi('Placas ativadas', '86', 'só contam ativadas dentro do mês'), kpi('Recebido nas carteiras', 'R$ 114.430', 'base da comissão de carteira'), kpi('Retido por meta', 'R$ 612', '1 consultor abaixo da meta', 3, 'err'),
+        table('Ranking do mês', 'clique em Extrato para ver a memória de cálculo', ['Consultor', 'Nível', 'Ativadas / meta', 'Recebido carteira', 'Indicados', 'Bônus', 'Total'], RANK.map((r) => ({ cells: [r[0], { t: r[1], b: r[1] === 'Ouro' ? 'warn' : r[1] === 'Prata' ? 'muted' : 'info' }, r[2] + ' / ' + r[3], r[4], r[5], r[6], r[2] < r[3] ? { t: r[7], b: 'err' } : r[7]], btn: 'Extrato', go: () => this.setState({ rk: r[0] }) })), s.rk ? 7 : 12, '1.5fr .8fr 1fr 1.2fr .9fr .8fr 1.3fr 90px')];
+        if (s.rk) { const r = RANK.find((x) => x[0] === s.rk); blocks.push(list('Memória de cálculo · ' + r[0], 'nível ' + r[1], [{ t: 'Meta do mês', s: r[2] + ' placas ativadas de ' + r[3] + ' exigidas', b: r[2] >= r[3] ? 'batida' : 'não batida', bk: r[2] >= r[3] ? 'ok' : 'err' }, { t: '1 · % sobre a carteira', s: '5% sobre ' + r[4] + ' recebidos (líquido)' }, { t: '2 · % sobre indicados', s: r[5] + ' de consultores indicados' }, { t: '3 · Bônus por quantidade de vendas', s: r[6] }, { t: 'Total', s: r[7], b: r[2] >= r[3] ? 'a pagar' : 'retido', bk: r[2] >= r[3] ? 'info' : 'err' }], 5)); } }
+      if (sub === 'niveis') blocks = [['Bronze', '12 vendas/mês', '3% carteira · 0% indicados · sem bônus'], ['Prata', '18 vendas/mês', '4% carteira · 1% indicados · R$ 200 acima de 20'], ['Ouro', '25 vendas/mês', '5% carteira · 2% indicados · R$ 600 acima de 30']].map(([n, m, r], i) => list('Nível ' + n, 'meta mínima: ' + m, [{ t: 'Regras', s: r }, { t: 'Meta obrigatória', s: 'abaixo da meta o valor fica retido', b: 'Ativa', bk: 'ok' }, { t: 'Consultores neste nível', s: String([1, 1, 2][i]) }], 4));
+      if (sub === 'campanhas') blocks = [list('Campanhas no mês', 'bônus somados às comissões', [{ t: 'Black Friday da Proteção', s: '20/11 – 05/12 · A · R$ 50 por ativação no período', b: 'Ativa', bk: 'ok' }, { t: 'Renovação Diamond', s: '01/12 – 31/12 · B · +1% na recorrência', b: 'Ativa', bk: 'ok' }, { t: 'Indique um amigo', s: '01/10 – 30/11', b: 'Encerrada', bk: 'muted' }], 12)];
+      if (sub === 'consultores') blocks = [table('Possíveis cadastros duplicados', 'vindos dos 3 sistemas antigos', ['Consultor', 'Carteira', 'Mesmo consultor que'], [['Tiago Santos', '312 placas', 'TIAGO S. (SGA)'], ['Luana Prado', '96 placas', 'luana.p (Aeasy)']].map((c) => ({ cells: c, btn: 'Unificar', go: () => this.notify('Cadastros de ' + c[0] + ' unificados — carteira somada.') })), 12, '1.5fr 1fr 1.5fr 110px')];
+    }
+    if (view === 'regua') {
+      const st = s.fila, cnt = (k) => st.filter((x) => x === k).length, mk = { pendente: ['na fila', 'warn'], enviado: ['enviado', 'ok'], pago: ['pago antes', 'info'], erro: ['erro', 'err'] };
+      page = { title: 'Régua de cobrança', sub: 'Ciclo de dezembro · ' + s.regras.filter(Boolean).length + ' de 3 regra(s) ativa(s) · mensagens pelo WhatsApp (YouAtende)', actions: [{ label: 'Nova regra', style: BTN1, go: () => this.setState({ modal: { kind: 'regra', title: 'Nova regra', okLabel: 'Criar regra', fields: [['nome', 'Nome da regra', 'Ex.: Lembrete no dia'], ['dia', 'Dia em relação ao vencimento', '', ['D−5', 'D−3', 'D0', 'D+1', 'D+5', 'D+15']], ['hora', 'Horário', '', ['09:00', '10:00', '14:00']]] }, form: { dia: 'D0', hora: '09:00' } }) }], tabs: tabs([['painel', 'Painel'], ['fila', 'Fila do dia'], ['regras', 'Regras']]) };
+      if (sub === 'painel') blocks = [kpi('Cobranças enviadas', String(cnt('enviado') + 214), 'mensagens entregues ao YouAtende', 3, 'ok'), kpi('Na fila', String(cnt('pendente')), 'aguardando envio'), kpi('Pagos antes do envio', String(cnt('pago') + 38), 'cobranças evitadas'), kpi('Com erro', String(cnt('erro')), 'precisam de atenção', 3, 'err'),
+        list('Próximos disparos', 'automação ligada', [{ t: 'Hoje às 14:00 · D+1 vencido', s: 'venc. 01/12 · 41 títulos' }, { t: 'Amanhã às 09:00 · D−3 lembrete', s: 'venc. 06/12 · 188 títulos' }], 6),
+        table('Últimas execuções', '', ['Quando', 'Regra', 'Na fila', 'Enviados', 'Já pagos'], [['01/12 10:00', 'D+1 vencido', '0', '14', '3'], ['30/11 09:00', 'D−3 lembrete', '0', '176', '12'], ['29/11 10:00', 'D+5 vencido', '0', '22', '5']].map((c) => ({ cells: c })), 6)];
+      if (sub === 'fila') { page.actions = [{ label: 'Montar fila do dia', style: BTN2, go: () => { this.setState({ fila: FILA0.map((r) => r[5]) }); this.notify('Fila montada: 5 títulos · quem já pagou foi pulado.'); } }, { label: 'Voltar erros para a fila', style: BTN2, go: () => this.setState({ fila: st.map((x) => (x === 'erro' ? 'pendente' : x)) }) }, { label: 'Enviar pendentes', style: BTN1, go: () => { this.setState({ fila: st.map((x) => (x === 'pendente' ? 'enviado' : x)) }); this.notify(cnt('pendente') + ' cobrança(s) enviada(s) pelo WhatsApp.'); } }];
+        blocks = [table('Fila do dia', cnt('pendente') + ' na fila · ' + cnt('enviado') + ' enviados', ['Associado', 'Placa', 'Regra', 'Vencimento', 'Valor', 'Status'], FILA0.map((r, i) => ({ cells: [r[0], r[1], r[2], r[3], r[4], { t: mk[st[i]][0], b: mk[st[i]][1] }] })), 12, '1.8fr 1fr 1.1fr 1fr 1fr 1fr')]; }
+      if (sub === 'regras') blocks = [toggles('Regras', 'as ativas montam a fila e enviam sozinhas', [['Lembrete 3 dias antes', 'D−3 · 09:00 · em dia (lembrete)'], ['Vencido no dia seguinte', 'D+1 · 10:00 · em atraso'], ['Vencido há 15 dias', 'D+15 · 10:00 · negativação']].map(([t, sx], i) => [t, sx, s.regras[i], () => this.setState({ regras: s.regras.map((x, j) => (j === i ? !x : x)) })]), 7),
+        { isPhone: true, hasHead: true, title: 'Prévia da mensagem', note: 'template aprovado', box: span(5), text: 'Oi, Ana Clara! 👋\nSeu boleto Youcar de R$ 189,90 vence em 05/12.\nPague pelo Pix ou boleto: youcar.app/2via\n\nYoucar Proteção Veicular', cfg: 'Variáveis: {nome} · {valor} · {vencimento} · {link}' }];
+    }
+    if (view === 'fila') {
+      page = { title: 'Fila do SIPROV', sub: 'Rotina de boletos e benefícios · escritas no SIPROV com nova tentativa automática', actions: [{ label: 'Tentar todos agora', style: BTN1, go: () => { this.setState({ filaErros: 0 }); this.notify('Erros reenviados: 3 processados com sucesso.'); } }] };
+      blocks = [kpi('Na fila', '12', 'prioridade normal'), kpi('Prontas', '9', 'enviadas no próximo ciclo', 3, 'ok'), kpi('Erros na fila', String(s.filaErros), s.filaErros ? 'precisam de atenção' : 'tudo certo ✓', 3, s.filaErros ? 'err' : 'ok'), kpi('Limite da API', '68%', 'janela de 1 min'),
+        table('Erros na fila', '', ['Prioridade', 'Motivo', 'Associado', 'Tentativas'], (s.filaErros ? [['Alta', 'Benefício: plano não encontrado', 'Diego Fernandes', '3'], ['Normal', 'Timeout no SIPROV', 'Henrique Dias', '2'], ['Normal', 'CPF divergente', 'Felipe Araújo', '1']].slice(0, s.filaErros) : []).map((c) => ({ cells: c, btn: 'Tentar agora', go: () => { this.setState({ filaErros: Math.max(0, s.filaErros - 1) }); this.notify('Reenviado: ' + c[2]); } })), 12, '.8fr 2fr 1.5fr .8fr 130px', 'Nenhum erro na fila. ✓')];
+    }
+    if (view === 'bling') {
+      page = { title: 'Integração Bling', sub: 'Boletos do SIPROV viram contas a receber no Bling, com baixa automática', actions: [{ label: 'Sincronizar agora', style: BTN1, go: () => { this.setState({ bling: [['agora', 'Eduarda Nogueira', '05/12', 'R$ 139,90', 'Conta a receber', 'ok']].concat(s.bling) }); this.notify('Sincronizado: 1 conta a receber criada no Bling.'); } }] };
+      blocks = [list('Conexão', '', [{ t: 'Bling · OAuth', s: 'conta Youcar Proteção · token renovado há 2 h', b: 'Conectado', bk: 'ok' }], 5),
+        toggles('Configuração', '', [['Enviar boletos ao Bling', 'cada título vira uma conta a receber', s.bcfg[0], () => this.setState({ bcfg: [!s.bcfg[0], s.bcfg[1]] })], ['Dar baixa quando o associado pagar', 'valor pago e tarifa do RumoPay (Pix, boleto, cartão) separados', s.bcfg[1], () => this.setState({ bcfg: [s.bcfg[0], !s.bcfg[1]] })]], 7),
+        table('Registro de envios', '', ['Quando', 'Associado', 'Vencimento', 'Valor', 'Ação', 'Resultado'], s.bling.map((r) => ({ cells: [r[0], r[1], r[2], r[3], r[4], { t: r[5] === 'ok' ? 'OK' : 'Erro', b: r[5] === 'ok' ? 'ok' : 'err' }] })), 12, '1fr 1.6fr 1fr 1fr 1.4fr .8fr')];
+    }
+    if (view === 'assistme') {
+      page = { title: 'Assistência 24h · Assistme', sub: 'Contratos ativos enviados à Assistme com o grupo certo de quilometragem', actions: [{ label: 'Exportar (.xlsx)', style: BTN2, go: () => this.notify('Planilha da Assistme exportada.') }, { label: 'Sincronizar agora', style: BTN1, go: () => this.notify('4.790 contratos conferidos · 6 novos enviados.') }] };
+      blocks = [toggles('Configuração', 'ambiente de produção', [['Enviar contratos à Assistme', 'novos benefícios ativos entram sozinhos', s.acfg[0], () => this.setState({ acfg: [!s.acfg[0], s.acfg[1]] })], ['Usar homologação (sandbox)', 'a chave de cada ambiente é diferente', s.acfg[1], () => this.setState({ acfg: [s.acfg[0], !s.acfg[1]] })]], 5),
+        table('Assistência · agrupamento', 'quilometragem do produto', ['Km do produto', 'Veículos ativos', 'Agrupa em (km)'], [['200 km', '1.912', '200'], ['400 km', '2.388', '400'], ['1.000 km', '512', '1000']].map((c) => ({ cells: c })), 7),
+        list('Retidos e com erro', '', [{ t: 'Diego Fernandes · PQR4A09', s: 'moto sem câmbio informado no modelo', b: 'Retido', bk: 'warn', btn: 'Tentar de novo', go: () => this.notify('Contrato reenviado com câmbio manual.') }], 12)];
+    }
+    if (view === 'audit') {
+      const alvo = s.form.alvo || 'Todos', rows = AUDIT0.filter((r) => alvo === 'Todos' || r[2].startsWith(alvo));
+      page = { title: 'Auditoria', sub: 'Quem mudou o quê, quando — cada edição com usuário e horário', tabs: ['Todos', 'Associado', 'Evento', 'Comissão', 'Régua'].map((x) => ({ label: x, go: () => this.setState({ form: { ...s.form, alvo: x } }), style: 'border: none; background: transparent; padding: 10px 14px; font-family: Sora; font-weight: 600; font-size: 13.5px; margin-bottom: -1px; border-bottom: 2px solid ' + (alvo === x ? '#1B58B9; color: #1B58B9' : 'transparent; color: #5B6475') })) };
+      blocks = [table('', '', ['Quando', 'Usuário', 'Alvo', 'Alteração'], rows.map((c) => ({ cells: c })), 12, '.9fr 1fr 2fr 2fr')];
+    }
+    if (view === 'users') {
+      page = { title: 'Usuários', sub: 'Usuários nomeados com papéis · senha única só para leitura', actions: [{ label: '+ Novo usuário', style: BTN1, go: () => this.setState({ modal: { kind: 'user', title: 'Novo usuário', okLabel: 'Salvar usuário', fields: [['login', 'Nome / login', 'ex.: joana'], ['papel', 'Papel', '', ['Leitura', 'Consultor', 'Financeiro', 'Admin']]] }, form: { papel: 'Consultor' } }) }] };
+      blocks = [table('', '', ['Usuário', 'Papel', 'Criado em'], s.users.map((u) => ({ cells: [u[0], { t: u[1], b: u[1] === 'Admin' ? 'info' : 'muted' }, u[2]] })), 12, '2fr 1fr 1fr')];
+    }
+    const menuItems = { fin: [['↗', 'Fluxo de caixa', 'Entradas, tarifas e inadimplência', 'fluxo'], ['%', 'Comissões', 'Ranking, níveis e extratos', 'comissoes'], ['⏱', 'Régua de cobrança', 'Lembretes e cobranças pelo WhatsApp', 'regua']], adm: [['✓', 'Auditoria', 'Histórico de alterações', 'audit'], ['👤', 'Usuários', 'Acessos e papéis', 'users'], ['⇄', 'Integração Bling', 'Contas a receber e baixas', 'bling'], ['24h', 'Assistme', 'Assistência 24h', 'assistme'], ['⚙', 'Fila do SIPROV', 'Escritas e erros', 'fila']] };
+    const navBtn = (on) => 'border: none; font-family: Sora; font-weight: ' + (on ? 600 : 500) + '; font-size: 14px; padding: 8px 14px; border-radius: 9px; ' + (on ? 'color: #1B58B9; background: #EAF1FC' : 'color: #39414F; background: transparent');
+    const finOn = ['fluxo', 'comissoes', 'regua'].includes(view), admOn = ['audit', 'users', 'bling', 'assistme', 'fila'].includes(view);
+    const modal = s.modal;
+    const norm = (b) => ({ hasHead: false, isKpi: false, isTable: false, isBars: false, isDonut: false, isList: false, isToggles: false, isTimeline: false, isNotes: false, isPhone: false, isProfile: false, isFields: false, ...b });
+    return {
+      isLogin: view === 'login' && !s.logged, isApp: !(view === 'login' && !s.logged), doLogin: () => this.setState({ logged: true, view: 'dash', sub: null }),
+      goDash: go('dash'), closeMenus: () => { if (s.menu) this.setState({ menu: null }); },
+      nav: [{ label: 'Dashboard', go: go('dash'), style: navBtn(view === 'dash'), open: false, items: [] }, { label: 'Associados', go: go('assocs'), style: navBtn(view === 'assocs' || view === 'assoc'), open: false, items: [] }, { label: 'Eventos', go: go('eventos'), style: navBtn(view === 'eventos' || view === 'evento'), open: false, items: [] },
+        { label: 'Financeiro ▾', go: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ menu: s.menu === 'fin' ? null : 'fin' }); }, style: navBtn(finOn), open: s.menu === 'fin', items: menuItems.fin.map(([ic, t, sx, v]) => ({ ic, t, s: sx, go: go(v) })) },
+        { label: 'Administração ▾', go: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ menu: s.menu === 'adm' ? null : 'adm' }); }, style: navBtn(admOn), open: s.menu === 'adm', items: menuItems.adm.map(([ic, t, sx, v]) => ({ ic, t, s: sx, go: go(v) })) }],
+      page: { hasCrumb: false, crumb: '', back: () => {}, hasSearch: false, ph: '', actions: [], ...page, hasTabs: !!(page.tabs && page.tabs.length) },
+      blocks: blocks.map(norm), q: s.q, setQ: (e) => this.setState({ q: e.target.value }),
+      hasModal: !!modal, closeModal: () => this.setState({ modal: null }),
+      modal: modal ? { title: modal.title, okLabel: modal.okLabel, hasDoc: !!modal.doc, doc: modal.doc || '', fields: (modal.fields || []).map(([k, label, ph, opts]) => ({ label, ph, isSelect: !!opts, isInput: !opts, options: opts || [], value: F[k] || '', set: (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value } }) })),
+        ok: () => { const f = this.state.form; if (modal.kind === 'termo') { this.setState({ modal: null }); this.notify('Termo emitido em PDF e anexado aos documentos.'); } else if (modal.kind === 'user') { if (!f.login) return this.notify('Informe o login.'); this.setState({ modal: null, users: s.users.concat([[f.login, f.papel || 'Consultor', '12/2026']]) }); this.notify('Usuário ' + f.login + ' criado.'); } else if (modal.kind === 'regra') { this.setState({ modal: null }); this.notify('Regra "' + (f.nome || f.dia) + '" criada para ' + f.dia + ' às ' + f.hora + '.'); } else if (modal.kind === 'assoc') { this.setState({ modal: null }); this.notify((f.nome || 'Associado') + ' cadastrado · aguardando vistoria.'); } } } : { title: '', okLabel: '', hasDoc: false, doc: '', fields: [], ok: () => {} },
+      hasToast: !!s.toast, toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

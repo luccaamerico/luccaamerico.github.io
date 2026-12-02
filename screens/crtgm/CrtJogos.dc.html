@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crSweep{0%{transform:translateX(-120%)}100%{transform:translateX(240%)}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;font-family:'Barlow',sans-serif">
+
+    <!-- LEFT ICON RAIL -->
+    <div style="width:84px;flex:0 0 84px;background:linear-gradient(180deg,#0c1220,#080c14);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:3">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:50px;width:auto;margin-bottom:12px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <a href="#crt-dashboard" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">INÍCIO</span>
+      </div></a>
+      <a href="#crt-elenco" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 14.4a5.5 5.5 0 0 1 3.5 5.1"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">ELENCO</span>
+      </div></a>
+      <a href="#crt-mercado" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer;position:relative" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">TROCAS</span>
+      </div></a>
+      <a href="#crt-jogos" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;background:rgba(245,132,38,.14);border-left:3px solid #F58426">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:700;color:#F58426;letter-spacing:.06em">JOGOS</span>
+      </div></a>
+      <a href="#crt-liga" data-railnav style="text-decoration:none;display:contents"><div style="width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0Z"/><path d="M6 5H3.5v2a3 3 0 0 0 3 3M18 5h2.5v2a3 3 0 0 1-3 3"/><path d="M9 15h6M10 20h4M12 15v5"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">LIGA</span>
+      </div></a>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 0;width:60px;border-radius:13px;cursor:pointer" style-hover="background:rgba(255,255,255,.05)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+        <span class="cr-cond" style="font-size:10px;font-weight:600;color:#7e8da0;letter-spacing:.06em">AJUSTES</span>
+      </div>
+      <a href="#crt-conta" data-usernav style="text-decoration:none;display:contents"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:6px">JV</div></a>
+    </div>
+
+    <!-- MAIN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative">
+
+      <!-- TOP BAR -->
+      <div style="position:relative;height:92px;flex:0 0 92px;display:flex;align-items:center;gap:20px;padding:0 22px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:6;overflow:visible">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+        <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonLabel }}</span>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+          <sc-if value="{{ hasOnline }}"><div style="display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(4,7,12,.62);border:1px solid rgba(34,197,94,.32)"><span style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9fb0c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg><span class="cr-cond" style="font-weight:700;font-size:11px;color:#c9d3e2;letter-spacing:.04em">{{ onlineLabel }}</span></div></sc-if>
+          <div data-crt-native-hud="1" style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:flex-end;background:rgba(4,7,12,.62);border:1px solid rgba(34,197,94,.4);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)">
+            <div style="display:flex;align-items:center;gap:11px;padding:6px 14px 6px 6px">
+              <div style="position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(#22c55e 0 {{ hudPct }}%,rgba(255,255,255,.12) {{ hudPct }}% 100%);display:flex;align-items:center;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#0a1830;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:12px;color:#eafff1">{{ hudClock }}</span></div></div>
+              <div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#22c55e;font-weight:700;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span>{{ hudTurnLabel }}</span><span style="font-size:11.5px;color:#e6ebf3;font-weight:600">{{ hudSub }}</span></div>
+            </div>
+            <sc-if value="{{ isCommissioner }}">
+            <div style="display:flex;align-items:center;gap:8px;padding:5px 12px;width:100%;background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(245,197,66,.04));border-top:1px solid rgba(245,197,66,.22)">
+              <span class="cr-cond" style="font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#F5C542;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F5C542"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.4 5.7 21 7 13.8 2 9l7.1-.7z"/></svg>Comissário</span>
+              <span onClick="{{ hudTogglePace }}" class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">{{ hudPaceLabel }} ▾</span>
+              <sc-if value="{{ hudIsTimed }}"><span onClick="{{ hudCycleDur }}" class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;cursor:pointer">{{ hudDurLabel }} ▾</span></sc-if>
+              <span onClick="{{ hudAdvance }}" class="cr-cond" style="font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:3px 10px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:4px"><svg width="8" height="8" viewBox="0 0 24 24" fill="#0a0f1a"><path d="M6 4l14 8-14 8z"/></svg>Avançar</span>
+            </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN HEADER -->
+      <div style="position:relative;z-index:1;flex:0 0 62px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,rgba(29,111,184,.16),rgba(29,111,184,.02));border-bottom:1px solid rgba(255,255,255,.06)">
+        <sc-if value="{{ teamHasLogo }}"><img src="{{ teamLogo }}" alt="{{ teamTri }}" style="width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ teamNoLogo }}"><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#1D6FB8,#0d4a80);display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:17px;color:#F58426">{{ teamTri }}</span></div></sc-if>
+        <div style="display:flex;flex-direction:column;line-height:1.05">
+          <span class="cr-cond" style="font-weight:900;font-size:21px;color:#fff;text-transform:uppercase;letter-spacing:.02em">{{ teamName }}</span>
+          <span style="font-size:11.5px;color:#8fa0ba">{{ teamSub }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:12px">
+          <span class="cr-cond" style="font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:7px 15px;border-radius:8px;cursor:pointer">Meu time</span>
+          <span class="cr-cond" style="font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#9aa7bd;padding:7px 13px;border-radius:8px;cursor:pointer" style-hover="color:#fff;background:rgba(255,255,255,.05)">Rodada da liga</span>
+          <span class="cr-cond" style="font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#9aa7bd;padding:7px 13px;border-radius:8px;cursor:pointer" style-hover="color:#fff;background:rgba(255,255,255,.05)">Resultados</span>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+          <span style="font-size:11px;color:#7e8da0;letter-spacing:.06em;text-transform:uppercase">{{ monLabel }}</span>
+          <div style="display:flex;gap:4px"><span style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#9aa7bd;cursor:pointer">‹</span><span style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#9aa7bd;cursor:pointer">›</span></div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div style="flex:1;display:grid;grid-template-columns:1fr 360px;gap:0;overflow:hidden">
+
+        <!-- CALENDAR -->
+        <div style="display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(255,255,255,.06);padding:16px 20px">
+          <!-- weekday header -->
+          <div style="flex:0 0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px">
+            <sc-for list="{{ weekdays }}" as="w">
+              <span class="cr-cond" style="text-align:center;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da0">{{ w }}</span>
+            </sc-for>
+          </div>
+          <!-- days grid -->
+          <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:8px;min-height:0">
+            <sc-for list="{{ days }}" as="d">
+              <div onClick="{{ d.action }}" style="position:relative;border-radius:11px;overflow:hidden;padding:7px 8px;background:{{ d.bg }};border:{{ d.border }};cursor:{{ d.cursor }};display:flex;flex-direction:column;gap:4px">
+                <span class="cr-cond" style="font-weight:800;font-size:12px;color:{{ d.dateColor }}">{{ d.date }}</span>
+                <sc-if value="{{ d.hasGame }}">
+                  <div style="display:flex;flex-direction:column;gap:3px;margin-top:auto">
+                    <div style="display:flex;align-items:center;gap:5px">
+                      <sc-if value="{{ d.oppHasLogo }}"><img src="{{ d.oppLogoUrl }}" alt="{{ d.oppTri }}" style="width:16px;height:16px;object-fit:contain;flex:0 0 16px"></sc-if><sc-if value="{{ d.oppNoLogo }}"><span style="width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,{{ d.oppC1 }},{{ d.oppC2 }});display:flex;align-items:center;justify-content:center;flex:0 0 16px"><span class="cr-cond" style="font-weight:800;font-size:8px;color:{{ d.oppLogo }}">{{ d.oppTri }}</span></span></sc-if>
+                      <span class="cr-cond" style="font-weight:700;font-size:11px;color:#c9d3e2">{{ d.homeAway }}</span>
+                    </div>
+                    <span class="cr-cond" style="font-weight:800;font-size:11px;color:{{ d.resultColor }};letter-spacing:.02em">{{ d.result }}</span>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- SIDE: next game + upcoming -->
+        <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);overflow:hidden">
+          <!-- NEXT GAME hero -->
+          <div style="position:relative;flex:0 0 auto;padding:16px 18px;overflow:hidden;background:linear-gradient(120deg,#1a1206,#0f1526);border-bottom:1px solid rgba(255,255,255,.06)">
+            <div style="position:absolute;inset:0;background:radial-gradient(300px 160px at 100% 0%,rgba(245,132,38,.18),transparent)"></div>
+            <div style="position:relative;display:flex;flex-direction:column;gap:11px">
+              <span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F5C542;display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:crPulse 1.4s infinite"></span>Próximo jogo · {{ turnLabel }}</span>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="display:flex;align-items:center;gap:9px;flex:1"><sc-if value="{{ myHasLogo }}"><img src="{{ myLogo }}" alt="{{ myTri }}" style="width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ myNoLogo }}"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1D6FB8,#0d4a80);display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:14px;color:#F58426">{{ myTri }}</span></div></sc-if><div style="line-height:1"><div class="cr-cond" style="font-weight:900;font-size:16px;color:#fff">{{ myName }}</div><div style="font-size:10px;color:#7e8da0">{{ myRec }}</div></div></div>
+                <span class="cr-cond" style="font-weight:900;font-size:15px;color:#4a5870">VS</span>
+                <div style="display:flex;align-items:center;gap:9px;flex:1;flex-direction:row-reverse;text-align:right"><sc-if value="{{ oppHasLogo }}"><img src="{{ oppLogo }}" alt="{{ oppTri }}" style="width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ oppNoLogoFlag }}"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,{{ oppC1 }},{{ oppC2 }});display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff">{{ oppTri }}</span></div></sc-if><div style="line-height:1"><div class="cr-cond" style="font-weight:900;font-size:16px;color:#fff">{{ oppName }}</div><div style="font-size:10px;color:#7e8da0">{{ oppRec }}</div></div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#8fa0ba"><span>{{ nextVenue }}</span><span style="margin-left:auto">{{ nextDayLabel }}</span></div>
+              <div class="cr-cond" style="text-align:center;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:11px;border-radius:10px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">Preparar Gameplan</div>
+            </div>
+          </div>
+          <!-- upcoming list -->
+          <div style="flex:0 0 auto;padding:12px 16px 6px"><span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff;text-transform:uppercase;letter-spacing:.04em">Próximas partidas</span></div>
+          <div style="flex:1;overflow-y:auto;padding:2px 12px 12px;display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{ upcoming }}" as="u">
+              <div style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;background:{{ u.bg }};border:{{ u.border }}">
+                <div style="display:flex;flex-direction:column;align-items:center;line-height:1;width:34px;flex:0 0 34px"><span class="cr-cond" style="font-weight:800;font-size:15px;color:{{ u.dayColor }}">{{ u.day }}</span><span style="font-size:9px;color:#7e8da0;text-transform:uppercase">{{ u.mon }}</span></div>
+                <sc-if value="{{ u.hasLogo }}"><img src="{{ u.logoUrl }}" alt="{{ u.tri }}" style="width:30px;height:30px;object-fit:contain;flex:0 0 30px;filter:drop-shadow(0 0 .8px rgba(255,255,255,.9)) drop-shadow(0 0 .8px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ u.noLogo }}"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,{{ u.c1 }},{{ u.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:800;font-size:11px;color:{{ u.logo }}">{{ u.tri }}</span></div></sc-if>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:700;font-size:14px;color:#e6ebf3">{{ u.matchup }}</span><span style="font-size:10.5px;color:#8fa0ba">{{ u.venue }}</span></div>
+                <sc-if value="{{ u.key }}"><span class="cr-cond" style="font-weight:800;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#F5C542;padding:2px 7px;border-radius:5px">Chave</span></sc-if>
+                <span style="font-size:11px;color:#7e8da0;flex:0 0 auto">{{ u.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"teamName": "Boston Celtics", "teamTri": "BOS", "teamLogo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "myRec": "8-6", "recent": [{"tri": "CHI", "name": "Bulls", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "c1": "#334155", "c2": "#1f2937", "homeAway": "vs", "result": "V 105-93", "win": true}, {"tri": "DEN", "name": "Nuggets", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "c1": "#334155", "c2": "#1f2937", "homeAway": "@", "result": "D 97-116", "win": false}, {"tri": "WAS", "name": "Wizards", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "c1": "#334155", "c2": "#1f2937", "homeAway": "vs", "result": "V 113-75", "win": true}, {"tri": "ORL", "name": "Magic", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "c1": "#334155", "c2": "#1f2937", "homeAway": "@", "result": "V 110-101", "win": true}, {"tri": "CHA", "name": "Hornets", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "c1": "#334155", "c2": "#1f2937", "homeAway": "@", "result": "D 97-121", "win": false}, {"tri": "HOU", "name": "Rockets", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "c1": "#334155", "c2": "#1f2937", "homeAway": "@", "result": "D 98-106", "win": false}], "upcoming": [{"tri": "LAL", "name": "Lakers", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Lakers", "venue": "Fora", "oppRec": "11-3", "key": true}, {"tri": "MIL", "name": "Bucks", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Bucks", "venue": "Fora", "oppRec": "5-10", "key": false}, {"tri": "DET", "name": "Pistons", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "c1": "#334155", "c2": "#1f2937", "home": true, "matchup": "vs Pistons", "venue": "Casa", "oppRec": "6-8", "key": false}, {"tri": "LAC", "name": "Clippers", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Clippers", "venue": "Fora", "oppRec": "8-5", "key": false}, {"tri": "TOR", "name": "Raptors", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Raptors", "venue": "Fora", "oppRec": "7-7", "key": false}, {"tri": "MIA", "name": "Heat", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "c1": "#334155", "c2": "#1f2937", "home": true, "matchup": "vs Heat", "venue": "Casa", "oppRec": "9-5", "key": false}, {"tri": "WAS", "name": "Wizards", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "c1": "#334155", "c2": "#1f2937", "home": true, "matchup": "vs Wizards", "venue": "Casa", "oppRec": "5-9", "key": false}, {"tri": "CHA", "name": "Hornets", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Hornets", "venue": "Fora", "oppRec": "7-8", "key": false}, {"tri": "MIA", "name": "Heat", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Heat", "venue": "Fora", "oppRec": "9-5", "key": false}, {"tri": "POR", "name": "Trail Blazers", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "c1": "#334155", "c2": "#1f2937", "home": false, "matchup": "@ Trail Blazers", "venue": "Fora", "oppRec": "10-4", "key": false}, {"tri": "TOR", "name": "Raptors", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "c1": "#334155", "c2": "#1f2937", "home": true, "matchup": "vs Raptors", "venue": "Casa", "oppRec": "7-7", "key": false}, {"tri": "BKN", "name": "Nets", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "c1": "#334155", "c2": "#1f2937", "home": true, "matchup": "vs Nets", "venue": "Casa", "oppRec": "7-7", "key": false}]};
+
+class Component extends DCLogic {
+  state = { sel: 8 };
+
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._u = () => this.forceUpdate();
+    window.addEventListener('crt:data', this._u);
+    window.addEventListener('crt:turn', this._u);
+    window.addEventListener('crt:role', this._u);
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined' || !this._u) return;
+    window.removeEventListener('crt:data', this._u);
+    window.removeEventListener('crt:turn', this._u);
+    window.removeEventListener('crt:role', this._u);
+  }
+
+  // HUD ao vivo (turno atual + GMs conectados) a partir de window.__CRT_TURN — client-side.
+  _live() {
+    const lt = (typeof window !== 'undefined' && window.__CRT_TURN) || null;
+    const n = lt && typeof lt.clients === 'number' ? lt.clients : 0;
+    return {
+      turnLabel: 'Turno ' + (lt && lt.turn != null ? lt.turn : '—'),
+      onlineLabel: n + (n === 1 ? ' GM online' : ' GMs online'),
+      hasOnline: n > 0,
+    };
+  }
+
+  // HUD nativo de turno (relógio + comandos do Comissário), igual ao de Trocas/Elenco —
+  // substitui o injetor do casco (renderCommishHud), que estourava/cortava no topo (Item 6).
+  _hud() {
+    const lt = (typeof window !== 'undefined' && window.__CRT_TURN) || null;
+    const lr = (typeof window !== 'undefined' && window.__CRT_ROLE) || null;
+    const fmt = (x) => { x = Math.max(0, Math.round(x)); const m = Math.floor(x / 60), r = x % 60; return m + ':' + (r < 10 ? '0' : '') + r; };
+    const DURS = [30, 60, 90, 120]; const LBL = { 30: '30s', 60: '60s', 90: '90s', 120: '2min' };
+    const isComm = !!(lr && lr.commissioner);
+    const setPace = (p) => { if (window.crtSetPace) window.crtSetPace(p); };
+    const advance = () => { if (window.crtAdvance) window.crtAdvance(); };
+    const ST = { open: 'Aberto', simulating: 'Simulando', watching: 'Assistindo', locked: 'Trancado', done: '—' };
+    if (!lt) {
+      return {
+        hudClock: '—', hudPct: 0, hudTurnLabel: 'Turno —', hudSub: 'Aguardando turno',
+        isCommissioner: isComm, hudIsTimed: true, hudPaceLabel: '⏱ Cronometrado', hudDurLabel: '30s',
+        hudTogglePace: () => setPace('free'), hudCycleDur: () => { if (window.crtSetDuration) window.crtSetDuration(60); }, hudAdvance: advance,
+      };
+    }
+    const open = lt.status === 'open', free = lt.pace === 'free';
+    let secs = 0, pct = 0;
+    if (open && lt.deadline && !free) { secs = Math.max(0, (lt.deadline - Date.now()) / 1000); const total = (lt.turnMs || 30000) / 1000; pct = Math.max(0, Math.min(100, secs / total * 100)); }
+    else if (free && open) pct = 100;
+    const durSecs = Math.round((lt.turnMs || 30000) / 1000);
+    const nextDur = DURS[(DURS.indexOf(durSecs) + 1) % DURS.length] || 30;
+    return {
+      hudClock: (open && !free && lt.deadline) ? fmt(secs) : (free ? '∞' : '—'),
+      hudPct: Math.round(pct),
+      hudTurnLabel: 'Turno ' + (lt.turn != null ? lt.turn : '—') + ' · ' + (ST[lt.status] || lt.status),
+      hudSub: open ? (free ? 'Aguardando o Comissário' : 'Faça suas jogadas') : (lt.status === 'simulating' ? 'Simulando a rodada…' : lt.status === 'watching' ? 'Assistindo aos jogos…' : 'Intervalo'),
+      isCommissioner: isComm, hudIsTimed: !free,
+      hudPaceLabel: free ? '∞ Livre' : '⏱ Cronometrado',
+      hudDurLabel: LBL[durSecs] || (durSecs + 's'),
+      hudTogglePace: () => setPace(free ? 'timed' : 'free'),
+      hudCycleDur: () => { if (window.crtSetDuration) window.crtSetDuration(nextDur); },
+      hudAdvance: advance,
+    };
+  }
+
+  realVals(CRT) {
+    const sel = this.state.sel;
+    const monPT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const now = new Date(); const monLabel = monPT[now.getMonth()];
+    // Coloca os jogos reais (recentes + próximos) numa grade mensal (datas sintéticas —
+    // o motor usa "dias de jogo", sem calendário).
+    const all = [
+      ...CRT.recent.map(r => ({ ...r, past: true })),
+      ...CRT.upcoming.map(u => ({ ...u, past: false })),
+    ];
+    const nextIdx = CRT.recent.length;
+    const byDay = {}; const start = 2, step = 1.6;
+    all.forEach((g, i) => { byDay[start + Math.round(i * step)] = { ...g, isNext: i === nextIdx }; });
+    const nextDay = start + Math.round(nextIdx * step);
+
+    const lead = 1, total = 30, cells = [];
+    for (let i = 0; i < lead; i++) cells.push(null);
+    for (let d = 1; d <= total; d++) cells.push(d);
+    while (cells.length % 7 !== 0) cells.push(null);
+    const days = cells.map(d => {
+      if (d === null) return { date: '', hasGame: false, bg: 'transparent', border: '1px solid transparent', cursor: 'default', dateColor: '#3a4658', action: () => {} };
+      const g = byDay[d];
+      const isSel = d === sel || (sel === 8 && g && g.isNext);
+      const resultColor = !g ? '#7e8da0' : g.past ? (g.win ? '#22c55e' : '#f87171') : (g.isNext ? '#F5C542' : '#c9d3e2');
+      return {
+        date: d, hasGame: !!g,
+        oppTri: g ? g.tri : '', oppC1: g ? g.c1 : '', oppC2: g ? g.c2 : '', oppLogo: '#fff',
+        oppLogoUrl: g ? g.logoUrl : '', oppHasLogo: !!(g && g.logoUrl), oppNoLogo: !(g && g.logoUrl),
+        homeAway: g ? (g.past ? g.homeAway : (g.home ? 'vs' : '@')) : '',
+        result: g ? (g.past ? g.result : (g.isNext ? 'Próximo' : 'Agendado')) : '', resultColor,
+        bg: isSel ? 'linear-gradient(160deg,rgba(245,132,38,.16),rgba(245,132,38,.03))' : (g ? 'linear-gradient(180deg,#111a2b,#0c1320)' : 'rgba(255,255,255,.015)'),
+        border: isSel ? '1.5px solid rgba(245,132,38,.6)' : (g ? '1px solid rgba(255,255,255,.07)' : '1px solid rgba(255,255,255,.03)'),
+        cursor: g ? 'pointer' : 'default',
+        dateColor: isSel ? '#F58426' : (g ? '#e6ebf3' : '#5a6a82'),
+        action: () => { if (g) this.setState({ sel: d }); },
+      };
+    });
+
+    const next = CRT.upcoming[0] || {};
+    const upcoming = CRT.upcoming.map((u, i) => ({
+      day: String(start + Math.round((nextIdx + i) * step)), mon: monLabel,
+      tri: u.tri, c1: u.c1, c2: u.c2, logo: '#fff', logoUrl: u.logoUrl, hasLogo: !!u.logoUrl, noLogo: !u.logoUrl,
+      matchup: u.matchup, venue: u.venue, time: '', key: !!u.key,
+      dayColor: i === 0 ? '#F58426' : '#c9d3e2',
+      bg: i === 0 ? 'rgba(245,132,38,.08)' : 'rgba(255,255,255,.02)',
+      border: i === 0 ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.05)',
+    }));
+
+    return {
+      ...this._live(),
+      ...this._hud(),
+      seasonLabel: CRT.seasonLabel || (CRT.season ? ((CRT.season - 1) + '-' + String(CRT.season).slice(2)) : ''),
+      weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+      days, upcoming,
+      teamName: 'Calendário · ' + (CRT.teamName || 'Time'),
+      teamTri: CRT.teamTri || '', teamLogo: CRT.teamLogo || '', teamHasLogo: !!CRT.teamLogo, teamNoLogo: !CRT.teamLogo,
+      teamSub: monLabel + ' · ' + (CRT.myRec || '0-0') + ' na temporada · próxima: ' + (next.matchup || ''),
+      monLabel,
+      myTri: CRT.teamTri || '', myName: (CRT.teamName || '').split(' ').slice(-1)[0].toUpperCase(),
+      myLogo: CRT.teamLogo || '', myHasLogo: !!CRT.teamLogo, myNoLogo: !CRT.teamLogo, myRec: CRT.myRec || '0-0',
+      oppTri: next.tri || '', oppName: (next.name || '').toUpperCase(), oppLogo: next.logoUrl || '', oppHasLogo: !!next.logoUrl, oppNoLogoFlag: !next.logoUrl,
+      oppC1: next.c1 || '#334155', oppC2: next.c2 || '#1f2937', oppRec: next.oppRec || '',
+      nextVenue: (next.venue || '') + (next.venue === 'Casa' ? ' · Ginásio do time' : ''),
+      nextDayLabel: monLabel + ' ' + nextDay,
+    };
+  }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    if (CRT.recent && CRT.upcoming) return this.realVals(CRT);
+    const OPP = {
+      CLE: { c1: '#860038', c2: '#40001b', logo: '#FDBB30' },
+      UTA: { c1: '#002B5C', c2: '#00132b', logo: '#F9A01B' },
+      MIL: { c1: '#00471B', c2: '#00250e', logo: '#EEE1C6' },
+      BOS: { c1: '#007A33', c2: '#00340f', logo: '#fff' },
+      MIA: { c1: '#98002E', c2: '#4d0017', logo: '#F9A01B' },
+      TOR: { c1: '#753BBD', c2: '#3b1d70', logo: '#fff' },
+      ATL: { c1: '#E03A3E', c2: '#7a1013', logo: '#C1D32F' },
+      ORL: { c1: '#0077C0', c2: '#003a5e', logo: '#C4CED4' },
+      CHI: { c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+    };
+    // games keyed by date (November)
+    const games = {
+      2:  { tri: 'CLE', ha: 'vs', res: 'V 118-104', win: true },
+      4:  { tri: 'CLE', ha: '@', res: 'D 99-106', win: false },
+      7:  { tri: 'UTA', ha: 'vs', res: 'V 121-110', win: true },
+      8:  { tri: 'MIL', ha: 'vs', res: '19:30', win: null, key: true },
+      10: { tri: 'BOS', ha: '@', res: '18:00', win: null },
+      13: { tri: 'MIA', ha: 'vs', res: '19:00', win: null },
+      15: { tri: 'ATL', ha: '@', res: '20:30', win: null },
+      18: { tri: 'ORL', ha: 'vs', res: '19:30', win: null },
+      21: { tri: 'TOR', ha: '@', res: '19:00', win: null },
+      24: { tri: 'CHI', ha: 'vs', res: '20:00', win: null },
+      28: { tri: 'BOS', ha: 'vs', res: '19:30', win: null, key: true },
+    };
+    const sel = this.state.sel;
+
+    // Nov 2025: Nov 1 = Saturday → leading blanks Sun..Fri = 6
+    const lead = 6, total = 30;
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push(null);
+    for (let d = 1; d <= total; d++) cells.push(d);
+    while (cells.length % 7 !== 0) cells.push(null);
+
+    const days = cells.map(d => {
+      if (d === null) return { date: '', hasGame: false, bg: 'transparent', border: '1px solid transparent', cursor: 'default', dateColor: '#3a4658', action: () => {} };
+      const g = games[d];
+      const isSel = d === sel;
+      const o = g ? (OPP[g.tri] || { c1: '#334155', c2: '#1f2937', logo: '#fff' }) : null;
+      const resultColor = !g ? '#7e8da0' : g.win === true ? '#22c55e' : g.win === false ? '#f87171' : (g.key ? '#F5C542' : '#c9d3e2');
+      return {
+        date: d, hasGame: !!g,
+        oppTri: g ? g.tri : '', oppC1: o ? o.c1 : '', oppC2: o ? o.c2 : '', oppLogo: o ? o.logo : '',
+        homeAway: g ? g.ha : '', result: g ? g.res : '', resultColor,
+        bg: isSel ? 'linear-gradient(160deg,rgba(245,132,38,.16),rgba(245,132,38,.03))' : (g ? 'linear-gradient(180deg,#111a2b,#0c1320)' : 'rgba(255,255,255,.015)'),
+        border: isSel ? '1.5px solid rgba(245,132,38,.6)' : (g ? '1px solid rgba(255,255,255,.07)' : '1px solid rgba(255,255,255,.03)'),
+        cursor: g ? 'pointer' : 'default',
+        dateColor: isSel ? '#F58426' : (g ? '#e6ebf3' : '#5a6a82'),
+        action: () => { if (g) this.setState({ sel: d }); },
+      };
+    });
+
+    const upList = [
+      { day: '8', mon: 'Nov', tri: 'MIL', matchup: 'vs Bucks', venue: 'MSG · casa', time: '19:30', key: true },
+      { day: '10', mon: 'Nov', tri: 'BOS', matchup: '@ Celtics', venue: 'TD Garden', time: '18:00' },
+      { day: '13', mon: 'Nov', tri: 'MIA', matchup: 'vs Heat', venue: 'MSG · casa', time: '19:00' },
+      { day: '15', mon: 'Nov', tri: 'ATL', matchup: '@ Hawks', venue: 'State Farm', time: '20:30' },
+      { day: '18', mon: 'Nov', tri: 'ORL', matchup: 'vs Magic', venue: 'MSG · casa', time: '19:30' },
+      { day: '21', mon: 'Nov', tri: 'TOR', matchup: '@ Raptors', venue: 'Scotiabank', time: '19:00' },
+      { day: '24', mon: 'Nov', tri: 'CHI', matchup: 'vs Bulls', venue: 'MSG · casa', time: '20:00' },
+      { day: '28', mon: 'Nov', tri: 'BOS', matchup: 'vs Celtics', venue: 'MSG · casa', time: '19:30', key: true },
+    ].map((u, i) => {
+      const o = OPP[u.tri] || { c1: '#334155', c2: '#1f2937', logo: '#fff' };
+      return { ...u, c1: o.c1, c2: o.c2, logo: o.logo,
+        dayColor: i === 0 ? '#F58426' : '#c9d3e2',
+        bg: i === 0 ? 'rgba(245,132,38,.08)' : 'rgba(255,255,255,.02)',
+        border: i === 0 ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.05)' };
+    });
+
+    return {
+      ...this._live(),
+      ...this._hud(),
+      seasonLabel: CRT.seasonLabel || (CRT.season ? ((CRT.season - 1) + '-' + String(CRT.season).slice(2)) : ''),
+      weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+      days, upcoming: upList,
+    };
+  }
+}
+</script>
+</body>
+</html>

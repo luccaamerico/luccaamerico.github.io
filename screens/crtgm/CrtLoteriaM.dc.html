@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtm,.crtm *{box-sizing:border-box;margin:0;padding:0}
+  .crtm a{color:#F58426;text-decoration:none}
+  .crtm ::-webkit-scrollbar{width:0;height:0}
+  .mscroll{scrollbar-width:none}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crBallFloat{0%{transform:translate(0,0)}25%{transform:translate(5px,-8px)}50%{transform:translate(-4px,4px)}75%{transform:translate(3px,6px)}100%{transform:translate(0,0)}}
+  @keyframes crFlip{0%{transform:rotateY(90deg);opacity:0}100%{transform:rotateY(0);opacity:1}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+
+<div class="crtm" style="width:100%;max-width:560px;margin:0 auto;height:calc(100svh - var(--dock,0px));min-height:600px;overflow:hidden;background:#06090f;position:relative;font-family:'Barlow',sans-serif">
+
+    <!-- status bar -->
+    <div style="position:absolute;top:0;left:0;right:0;height:34px;z-index:30;display:none;align-items:center;justify-content:space-between;padding:0 24px;background:#0b0f18">
+      <span class="cr-cond" style="font-weight:700;font-size:13px;color:#e6ebf3;letter-spacing:.02em">9:41</span>
+      <div style="display:flex;align-items:center;gap:6px;color:#e6ebf3">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <div style="display:flex;align-items:center;gap:2px"><div style="width:22px;height:11px;border:1px solid #e6ebf3;border-radius:3px;padding:1.5px"><div style="width:70%;height:100%;background:#e6ebf3;border-radius:1px"></div></div><div style="width:1.5px;height:4px;background:#e6ebf3;border-radius:0 1px 1px 0"></div></div>
+      </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div style="position:absolute;top:34px;left:0;right:0;height:52px;z-index:25;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(11,15,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)">
+      <a href="#crt-dashboard" data-railnav style="display:flex;align-items:center;color:#9fb0c6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase">Loteria do Draft</span>
+      <span class="cr-cond" style="margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F5C542"><span style="width:6px;height:6px;border-radius:50%;background:#F5C542;animation:crPulse 1.4s infinite"></span>{{ phaseLabel }}</span>
+    </div>
+
+    <!-- MACHINE -->
+    <div style="position:absolute;top:86px;left:0;right:0;z-index:20;background:radial-gradient(360px 200px at 50% 0%,#14233d 0%,#0a0f18 78%);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 14px 14px">
+      <div style="position:relative;height:150px;border-radius:20px;border:2px solid rgba(255,255,255,.12);background:radial-gradient(220px 150px at 50% 40%,rgba(29,111,184,.2),rgba(10,15,24,.55));overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.55)">
+        <sc-for list="{{ balls }}" as="b">
+          <div style="position:absolute;left:{{ b.x }};top:{{ b.y }};width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff55,transparent 45%),linear-gradient(135deg,{{ b.c1 }},{{ b.c2 }});display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);animation:crBallFloat {{ b.dur }} ease-in-out infinite {{ b.delay }}"><span class="cr-cond" style="font-weight:900;font-size:11px;color:{{ b.logo }}">{{ b.tri }}</span></div>
+        </sc-for>
+        <sc-if value="{{ hasActive }}">
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;animation:crFlip .5s ease">
+            <div style="width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff66,transparent 46%),linear-gradient(135deg,{{ activeC1 }},{{ activeC2 }});display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.32);box-shadow:0 14px 36px -10px rgba(0,0,0,.75),0 0 30px -6px {{ activeRing }}"><span class="cr-cond" style="font-weight:900;font-size:24px;color:{{ activeLogo }}">{{ activeTri }}</span></div>
+            <div style="display:flex;align-items:baseline;gap:5px;background:rgba(4,7,12,.74);border:1px solid {{ activeRing }};padding:3px 12px;border-radius:10px"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Pick</span><span class="cr-cond" style="font-weight:900;font-size:22px;color:{{ activeNumColor }};line-height:1">{{ activePick }}</span></div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;gap:9px;margin-top:11px">
+        <span onClick="{{ draw }}" class="cr-cond" style="flex:1;text-align:center;font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:{{ drawBg }};padding:12px;border-radius:11px;cursor:{{ drawCursor }};box-shadow:0 10px 24px -12px rgba(245,132,38,.8)">{{ drawLabel }}</span>
+        <span onClick="{{ reset }}" style="width:52px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:11px;color:#c9d3e2;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+      </div>
+    </div>
+
+    <!-- SCROLL CONTENT -->
+    <div class="mscroll" style="position:absolute;top:328px;left:0;right:0;bottom:0;overflow-y:auto;padding:12px 12px 24px;display:block">
+      <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px"><span class="cr-cond" style="font-weight:900;font-size:14px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Ordem do Draft 2026</span><span style="margin-left:auto;font-size:10.5px;color:#8fa0ba">{{ revealCount }}/14</span></div>
+      <sc-for list="{{ board }}" as="p">
+        <div style="margin-bottom:5px;display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;background:{{ p.bg }};border:{{ p.border }};{{ p.anim }}">
+          <span class="cr-cond" style="width:30px;flex:0 0 30px;text-align:center;font-weight:900;font-size:20px;color:{{ p.pickColor }}">{{ p.pickLabel }}</span>
+          <sc-if value="{{ p.revealed }}">
+            <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 34px;border:1px solid rgba(255,255,255,.12)"><span class="cr-cond" style="font-weight:900;font-size:11px;color:{{ p.logo }}">{{ p.tri }}</span></div>
+            <div style="flex:1;min-width:0;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:15px;color:{{ p.nameColor }};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><div style="font-size:9.5px;color:#8fa0ba">{{ p.note }}</div></div>
+            <sc-if value="{{ p.jumped }}"><span class="cr-cond" style="font-weight:800;font-size:9px;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:3px 7px;border-radius:6px">▲{{ p.jumped }}</span></sc-if>
+          </sc-if>
+          <sc-if value="{{ p.hidden }}">
+            <div style="flex:1;display:flex;align-items:center;gap:9px"><div style="width:34px;height:34px;border-radius:9px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#141e33 5px,#141e33 10px);flex:0 0 34px;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:14px;color:rgba(255,255,255,.2)">?</span></div><span style="font-size:12px;color:#5a6a82">Aguardando…</span></div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <a href="#crt-draft" class="cr-cond" style="margin-top:10px;display:block;text-align:center;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:{{ nextColor }};background:{{ nextBg }};padding:14px;border-radius:12px">Ir para o Draft dos Rookies ▸</a>
+    </div>
+
+  </div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { revealed: 0, drawing: false, done: false };
+  componentDidMount() { if (typeof window !== 'undefined') { this._u = () => this.forceUpdate(); window.addEventListener('crt:data', this._u); } }
+  componentWillUnmount() { (this.timers || []).forEach(clearTimeout); if (typeof window !== 'undefined' && this._u) window.removeEventListener('crt:data', this._u); }
+  draw() {
+    if (this.state.drawing || this.state.done) return;
+    this.timers = this.timers || [];
+    this.setState({ drawing: true });
+    let acc = 700;
+    for (let i = 0; i < 14; i++) {
+      const gap = i < 10 ? 480 : i < 12 ? 820 : 1150;
+      acc += gap;
+      this.timers.push(setTimeout(() => { const rev = i + 1; this.setState({ revealed: rev, drawing: rev < 14, done: rev === 14 }); }, acc));
+    }
+  }
+  reset() { (this.timers || []).forEach(clearTimeout); this.setState({ revealed: 0, drawing: false, done: false }); }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    let T = {
+      WAS: { name: 'Wizards', c1: '#002B5C', c2: '#00132b', logo: '#E31837' }, UTA: { name: 'Jazz', c1: '#002B5C', c2: '#00132b', logo: '#F9A01B' },
+      CHA: { name: 'Hornets', c1: '#1D1160', c2: '#0c0730', logo: '#00788C' }, POR: { name: 'Blazers', c1: '#E03A3E', c2: '#7a1013', logo: '#fff' },
+      BKN: { name: 'Nets', c1: '#2b2b2b', c2: '#000', logo: '#fff' }, TOR: { name: 'Raptors', c1: '#753BBD', c2: '#3b1d70', logo: '#fff' },
+      SAS: { name: 'Spurs', c1: '#4A4A4A', c2: '#1f1f1f', logo: '#fff' }, HOU: { name: 'Rockets', c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+      CHI: { name: 'Bulls', c1: '#CE1141', c2: '#67081f', logo: '#fff' }, NY: { name: 'Knicks', c1: '#1D6FB8', c2: '#0d2a52', logo: '#F58426', mine: true },
+      ATL: { name: 'Hawks', c1: '#E03A3E', c2: '#7a1013', logo: '#C1D32F' }, SAC: { name: 'Kings', c1: '#5A2D81', c2: '#2c1540', logo: '#fff' },
+      MEM: { name: 'Grizzlies', c1: '#5D76A9', c2: '#2c3a55', logo: '#12173F' }, PHX: { name: 'Suns', c1: '#1D1160', c2: '#0c0730', logo: '#E56020' },
+    };
+    let seeds = ['WAS', 'UTA', 'CHA', 'POR', 'BKN', 'TOR', 'SAS', 'HOU', 'CHI', 'SAC', 'ATL', 'MEM', 'PHX', 'NY'];
+    const ballPos = [['14%', '18%'], ['46%', '12%'], ['74%', '22%'], ['24%', '42%'], ['58%', '38%'], ['84%', '48%'], ['40%', '58%'], ['12%', '62%'], ['70%', '64%'], ['30%', '78%'], ['54%', '80%'], ['82%', '74%'], ['18%', '30%'], ['62%', '58%']];
+    const balls = seeds.slice(0, ballPos.length).map((tri, i) => { const t = T[tri]; const p = ballPos[i]; return { tri, c1: t.c1, c2: t.c2, logo: t.logo, x: p[0], y: p[1], dur: (3 + (i % 4) * 0.6).toFixed(1) + 's', delay: (i * 0.15).toFixed(2) + 's' }; });
+
+    let result = [
+      ['NY', 'Saltou do 14º · sorte grande', 13], ['CHA', 'Manteve a posição', 0], ['WAS', 'Chance de 14% premiada', 0],
+      ['HOU', 'Subiu 4 posições', 4], ['UTA', 'Caiu 3 posições', 0], ['POR', 'Manteve a posição', 0],
+      ['BKN', 'Manteve a posição', 0], ['TOR', 'Manteve a posição', 0], ['SAS', 'Manteve a posição', 0],
+      ['CHI', 'Manteve a posição', 0], ['SAC', 'Manteve a posição', 0], ['ATL', 'Manteve a posição', 0],
+      ['MEM', 'Manteve a posição', 0], ['PHX', 'Manteve a posição', 0],
+    ];
+    if (CRT.odds && CRT.odds.length) {
+      T = {}; seeds = []; result = [];
+      CRT.odds.forEach(function (o) { T[o.tri] = { name: o.name, c1: o.c1, c2: o.c2, logo: o.logo, logoUrl: o.logoUrl, mine: o.mine }; seeds.push(o.tri); result.push([o.tri, 'Projeção pela campanha', 0]); });
+    }
+    const revealed = this.state.revealed;
+    const board = result.map((r, idx) => {
+      const pick = idx + 1; const t = T[r[0]];
+      const isRev = revealed >= (15 - pick); const just = revealed === (15 - pick);
+      return { pickLabel: pick, revealed: isRev, hidden: !isRev, tri: r[0], name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, note: r[1],
+        jumped: r[2] ? String(r[2]) : '',
+        pickColor: pick === 1 ? '#F5C542' : (t.mine && isRev ? '#F58426' : (isRev ? '#e6ebf3' : '#3a4658')),
+        nameColor: t.mine ? '#F58426' : '#fff',
+        bg: !isRev ? 'rgba(255,255,255,.015)' : (pick === 1 ? 'linear-gradient(90deg,rgba(245,197,66,.18),rgba(245,197,66,.03))' : (t.mine ? 'rgba(245,132,38,.09)' : 'rgba(255,255,255,.03)')),
+        border: pick === 1 && isRev ? '1.5px solid rgba(245,197,66,.55)' : (t.mine && isRev ? '1px solid rgba(245,132,38,.35)' : '1px solid rgba(255,255,255,.05)'),
+        anim: just ? 'animation:crFlip .5s ease' : '' };
+    });
+
+    const activeIdx = revealed > 0 ? (15 - revealed) - 1 : -1;
+    const active = activeIdx >= 0 && this.state.drawing ? result[activeIdx] : null;
+    const at = active ? T[active[0]] : null;
+
+    const drawing = this.state.drawing, done = this.state.done;
+    return {
+      balls, board, revealCount: revealed,
+      phaseLabel: done ? 'Ordem definida' : (drawing ? 'Sorteando…' : 'Loteria'),
+      hasActive: !!active, activeTri: at ? active[0] : '', activeC1: at ? at.c1 : '', activeC2: at ? at.c2 : '', activeLogo: at ? at.logo : '',
+      activePick: activeIdx >= 0 ? activeIdx + 1 : '', activeRing: at && at.mine ? '#F58426' : '#F5C542', activeNumColor: at && at.mine ? '#F58426' : '#F5C542',
+      drawLabel: done ? 'Concluído' : (drawing ? 'Sorteando…' : 'Sortear'),
+      drawBg: (drawing || done) ? 'rgba(255,255,255,.14)' : 'linear-gradient(135deg,#F58426,#e0680f)',
+      drawCursor: (drawing || done) ? 'default' : 'pointer',
+      draw: () => this.draw(), reset: () => this.reset(),
+      nextBg: done ? 'linear-gradient(135deg,#22c55e,#16a34a)' : 'rgba(255,255,255,.06)',
+      nextColor: done ? '#0a0f1a' : '#5a6a82',
+    };
+  }
+}
+</script>
+</body>
+</html>

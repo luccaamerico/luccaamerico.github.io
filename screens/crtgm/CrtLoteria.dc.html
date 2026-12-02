@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+  @keyframes crBallFloat{0%{transform:translate(0,0)}25%{transform:translate(6px,-9px)}50%{transform:translate(-5px,5px)}75%{transform:translate(4px,7px)}100%{transform:translate(0,0)}}
+  @keyframes crFlip{0%{transform:rotateY(90deg);opacity:0}100%{transform:rotateY(0);opacity:1}}
+  @keyframes crGlow{0%,100%{box-shadow:0 0 0 rgba(245,197,66,0)}50%{box-shadow:0 0 34px -4px rgba(245,197,66,.8)}}
+  @keyframes crBallPopA{0%{transform:translate(-50%,calc(-50% + 20px)) scale(.2);opacity:0}45%{transform:translate(-50%,-50%) scale(1.12);opacity:1}70%{transform:translate(-50%,-50%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+  @keyframes crBallPopB{0%{transform:translate(-50%,calc(-50% + 20px)) scale(.2);opacity:0}45%{transform:translate(-50%,-50%) scale(1.12);opacity:1}70%{transform:translate(-50%,-50%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+  @keyframes crNumPop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes crRingOut{0%{transform:translate(-50%,-50%) scale(.5);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;flex-direction:column;font-family:'Barlow',sans-serif">
+
+    <!-- TOP BAR -->
+    <div style="height:64px;flex:0 0 64px;display:flex;align-items:center;gap:12px;padding:0 24px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07)">
+      <img src="assets/crt-emblem.png" alt="CRT" style="height:38px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+      <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+      <span style="font-size:12px;color:#c9d3e2cc;letter-spacing:.08em">{{ seasonLabel }}</span>
+      <span class="cr-cond" style="margin-left:auto;display:flex;align-items:center;gap:7px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#F5C542">
+        <span style="width:7px;height:7px;border-radius:50%;background:#F5C542;animation:crPulse 1.4s infinite"></span>{{ phaseLabel }}</span>
+    </div>
+
+    <!-- BODY: machine (left) + order (right) -->
+    <div style="flex:1;display:grid;grid-template-columns:1fr 470px;min-height:0">
+
+      <!-- ===== LEFT: MACHINE + ODDS ===== -->
+      <div style="display:flex;flex-direction:column;min-width:0;border-right:1px solid rgba(255,255,255,.06);overflow:hidden">
+        <!-- machine (big) -->
+        <div style="flex:1;position:relative;padding:18px 22px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;background:radial-gradient(560px 380px at 50% 0%,#14233d 0%,#0a0f18 72%);min-height:0">
+          <div style="flex:1;width:100%;position:relative;border-radius:26px;border:2px solid rgba(255,255,255,.12);background:radial-gradient(320px 260px at 50% 34%,rgba(29,111,184,.2),rgba(10,15,24,.55));overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.55);min-height:0">
+            <div style="position:absolute;inset:0">
+              <sc-for list="{{ balls }}" as="b">
+                <div style="position:absolute;left:{{ b.x }};top:{{ b.y }};width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff55,transparent 45%),linear-gradient(135deg,{{ b.c1 }},{{ b.c2 }});display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);animation:crBallFloat {{ b.dur }} ease-in-out infinite {{ b.delay }}">
+                  <span class="cr-cond" style="font-weight:900;font-size:16px;color:{{ b.logo }}">{{ b.tri }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:78px;height:36px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#1D6FB8,#0d2a52);border:2px solid rgba(255,255,255,.18);border-bottom:none"></div>
+            <!-- expanding revealed ball -->
+            <sc-if value="{{ hasActive }}">
+              <div style="position:absolute;left:50%;top:50%;z-index:5;{{ activeRingStyle }};width:150px;height:150px;margin:-75px 0 0;border-radius:50%;border:2px solid {{ activeRingColor }}"></div>
+              <div style="position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;{{ activeBallStyle }}">
+                <div style="position:relative;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff66,transparent 46%),linear-gradient(135deg,{{ activeC1 }},{{ activeC2 }});display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.32);box-shadow:0 18px 46px -12px rgba(0,0,0,.75),0 0 40px -6px {{ activeRingColor }}">
+                  <span class="cr-cond" style="font-weight:900;font-size:38px;color:{{ activeLogo }}">{{ activeTri }}</span>
+                </div>
+                <div style="{{ activeNumStyle }};display:flex;align-items:baseline;gap:6px;background:rgba(4,7,12,.74);border:1px solid {{ activeRingColor }};padding:5px 16px;border-radius:12px"><span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Pick</span><span class="cr-cond" style="font-weight:900;font-size:34px;color:{{ activeNumColor }};line-height:1">{{ activePick }}</span></div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="flex:0 0 auto;display:flex;align-items:center;gap:12px">
+            <div onClick="{{ draw }}" style="display:flex;align-items:center;gap:9px;padding:12px 30px;border-radius:12px;background:{{ drawBg }};cursor:{{ drawCursor }};box-shadow:0 12px 28px -12px rgba(245,132,38,.8)" style-hover="filter:brightness(1.07)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0a0f1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span class="cr-cond" style="font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a">{{ drawLabel }}</span>
+            </div>
+            <div onClick="{{ reset }}" style="display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer" style-hover="background:rgba(255,255,255,.1)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9d3e2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#c9d3e2">Reiniciar</span>
+            </div>
+          </div>
+        </div>
+        <!-- odds (compact grid) -->
+        <div style="flex:0 0 auto;padding:10px 18px 14px;border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015)">
+          <div style="display:flex;align-items:center;gap:8px;padding:0 2px 8px"><span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8fa0ba">Chances por franquia</span><span style="font-size:10px;color:#5a6a82">seed · % nº1</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <sc-for list="{{ odds }}" as="o">
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;background:{{ o.bg }};border:{{ o.border }}">
+                <span class="cr-cond" style="flex:0 0 18px;text-align:center;font-weight:800;font-size:13px;color:{{ o.seedColor }}">{{ o.seed }}</span>
+                <sc-if value="{{ o.hasLogo }}"><img src="{{ o.logoUrl }}" alt="{{ o.tri }}" style="width:26px;height:26px;object-fit:contain;flex:0 0 26px;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 0 1px rgba(255,255,255,.5))"></sc-if><sc-if value="{{ o.noLogo }}"><div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,{{ o.c1 }},{{ o.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 26px"><span class="cr-cond" style="font-weight:800;font-size:9.5px;color:{{ o.logo }}">{{ o.tri }}</span></div></sc-if>
+                <span class="cr-cond" style="flex:1;font-weight:700;font-size:12.5px;color:{{ o.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.name }}</span>
+                <span class="cr-cond" style="flex:0 0 auto;font-weight:800;font-size:12.5px;color:{{ o.pctColor }}">{{ o.top1 }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RIGHT: REVEAL BOARD ===== -->
+      <div style="display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#0d1420,#0a0f18)">
+        <div style="flex:0 0 auto;padding:14px 20px 8px;display:flex;align-items:center;gap:10px">
+          <span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Ordem do Draft 2026</span>
+          <span style="margin-left:auto;font-size:11px;color:#8fa0ba">{{ revealCount }}/14 revelados</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:2px 16px 16px;display:flex;flex-direction:column-reverse;gap:5px">
+          <sc-for list="{{ board }}" as="p">
+            <div style="perspective:600px">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:11px;background:{{ p.bg }};border:{{ p.border }};{{ p.anim }}">
+                <span class="cr-cond" style="width:40px;flex:0 0 40px;text-align:center;font-weight:900;font-size:24px;color:{{ p.pickColor }}">{{ p.pickLabel }}</span>
+                <sc-if value="{{ p.revealed }}">
+                  <div style="width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 38px;border:1px solid rgba(255,255,255,.12)"><span class="cr-cond" style="font-weight:900;font-size:13px;color:{{ p.logo }}">{{ p.tri }}</span></div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:16px;color:{{ p.nameColor }};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:10.5px;color:#8fa0ba">{{ p.note }}</span></div>
+                  <sc-if value="{{ p.jumped }}"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#0a0f1a;background:#22c55e;padding:3px 8px;border-radius:6px">▲ {{ p.jumped }}</span></sc-if>
+                </sc-if>
+                <sc-if value="{{ p.hidden }}">
+                  <div style="flex:1;display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:9px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#141e33 5px,#141e33 10px);flex:0 0 38px;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:16px;color:rgba(255,255,255,.2)">?</span></div><span style="font-size:13px;color:#5a6a82;letter-spacing:.04em">Aguardando sorteio…</span></div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:0 0 auto;padding:12px 18px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px">
+          <span class="cr-cond" onClick="{{ toDraft }}" style="flex:1;text-align:center;font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:{{ nextColor }};background:{{ nextBg }};padding:12px;border-radius:11px;cursor:{{ nextCursor }}">Ir para o Draft dos Rookies ▸</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {};
+
+class Component extends DCLogic {
+  state = { revealed: 0, drawing: false, done: false };
+
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._crt = () => this.forceUpdate();
+    window.addEventListener('crt:data', this._crt);
+  }
+  componentWillUnmount() {
+    (this.timers || []).forEach(clearTimeout);
+    if (this._crt && typeof window !== 'undefined') window.removeEventListener('crt:data', this._crt);
+  }
+
+  draw() {
+    if (this.state.drawing || this.state.done) return;
+    this.timers = this.timers || [];
+    this.setState({ drawing: true });
+    // reveal from pick 14 down to pick 1, dramatic pacing (slower near the top)
+    const order = [];
+    for (let i = 1; i <= 14; i++) order.push(i);
+    let acc = 900;
+    order.forEach((n, idx) => {
+      const gap = idx < 10 ? 520 : idx < 12 ? 900 : 1300;
+      acc += gap;
+      this.timers.push(setTimeout(() => {
+        const rev = idx + 1;
+        this.setState({ revealed: rev, drawing: rev < 14, done: rev === 14 });
+      }, acc));
+    });
+  }
+  reset() { (this.timers || []).forEach(clearTimeout); this.setState({ revealed: 0, drawing: false, done: false }); }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    let T = {
+      WAS: { name: 'Wizards', c1: '#002B5C', c2: '#00132b', logo: '#E31837' },
+      UTA: { name: 'Jazz', c1: '#002B5C', c2: '#00132b', logo: '#F9A01B' },
+      CHA: { name: 'Hornets', c1: '#1D1160', c2: '#0c0730', logo: '#00788C' },
+      POR: { name: 'Blazers', c1: '#E03A3E', c2: '#7a1013', logo: '#fff' },
+      BKN: { name: 'Nets', c1: '#2b2b2b', c2: '#000', logo: '#fff' },
+      TOR: { name: 'Raptors', c1: '#753BBD', c2: '#3b1d70', logo: '#fff' },
+      SAS: { name: 'Spurs', c1: '#4A4A4A', c2: '#1f1f1f', logo: '#fff' },
+      HOU: { name: 'Rockets', c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+      CHI: { name: 'Bulls', c1: '#CE1141', c2: '#67081f', logo: '#fff' },
+      NY: { name: 'Knicks', c1: '#1D6FB8', c2: '#0d2a52', logo: '#F58426', mine: true },
+      ATL: { name: 'Hawks', c1: '#E03A3E', c2: '#7a1013', logo: '#C1D32F' },
+      SAC: { name: 'Kings', c1: '#5A2D81', c2: '#2c1540', logo: '#fff' },
+      MEM: { name: 'Grizzlies', c1: '#5D76A9', c2: '#2c3a55', logo: '#12173F' },
+      PHX: { name: 'Suns', c1: '#1D1160', c2: '#0c0730', logo: '#E56020' },
+    };
+    // lottery seeds 1..14 (1 = worst record = best odds)
+    let seeds = [
+      ['WAS', '18-64', '14.0%', '52.1%'], ['UTA', '20-62', '14.0%', '52.1%'], ['CHA', '21-61', '14.0%', '52.1%'],
+      ['POR', '24-58', '12.5%', '48.1%'], ['BKN', '26-56', '10.5%', '42.1%'], ['TOR', '28-54', '9.0%', '37.2%'],
+      ['SAS', '30-52', '7.5%', '31.9%'], ['HOU', '32-50', '6.0%', '26.3%'], ['CHI', '34-48', '4.5%', '20.3%'],
+      ['SAC', '35-47', '3.0%', '13.9%'], ['ATL', '36-46', '2.0%', '9.4%'], ['MEM', '38-44', '1.5%', '7.1%'],
+      ['PHX', '39-43', '1.0%', '4.8%'], ['NY', '41-41', '0.5%', '2.4%'],
+    ];
+    if (CRT.odds) {
+      T = {}; seeds = [];
+      CRT.odds.forEach(o => {
+        T[o.tri] = { name: o.name, c1: o.c1, c2: o.c2, logo: o.logo, logoUrl: o.logoUrl, mine: o.mine };
+        seeds.push([o.tri, o.rec, o.top1, o.top4]);
+      });
+    }
+    const odds = seeds.map((s, i) => {
+      const t = T[s[0]];
+      return { seed: i + 1, tri: s[0], name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, logoUrl: t.logoUrl || '', hasLogo: !!t.logoUrl, noLogo: !t.logoUrl,
+        rec: s[1], top1: s[2], top4: s[3],
+        seedColor: i < 4 ? '#F5C542' : '#c9d3e2', pctColor: i < 4 ? '#F5C542' : '#9fb0c6',
+        nameColor: t.mine ? '#F58426' : '#e6ebf3',
+        bg: t.mine ? 'rgba(245,132,38,.08)' : (i < 4 ? 'rgba(245,197,66,.05)' : 'rgba(255,255,255,.02)'),
+        border: t.mine ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.05)' };
+    });
+
+    // floating balls in machine (one per lottery team)
+    const ballPos = [
+      ['14%', '16%'], ['46%', '10%'], ['74%', '18%'], ['24%', '38%'], ['58%', '34%'], ['84%', '40%'], ['40%', '54%'],
+      ['12%', '58%'], ['70%', '60%'], ['30%', '74%'], ['54%', '76%'], ['82%', '72%'], ['16%', '82%'], ['62%', '86%'],
+    ];
+    const balls = seeds.slice(0, ballPos.length).map((s, i) => {
+      const t = T[s[0]]; const p = ballPos[i];
+      return { tri: s[0], c1: t.c1, c2: t.c2, logo: t.logo, x: p[0], y: p[1],
+        dur: (3 + (i % 4) * 0.7).toFixed(1) + 's', delay: (i * 0.18).toFixed(2) + 's' };
+    });
+
+    // FINAL lottery result (with a couple of jumps): pick# -> team + original seed
+    let result = [
+      ['NY', 14, 'Saltou do 14º · sorte grande', 13],
+      ['CHA', 3, 'Manteve a posição', 0],
+      ['WAS', 1, 'Chance de 14% premiada', 0],
+      ['HOU', 8, 'Subiu 4 posições', 4],
+      ['UTA', 2, 'Caiu 3 posições', 0],
+      ['POR', 4, 'Manteve a posição', 0],
+      ['BKN', 5, 'Manteve a posição', 0],
+      ['TOR', 6, 'Manteve a posição', 0],
+      ['SAS', 7, 'Manteve a posição', 0],
+      ['CHI', 9, 'Manteve a posição', 0],
+      ['SAC', 10, 'Manteve a posição', 0],
+      ['ATL', 11, 'Manteve a posição', 0],
+      ['MEM', 12, 'Manteve a posição', 0],
+      ['PHX', 13, 'Manteve a posição', 0],
+    ];
+    if (CRT.odds) {
+      result = CRT.odds.map(o => [o.tri, o.seed, 'Projeção pela campanha', 0]);
+    }
+    const revealed = this.state.revealed; // number of picks shown, revealing 14->1
+    const board = result.map((r, idx) => {
+      const pick = idx + 1;
+      const t = T[r[0]];
+      // reveal order: pick 14 first ... pick 1 last. pick P revealed when revealed >= (15 - P)
+      const isRevealed = revealed >= (15 - pick);
+      const justRevealed = revealed === (15 - pick);
+      return {
+        pickLabel: pick, revealed: isRevealed, hidden: !isRevealed,
+        tri: r[0], name: t.name, c1: t.c1, c2: t.c2, logo: t.logo, note: r[2],
+        jumped: r[3] ? (r[3] + ' posições') : '',
+        pickColor: pick === 1 ? '#F5C542' : (t.mine && isRevealed ? '#F58426' : (isRevealed ? '#e6ebf3' : '#3a4658')),
+        nameColor: t.mine ? '#F58426' : '#fff',
+        bg: !isRevealed ? 'rgba(255,255,255,.015)' : (pick === 1 ? 'linear-gradient(90deg,rgba(245,197,66,.18),rgba(245,197,66,.03))' : (t.mine ? 'rgba(245,132,38,.09)' : 'rgba(255,255,255,.03)')),
+        border: pick === 1 && isRevealed ? '1.5px solid rgba(245,197,66,.55)' : (t.mine && isRevealed ? '1px solid rgba(245,132,38,.35)' : '1px solid rgba(255,255,255,.05)'),
+        anim: justRevealed ? 'animation:crFlip .5s ease' + (pick === 1 ? ',crGlow 1.4s ease 2' : '') : '',
+      };
+    });
+
+    // active ball = the pick just revealed (jumps + expands with its number)
+    let active = null;
+    if (revealed >= 1) {
+      const pick = 15 - revealed; // most recent reveal
+      const r = result[pick - 1];
+      const t = T[r[0]];
+      active = { tri: r[0], c1: t.c1, c2: t.c2, logo: t.logo, pick,
+        ringColor: pick === 1 ? '#F5C542' : (t.mine ? '#F58426' : 'rgba(255,255,255,.4)'),
+        numColor: pick === 1 ? '#F5C542' : (t.mine ? '#F58426' : '#fff') };
+    }
+    // alternate animation names each reveal so the pop always restarts
+    const popName = revealed % 2 === 0 ? 'crBallPopB' : 'crBallPopA';
+
+    const drawing = this.state.drawing, done = this.state.done;
+    const phaseLabel = done ? 'Ordem definida' : (drawing ? 'Sorteando…' : 'Loteria do Draft');
+    return {
+      seasonLabel: CRT.seasonLabel || (CRT.seasonTitle || 'Loteria do Draft'),
+      odds, balls, board, phaseLabel,
+      revealCount: revealed,
+      hasActive: !!active,
+      activeTri: active ? active.tri : '', activeC1: active ? active.c1 : '#334155', activeC2: active ? active.c2 : '#1f2937',
+      activeLogo: active ? active.logo : '#fff', activePick: active ? active.pick : '',
+      activeRingColor: active ? active.ringColor : 'rgba(255,255,255,.4)',
+      activeNumColor: active ? active.numColor : '#fff',
+      activeBallStyle: active ? ('animation:' + popName + ' .6s cubic-bezier(.2,.8,.3,1.2)') : '',
+      activeNumStyle: active ? 'animation:crNumPop .55s ease .12s both' : '',
+      activeRingStyle: active ? 'animation:crRingOut .8s ease-out' : 'opacity:0',
+      drawLabel: done ? 'Concluído' : (drawing ? 'Sorteando…' : 'Sortear'),
+      drawBg: (drawing || done) ? 'rgba(255,255,255,.12)' : 'linear-gradient(135deg,#F58426,#e0680f)',
+      drawCursor: (drawing || done) ? 'default' : 'pointer',
+      draw: () => this.draw(), reset: () => this.reset(),
+      nextBg: done ? 'linear-gradient(135deg,#22c55e,#16a34a)' : 'rgba(255,255,255,.06)',
+      nextColor: done ? '#0a0f1a' : '#5a6a82',
+      nextCursor: done ? 'pointer' : 'default',
+      toDraft: () => {},
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crSweep{0%{transform:translateX(-120%)}100%{transform:translateX(240%)}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;flex-direction:column;font-family:'Barlow',sans-serif">
+
+    <!-- TOP BAR -->
+    <div style="position:relative;height:92px;flex:0 0 92px;display:flex;align-items:center;gap:22px;padding:0 26px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:6">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="assets/crt-emblem.png" alt="CRT" style="height:42px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+        <div style="display:flex;flex-direction:column;line-height:1"><img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto"><span style="font-size:10px;color:#6b7890;letter-spacing:.14em;text-transform:uppercase;margin-top:2px">{{ seasonLabel }}</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px;margin-left:8px">
+        <span style="font-size:10px;color:#7e8da0;letter-spacing:.14em;text-transform:uppercase">Progresso do draft</span>
+        <div style="display:flex;align-items:center;gap:9px"><div style="width:180px;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ progressPct }};height:100%;background:linear-gradient(90deg,#F58426,#e0680f);border-radius:4px"></div></div><span class="cr-cond" style="font-weight:800;font-size:12px;color:#c9d3e2">{{ progressLabel }}</span></div>
+      </div>
+
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="display:flex"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#1D6FB8,#0e4d86);border:2px solid #0a0f1a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">JV</div><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#6d28d9);border:2px solid #0a0f1a;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">RA</div><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);border:2px solid #0a0f1a;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">+9</div></div></div>
+        <!-- PICK CLOCK + COMMISSIONER -->
+        <div style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:flex-end;background:rgba(4,7,12,.62);border:1px solid {{ clockBorder }};border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)">
+          <div style="display:flex;align-items:center;gap:11px;padding:6px 14px 6px 6px">
+            <div style="position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient({{ clockAccent }} 0 {{ clockArc }},rgba(255,255,255,.12) {{ clockArc }} 100%);display:flex;align-items:center;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#0a1830;display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:800;font-size:12px;color:#eafff1">{{ clockTime }}</span></div></div>
+            <div style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:{{ clockAccent }};font-weight:700;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:{{ clockAccent }};animation:crPulse 1.4s infinite"></span>{{ clockLabel }}</span><span style="font-size:11.5px;color:#e6ebf3;font-weight:600">{{ clockSub }}</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:5px 12px;width:100%;background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(245,197,66,.04));border-top:1px solid rgba(245,197,66,.22)">
+            <span class="cr-cond" style="font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#F5C542;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F5C542"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.4 5.7 21 7 13.8 2 9l7.1-.7z"/></svg>Comissário</span>
+            <span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;cursor:pointer">⏱ 60s/pick</span>
+            <span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#e6ebf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:2px 7px;border-radius:5px;cursor:pointer">⏸ Pausar</span>
+            <span class="cr-cond" style="font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#0a0f1a;background:#F5C542;padding:3px 10px;border-radius:5px;cursor:pointer">Forçar pick</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div style="flex:1;display:grid;grid-template-columns:300px 1fr 322px;gap:0;overflow:hidden">
+
+      <!-- DRAFT ORDER BOARD -->
+      <div style="display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,#0c121e,#0a0f18);overflow:hidden">
+        <div style="flex:0 0 auto;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px">
+          <span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.03em">Ordem · Rodada 1</span>
+          <span class="cr-cond" style="margin-left:auto;font-weight:700;font-size:11px;color:#7e8da0;text-transform:uppercase;letter-spacing:.06em">Snake ⇅</span>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ board }}" as="p">
+            <div style="display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;background:{{ p.rowBg }};border:{{ p.rowBorder }}">
+              <span class="cr-cond" style="width:30px;font-weight:800;font-size:13px;color:{{ p.numColor }};text-align:center">{{ p.pickNo }}</span>
+              <sc-if value="{{ p.hasLogo }}"><img src="{{ p.logoUrl }}" alt="{{ p.tri }}" style="width:26px;height:26px;object-fit:contain;flex:0 0 26px;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 0 1px rgba(255,255,255,.5))"></sc-if><sc-if value="{{ p.noLogo }}"><div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 26px"><span class="cr-cond" style="font-weight:800;font-size:9px;color:{{ p.logoColor }}">{{ p.tri }}</span></div></sc-if>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1">
+                <span style="font-size:12px;color:{{ p.gmColor }};font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.gm }}</span>
+                <span class="cr-cond" style="font-size:11px;color:{{ p.playerColor }};font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.playerLabel }}</span>
+              </div>
+              <sc-if value="{{ p.onClock }}"><span style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:crPulse 1.2s infinite;flex:0 0 7px"></span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- CENTER: ON THE CLOCK + BEST AVAILABLE -->
+      <div style="display:flex;flex-direction:column;overflow:hidden">
+        <!-- ON THE CLOCK HERO -->
+        <div style="position:relative;flex:0 0 auto;overflow:hidden;background:linear-gradient(115deg,{{ heroC1 }},{{ heroC2 }})">
+          <div style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 60%,rgba(255,255,255,.10) 60.4%,rgba(255,255,255,.10) 62%,transparent 62.4%)"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.15),rgba(6,9,15,.55))"></div>
+          <div style="position:relative;padding:16px 24px;display:flex;align-items:center;gap:18px">
+            <div style="width:56px;height:56px;border-radius:13px;background:rgba(4,7,12,.35);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)"><sc-if value="{{ hasHeroLogo }}"><img src="{{ heroLogoUrl }}" alt="{{ heroTri }}" style="width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 2px rgba(0,0,0,.5))"></sc-if><sc-if value="{{ noHeroLogo }}"><span class="cr-cond" style="font-weight:900;font-size:22px;color:{{ heroLogoColor }}">{{ heroTri }}</span></sc-if></div>
+            <div style="display:flex;flex-direction:column;line-height:1.02">
+              <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:{{ heroAccent }}">{{ heroKicker }}</span>
+              <span class="cr-cond" style="font-weight:900;font-size:30px;color:#fff;text-transform:uppercase;letter-spacing:-.01em">{{ heroTitle }}</span>
+              <span style="font-size:12.5px;color:#dbe3efcc">{{ heroSub }}</span>
+            </div>
+            <div style="margin-left:auto;display:flex;flex-direction:column;align-items:center;background:rgba(4,7,12,.4);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:8px 20px;backdrop-filter:blur(6px)"><span class="cr-cond" style="font-weight:900;font-size:34px;color:#fff;line-height:1">{{ clockTime }}</span><span style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9d3e2cc">no relógio</span></div>
+          </div>
+        </div>
+
+        <!-- filter bar -->
+        <div style="flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:11px 22px;border-bottom:1px solid rgba(255,255,255,.06)">
+          <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Melhores disponíveis</span>
+          <div style="display:flex;gap:5px;margin-left:6px">
+            <sc-for list="{{ posFilters }}" as="f">
+              <span onClick="{{ f.on }}" class="cr-cond" style="font-weight:700;font-size:12px;color:{{ f.color }};background:{{ f.bg }};border:{{ f.border }};padding:5px 12px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">{{ f.label }}</span>
+            </sc-for>
+          </div>
+          <span style="margin-left:auto;font-size:12px;color:#7e8da0">{{ availCount }} jogadores</span>
+        </div>
+        <!-- best available list -->
+        <div style="flex:1;overflow-y:auto;padding:8px 16px;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ available }}" as="p">
+            <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:11px;background:linear-gradient(180deg,#111a2b,#0c1320);border:1px solid rgba(255,255,255,.06)" style-hover="border-color:rgba(245,132,38,.35)">
+              <span class="cr-cond" style="width:24px;font-weight:800;font-size:13px;color:#5a6a82;text-align:center">{{ p.rank }}</span>
+              <sc-if value="{{ p.hasFace }}"><img src="{{ p.faceUrl }}" alt="{{ p.name }}" style="width:40px;height:40px;border-radius:10px;object-fit:cover;object-position:top center;flex:0 0 40px;border:1px solid rgba(255,255,255,.08);background:#0c1320"></sc-if><sc-if value="{{ p.noFace }}"><div style="width:40px;height:40px;border-radius:10px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 40px;border:1px solid rgba(255,255,255,.08)"></div></sc-if>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15"><span class="cr-cond" style="font-weight:800;font-size:16px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:11.5px;color:#8fa0ba">{{ p.pos }} · {{ p.age }} anos · {{ p.arch }}</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="cr-cond" style="font-weight:900;font-size:16px;color:#fff;background:{{ p.tierColor }};padding:1px 9px;border-radius:6px;min-width:38px;text-align:center">{{ p.ovr }}</span></div>
+              <div onClick="{{ p.draft }}" style="cursor:pointer;font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:{{ draftBtnColor }};background:{{ draftBtnBg }};border:{{ draftBtnBorder }};padding:8px 16px;border-radius:9px;box-shadow:{{ draftBtnShadow }}">{{ draftBtnLabel }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- MY ROSTER -->
+      <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);overflow:hidden">
+        <div style="flex:0 0 auto;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px">
+          <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1D6FB8,#0d4a80);display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:13px;color:#F58426">NY</span></div>
+          <div style="display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase">Seu elenco</span><span style="font-size:10.5px;color:#8fa0ba">{{ myCount }} escolhas · OVR médio {{ myAvg }}</span></div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ mySlots }}" as="s">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:{{ s.bg }};border:{{ s.border }}">
+              <span class="cr-cond" style="width:30px;font-weight:800;font-size:12px;color:{{ s.posColor }};text-align:center;letter-spacing:.04em">{{ s.pos }}</span>
+              <sc-if value="{{ s.filled }}">
+                <div style="width:34px;height:34px;border-radius:9px;background:repeating-linear-gradient(135deg,#1a2740,#1a2740 5px,#16223a 5px,#16223a 10px);flex:0 0 34px;border:1px solid rgba(255,255,255,.08)"></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1"><span class="cr-cond" style="font-weight:800;font-size:14px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.name }}</span><span style="font-size:10.5px;color:#8fa0ba">{{ s.detail }}</span></div>
+                <span class="cr-cond" style="font-weight:900;font-size:13px;color:#fff;background:{{ s.tierColor }};padding:1px 8px;border-radius:6px">{{ s.ovr }}</span>
+              </sc-if>
+              <sc-if value="{{ s.empty }}">
+                <span style="flex:1;font-size:12px;color:#5a6a82;font-style:italic">Vaga em aberto</span>
+                <span style="font-size:10.5px;color:{{ s.needColor }};font-weight:700;text-transform:uppercase;letter-spacing:.05em">{{ s.need }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <!-- needs -->
+        <div style="flex:0 0 auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015)">
+          <span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ba">Necessidades do elenco</span>
+          <div style="display:flex;gap:7px;margin-top:9px">
+            <sc-for list="{{ needs }}" as="n">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px">
+                <div style="width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ n.pct }};height:100%;background:{{ n.color }};border-radius:3px"></div></div>
+                <span class="cr-cond" style="font-weight:700;font-size:11px;color:#c9d3e2">{{ n.pos }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"order": [{"gm": "Utah", "tri": "UTA", "name": "Jazz", "c1": "#002B5C", "c2": "#00471B", "logoColor": "#F9A01B", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png", "me": false}, {"gm": "Dallas", "tri": "DAL", "name": "Mavericks", "c1": "#00538C", "c2": "#002B5E", "logoColor": "#B8C4CA", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png", "me": false}, {"gm": "New Orleans", "tri": "NOL", "name": "Pelicans", "c1": "#0C2340", "c2": "#C8102E", "logoColor": "#85714D", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/no.png", "me": false}, {"gm": "Memphis", "tri": "MEM", "name": "Grizzlies", "c1": "#5D76A9", "c2": "#12173F", "logoColor": "#F5B112", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png", "me": false}, {"gm": "Atlanta", "tri": "ATL", "name": "Hawks", "c1": "#E03A3E", "c2": "#C1D32F", "logoColor": "#26282A", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png", "me": false}, {"gm": "Sacramento", "tri": "SAC", "name": "Kings", "c1": "#5A2D81", "c2": "#63727A", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png", "me": false}, {"gm": "Milwaukee", "tri": "MIL", "name": "Bucks", "c1": "#00471B", "c2": "#EEE1C6", "logoColor": "#0077C0", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png", "me": false}, {"gm": "Washington", "tri": "WAS", "name": "Wizards", "c1": "#002B5C", "c2": "#E31837", "logoColor": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png", "me": false}, {"gm": "Chicago", "tri": "CHI", "name": "Bulls", "c1": "#CE1141", "c2": "#000000", "logoColor": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png", "me": false}, {"gm": "Philadelphia", "tri": "PHI", "name": "76ers", "c1": "#006BB6", "c2": "#ED174C", "logoColor": "#002B5C", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png", "me": false}, {"gm": "Detroit", "tri": "DET", "name": "Pistons", "c1": "#C8102E", "c2": "#1D42BA", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/det.png", "me": false}, {"gm": "Charlotte", "tri": "CHA", "name": "Hornets", "c1": "#1D1160", "c2": "#00788C", "logoColor": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png", "me": false}, {"gm": "Brooklyn", "tri": "BKN", "name": "Nets", "c1": "#000000", "c2": "#FFFFFF", "logoColor": "#707271", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png", "me": false}, {"gm": "Toronto", "tri": "TOR", "name": "Raptors", "c1": "#CE1141", "c2": "#000000", "logoColor": "#A1A1A4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png", "me": false}, {"gm": "Cleveland", "tri": "CLE", "name": "Cavaliers", "c1": "#860038", "c2": "#041E42", "logoColor": "#FDBB30", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "me": false}, {"gm": "Indiana", "tri": "IND", "name": "Pacers", "c1": "#002D62", "c2": "#FDBB30", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png", "me": false}, {"gm": "Boston", "tri": "BOS", "name": "Celtics", "c1": "#007A33", "c2": "#BA9653", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png", "me": true}, {"gm": "Phoenix", "tri": "PHO", "name": "Suns", "c1": "#1D1160", "c2": "#E56020", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png", "me": false}, {"gm": "Los Angeles", "tri": "LAC", "name": "Clippers", "c1": "#C8102E", "c2": "#1D428A", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png", "me": false}, {"gm": "San Antonio", "tri": "SA", "name": "Spurs", "c1": "#C4CED4", "c2": "#000000", "logoColor": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png", "me": false}, {"gm": "Miami", "tri": "MIA", "name": "Heat", "c1": "#98002E", "c2": "#F9A01B", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png", "me": false}, {"gm": "Golden State", "tri": "GS", "name": "Warriors", "c1": "#1D428A", "c2": "#FFC72C", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png", "me": false}, {"gm": "Minnesota", "tri": "MIN", "name": "Timberwolves", "c1": "#0C2340", "c2": "#236192", "logoColor": "#78BE20", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/min.png", "me": false}, {"gm": "Orlando", "tri": "ORL", "name": "Magic", "c1": "#0077C0", "c2": "#C4CED4", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png", "me": false}, {"gm": "New York", "tri": "NYC", "name": "Knicks", "c1": "#006BB6", "c2": "#F58426", "logoColor": "#BEC0C2", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png", "me": false}, {"gm": "Houston", "tri": "HOU", "name": "Rockets", "c1": "#CE1141", "c2": "#000000", "logoColor": "#C4CED4", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png", "me": false}, {"gm": "Portland", "tri": "POR", "name": "Trail Blazers", "c1": "#E03A3E", "c2": "#000000", "logoColor": "#FFFFFF", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/por.png", "me": false}, {"gm": "Oklahoma City", "tri": "OKC", "name": "Thunder", "c1": "#007AC1", "c2": "#EF3B24", "logoColor": "#002D62", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png", "me": false}, {"gm": "Los Angeles", "tri": "LAL", "name": "Lakers", "c1": "#552583", "c2": "#FDB927", "logoColor": "#000000", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png", "me": false}, {"gm": "Denver", "tri": "DEN", "name": "Nuggets", "c1": "#0E2240", "c2": "#FEC524", "logoColor": "#8B2131", "logoUrl": "https://a.espncdn.com/i/teamlogos/nba/500/den.png", "me": false}], "pool": [{"id": "p224", "name": "Shai Gilgeous-Alexander", "pos": "G", "age": 28, "ovr": 99, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png"}, {"id": "p325", "name": "Nikola Jokić", "pos": "C", "age": 31, "ovr": 99, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png"}, {"id": "p689", "name": "Victor Wembanyama", "pos": "FC", "age": 22, "ovr": 98, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png"}, {"id": "p142", "name": "Cade Cunningham", "pos": "G", "age": 25, "ovr": 97, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630595.png"}, {"id": "p166", "name": "Luka Dončić", "pos": "G", "age": 27, "ovr": 95, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png"}, {"id": "p13", "name": "Giannis Antetokounmpo", "pos": "GF", "age": 32, "ovr": 95, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png"}, {"id": "p34", "name": "Scottie Barnes", "pos": "GF", "age": 25, "ovr": 95, "arch": "Defensor", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630567.png"}, {"id": "p628", "name": "Jayson Tatum", "pos": "F", "age": 28, "ovr": 94, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png"}, {"id": "p78", "name": "Jaylen Brown", "pos": "GF", "age": 30, "ovr": 94, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627759.png"}, {"id": "p319", "name": "Jalen Johnson", "pos": "F", "age": 25, "ovr": 94, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630552.png"}, {"id": "p585", "name": "Alperen Şengün", "pos": "C", "age": 24, "ovr": 94, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630578.png"}, {"id": "p451", "name": "Evan Mobley", "pos": "PF", "age": 25, "ovr": 94, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630596.png"}, {"id": "p670", "name": "Franz Wagner", "pos": "SF", "age": 25, "ovr": 94, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630532.png"}, {"id": "p184", "name": "Anthony Edwards", "pos": "SG", "age": 25, "ovr": 94, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630162.png"}, {"id": "p541", "name": "Austin Reaves", "pos": "SG", "age": 28, "ovr": 93, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630559.png"}, {"id": "p306", "name": "LeBron James", "pos": "GF", "age": 42, "ovr": 93, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png"}, {"id": "p418", "name": "Tyrese Maxey", "pos": "G", "age": 26, "ovr": 93, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630178.png"}, {"id": "p377", "name": "Kawhi Leonard", "pos": "SF", "age": 35, "ovr": 93, "arch": "Defensor", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png"}, {"id": "p450", "name": "Donovan Mitchell", "pos": "G", "age": 30, "ovr": 92, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628378.png"}, {"id": "p246", "name": "Tyrese Haliburton", "pos": "G", "age": 26, "ovr": 92, "arch": "Armador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630169.png"}, {"id": "p463", "name": "Trey Murphy III", "pos": "SF", "age": 26, "ovr": 92, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630530.png"}, {"id": "p695", "name": "Derrick White", "pos": "G", "age": 32, "ovr": 91, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628401.png"}, {"id": "p82", "name": "Jalen Brunson", "pos": "G", "age": 30, "ovr": 91, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628973.png"}, {"id": "p652", "name": "Karl-Anthony Towns", "pos": "FC", "age": 31, "ovr": 91, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626157.png"}, {"id": "p16", "name": "OG Anunoby", "pos": "F", "age": 29, "ovr": 91, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628384.png"}, {"id": "p70", "name": "Mikal Bridges", "pos": "GF", "age": 30, "ovr": 91, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628969.png"}, {"id": "p144", "name": "Stephen Curry", "pos": "PG", "age": 38, "ovr": 91, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png"}, {"id": "p148", "name": "Anthony Davis", "pos": "FC", "age": 33, "ovr": 91, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203076.png"}, {"id": "p221", "name": "Josh Giddey", "pos": "GF", "age": 24, "ovr": 91, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630581.png"}, {"id": "p179", "name": "Kevin Durant", "pos": "GF", "age": 38, "ovr": 91, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png"}, {"id": "p596", "name": "Pascal Siakam", "pos": "PF", "age": 32, "ovr": 91, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627783.png"}, {"id": "p2", "name": "Bam Adebayo", "pos": "FC", "age": 29, "ovr": 91, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628389.png"}, {"id": "p625", "name": "Jalen Suggs", "pos": "G", "age": 25, "ovr": 91, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630591.png"}, {"id": "p89", "name": "Jimmy Butler", "pos": "GF", "age": 37, "ovr": 90, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202710.png"}, {"id": "p704", "name": "Jalen Williams", "pos": "GF", "age": 25, "ovr": 90, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631114.png"}, {"id": "p636", "name": "Amen Thompson", "pos": "GF", "age": 23, "ovr": 90, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641708.png"}, {"id": "p60", "name": "Devin Booker", "pos": "G", "age": 30, "ovr": 90, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626164.png"}, {"id": "p19", "name": "Deni Avdija", "pos": "SF", "age": 25, "ovr": 90, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630166.png"}, {"id": "p405", "name": "Lauri Markkanen", "pos": "F", "age": 29, "ovr": 90, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628374.png"}, {"id": "p300", "name": "Jaren Jackson Jr.", "pos": "FC", "age": 27, "ovr": 90, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628991.png"}, {"id": "p206", "name": "De'Aaron Fox", "pos": "PG", "age": 29, "ovr": 90, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628368.png"}, {"id": "p466", "name": "Jamal Murray", "pos": "G", "age": 29, "ovr": 90, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627750.png"}, {"id": "p568", "name": "Domantas Sabonis", "pos": "FC", "age": 30, "ovr": 89, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627734.png"}, {"id": "p242", "name": "Quentin Grimes", "pos": "SG", "age": 26, "ovr": 89, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629656.png"}, {"id": "p278", "name": "Chet Holmgren", "pos": "FC", "age": 24, "ovr": 89, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631096.png"}, {"id": "p72", "name": "Dillon Brooks", "pos": "GF", "age": 30, "ovr": 89, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628415.png"}, {"id": "p383", "name": "Damian Lillard", "pos": "PG", "age": 36, "ovr": 89, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203081.png"}, {"id": "p519", "name": "Michael Porter Jr.", "pos": "SF", "age": 28, "ovr": 89, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629008.png"}, {"id": "p227", "name": "Rudy Gobert", "pos": "C", "age": 34, "ovr": 89, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203497.png"}, {"id": "p292", "name": "Brandon Ingram", "pos": "F", "age": 29, "ovr": 89, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627742.png"}, {"id": "p459", "name": "Ja Morant", "pos": "PG", "age": 27, "ovr": 89, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629630.png"}, {"id": "p257", "name": "Josh Hart", "pos": "GF", "age": 31, "ovr": 88, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628404.png"}, {"id": "p180", "name": "Jalen Duren", "pos": "C", "age": 23, "ovr": 88, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631105.png"}, {"id": "p255", "name": "Tobias Harris", "pos": "F", "age": 34, "ovr": 88, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202699.png"}, {"id": "p726", "name": "Trae Young", "pos": "PG", "age": 28, "ovr": 88, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629027.png"}, {"id": "p664", "name": "Fred VanVleet", "pos": "G", "age": 32, "ovr": 88, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627832.png"}, {"id": "p249", "name": "James Harden", "pos": "G", "age": 37, "ovr": 88, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201935.png"}, {"id": "p93", "name": "Toumani Camara", "pos": "PF", "age": 26, "ovr": 88, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641739.png"}, {"id": "p231", "name": "Aaron Gordon", "pos": "F", "age": 31, "ovr": 88, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203932.png"}, {"id": "p714", "name": "Zion Williamson", "pos": "PF", "age": 26, "ovr": 88, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png"}, {"id": "p267", "name": "Tyler Herro", "pos": "SG", "age": 26, "ovr": 88, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629639.png"}, {"id": "p449", "name": "Davion Mitchell", "pos": "PG", "age": 28, "ovr": 88, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630558.png"}, {"id": "p30", "name": "Desmond Bane", "pos": "SG", "age": 28, "ovr": 88, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630217.png"}, {"id": "p428", "name": "Jaden McDaniels", "pos": "F", "age": 26, "ovr": 88, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630183.png"}, {"id": "p36", "name": "RJ Barrett", "pos": "GF", "age": 26, "ovr": 88, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629628.png"}, {"id": "p420", "name": "Miles McBride", "pos": "G", "age": 26, "ovr": 87, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630540.png"}, {"id": "p698", "name": "Andrew Wiggins", "pos": "F", "age": 31, "ovr": 87, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203952.png"}, {"id": "p8", "name": "Grayson Allen", "pos": "SG", "age": 31, "ovr": 87, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628960.png"}, {"id": "p331", "name": "Herbert Jones", "pos": "F", "age": 28, "ovr": 87, "arch": "Defensor", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630529.png"}, {"id": "p29", "name": "Paolo Banchero", "pos": "PF", "age": 24, "ovr": 87, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631094.png"}, {"id": "p168", "name": "Ayo Dosunmu", "pos": "SG", "age": 26, "ovr": 87, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630245.png"}, {"id": "p536", "name": "Immanuel Quickley", "pos": "G", "age": 27, "ovr": 87, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630193.png"}, {"id": "p400", "name": "Sandro Mamukelashvili", "pos": "FC", "age": 27, "ovr": 87, "arch": "Pivô-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630572.png"}, {"id": "p5", "name": "Santi Aldama", "pos": "PF", "age": 25, "ovr": 87, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630583.png"}, {"id": "p535", "name": "Neemias Queta", "pos": "C", "age": 27, "ovr": 86, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629674.png"}, {"id": "p521", "name": "Kristaps Porziņģis", "pos": "FC", "age": 31, "ovr": 86, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/204001.png"}, {"id": "p455", "name": "Moses Moody", "pos": "SG", "age": 24, "ovr": 86, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630541.png"}, {"id": "p189", "name": "Joel Embiid", "pos": "C", "age": 32, "ovr": 86, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203954.png"}, {"id": "p493", "name": "Onyeka Okongwu", "pos": "C", "age": 26, "ovr": 86, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630168.png"}, {"id": "p6", "name": "Nickeil Alexander-Walker", "pos": "SG", "age": 28, "ovr": 86, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629638.png"}, {"id": "p146", "name": "Dyson Daniels", "pos": "G", "age": 23, "ovr": 86, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630700.png"}, {"id": "p697", "name": "Aaron Wiggins", "pos": "SG", "age": 27, "ovr": 86, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630598.png"}, {"id": "p609", "name": "Jabari Smith Jr.", "pos": "PF", "age": 23, "ovr": 86, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631095.png"}, {"id": "p658", "name": "Myles Turner", "pos": "C", "age": 30, "ovr": 86, "arch": "Pivô-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626167.png"}, {"id": "p239", "name": "Jalen Green", "pos": "SG", "age": 24, "ovr": 86, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630224.png"}, {"id": "p214", "name": "Darius Garland", "pos": "G", "age": 26, "ovr": 86, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629636.png"}, {"id": "p294", "name": "Kyrie Irving", "pos": "G", "age": 34, "ovr": 86, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png"}, {"id": "p200", "name": "Cooper Flagg", "pos": "SF", "age": 20, "ovr": 86, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642843.png"}, {"id": "p527", "name": "Norman Powell", "pos": "GF", "age": 33, "ovr": 86, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626181.png"}, {"id": "p538", "name": "Julius Randle", "pos": "FC", "age": 32, "ovr": 86, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203944.png"}, {"id": "p259", "name": "Sam Hauser", "pos": "F", "age": 29, "ovr": 85, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630573.png"}, {"id": "p20", "name": "Deandre Ayton", "pos": "C", "age": 28, "ovr": 85, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629028.png"}, {"id": "p219", "name": "Paul George", "pos": "GF", "age": 36, "ovr": 85, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/202331.png"}, {"id": "p183", "name": "VJ Edgecombe", "pos": "SG", "age": 21, "ovr": 85, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642845.png"}, {"id": "p366", "name": "Jonathan Kuminga", "pos": "F", "age": 24, "ovr": 85, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630228.png"}, {"id": "p675", "name": "Cason Wallace", "pos": "SG", "age": 23, "ovr": 85, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641717.png"}, {"id": "p167", "name": "Luguentz Dort", "pos": "GF", "age": 27, "ovr": 85, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629652.png"}, {"id": "p9", "name": "Jarrett Allen", "pos": "C", "age": 28, "ovr": 85, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628386.png"}, {"id": "p234", "name": "Jerami Grant", "pos": "F", "age": 32, "ovr": 85, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203924.png"}, {"id": "p105", "name": "Stephon Castle", "pos": "G", "age": 22, "ovr": 85, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642264.png"}, {"id": "p665", "name": "Devin Vassell", "pos": "GF", "age": 26, "ovr": 85, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630170.png"}, {"id": "p107", "name": "Julian Champagnie", "pos": "SF", "age": 25, "ovr": 85, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630577.png"}, {"id": "p681", "name": "P.J. Washington", "pos": "FC", "age": 28, "ovr": 85, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629023.png"}, {"id": "p26", "name": "LaMelo Ball", "pos": "PG", "age": 25, "ovr": 85, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630163.png"}, {"id": "p438", "name": "Brandon Miller", "pos": "SF", "age": 24, "ovr": 85, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641706.png"}, {"id": "p530", "name": "Payton Pritchard", "pos": "G", "age": 28, "ovr": 84, "arch": "Arremessador", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630202.png"}, {"id": "p155", "name": "DeMar DeRozan", "pos": "GF", "age": 37, "ovr": 84, "arch": "Ala-força", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/201942.png"}, {"id": "p287", "name": "De'Andre Hunter", "pos": "SF", "age": 29, "ovr": 84, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629631.png"}, {"id": "p373", "name": "Zach LaVine", "pos": "GF", "age": 31, "ovr": 84, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/203897.png"}, {"id": "p467", "name": "Keegan Murray", "pos": "F", "age": 26, "ovr": 84, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631099.png"}, {"id": "p637", "name": "Ausar Thompson", "pos": "SF", "age": 23, "ovr": 84, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641709.png"}, {"id": "p556", "name": "Duncan Robinson", "pos": "GF", "age": 32, "ovr": 84, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629130.png"}, {"id": "p354", "name": "Corey Kispert", "pos": "SF", "age": 27, "ovr": 84, "arch": "Ala-arremesso", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630557.png"}, {"id": "p577", "name": "Alex Sarr", "pos": "FC", "age": 21, "ovr": 84, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642259.png"}, {"id": "p256", "name": "Isaiah Hartenstein", "pos": "FC", "age": 28, "ovr": 84, "arch": "Garrafão", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628392.png"}, {"id": "p448", "name": "Ajay Mitchell", "pos": "SG", "age": 24, "ovr": 84, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642349.png"}, {"id": "p181", "name": "Tari Eason", "pos": "PF", "age": 25, "ovr": 84, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631106.png"}, {"id": "p561", "name": "Ryan Rollins", "pos": "PG", "age": 24, "ovr": 84, "arch": "Combo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631157.png"}, {"id": "p416", "name": "Bennedict Mathurin", "pos": "GF", "age": 24, "ovr": 84, "arch": "Versátil", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631097.png"}, {"id": "p591", "name": "Shaedon Sharpe", "pos": "SG", "age": 23, "ovr": 84, "arch": "Explosivo", "faceUrl": "https://cdn.nba.com/headshots/nba/latest/1040x760/1631101.png"}], "myTid": 0};
+
+class Component extends DCLogic {
+  state = { picked: {}, pointer: 13, posFilter: 'ALL' };
+  // picked: { overallPickIndex: playerId }, pointer = current pick index (0-based)
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    const tierColor = o => o >= 90 ? '#7c3aed' : o >= 84 ? '#2563eb' : o >= 78 ? '#0891b2' : '#334155';
+
+    // draft order (round 1) — GM + team per slot
+    let order = [
+      { gm: 'André M.', tri: 'OKC', c1: '#007AC1', c2: '#003a5e', logoColor: '#EF3B24' },
+      { gm: 'Rafael A.', tri: 'BOS', c1: '#007A33', c2: '#00340f', logoColor: '#fff' },
+      { gm: 'Bruno C.', tri: 'MIL', c1: '#00471B', c2: '#00250e', logoColor: '#EEE1C6' },
+      { gm: 'Diego S.', tri: 'LAL', c1: '#552583', c2: '#2a1242', logoColor: '#FDB927' },
+      { gm: 'Léo P.', tri: 'DAL', c1: '#00538C', c2: '#00294a', logoColor: '#B8C4CA' },
+      { gm: 'Thiago R.', tri: 'PHI', c1: '#006BB6', c2: '#00355a', logoColor: '#ED174C' },
+      { gm: 'Paulo H.', tri: 'MEM', c1: '#5D76A9', c2: '#2c3a55', logoColor: '#12173F' },
+      { gm: 'Gabriel N.', tri: 'ORL', c1: '#0077C0', c2: '#003a5e', logoColor: '#C4CED4' },
+      { gm: 'Vitor S.', tri: 'IND', c1: '#002D62', c2: '#00152e', logoColor: '#FDBB30' },
+      { gm: 'Caio F.', tri: 'TOR', c1: '#753BBD', c2: '#3b1d70', logoColor: '#fff' },
+      { gm: 'Lucas D.', tri: 'NOP', c1: '#0C2340', c2: '#050f1c', logoColor: '#C8102E' },
+      { gm: 'Igor N.', tri: 'DET', c1: '#1D428A', c2: '#0e2144', logoColor: '#C8102E' },
+      { gm: 'Renato B.', tri: 'CHA', c1: '#1D1160', c2: '#0c0730', logoColor: '#00788C' },
+      { gm: 'João Vitor', tri: 'NY', c1: '#1D6FB8', c2: '#0d4a80', logoColor: '#F58426', me: true },
+      { gm: 'Pedro V.', tri: 'UTA', c1: '#002B5C', c2: '#00132b', logoColor: '#F9A01B' },
+      { gm: 'Marcelo T.', tri: 'HOU', c1: '#CE1141', c2: '#67081f', logoColor: '#fff' },
+    ];
+
+    // player pool
+    let pool = [
+      { id: 'p1', name: 'V. Wembanyama', pos: 'C', age: 22, ovr: 95, arch: 'Unicórnio' },
+      { id: 'p2', name: 'L. Dončić', pos: 'PG', age: 27, ovr: 95, arch: 'Maestro' },
+      { id: 'p3', name: 'N. Jokić', pos: 'C', age: 31, ovr: 96, arch: 'Point-center' },
+      { id: 'p4', name: 'S. Gilgeous-Alexander', pos: 'PG', age: 27, ovr: 95, arch: 'Isolador' },
+      { id: 'p5', name: 'J. Tatum', pos: 'SF', age: 28, ovr: 93, arch: 'Pontuador' },
+      { id: 'p6', name: 'A. Edwards', pos: 'SG', age: 24, ovr: 92, arch: 'Explosivo' },
+      { id: 'p7', name: 'G. Antetokounmpo', pos: 'PF', age: 31, ovr: 96, arch: 'Força' },
+      { id: 'p8', name: 'J. Brunson', pos: 'PG', age: 29, ovr: 91, arch: 'Craque baixo' },
+      { id: 'p9', name: 'D. Booker', pos: 'SG', age: 29, ovr: 90, arch: 'Meia-distância' },
+      { id: 'p10', name: 'K. Towns', pos: 'C', age: 30, ovr: 89, arch: 'Pivô-arremesso' },
+      { id: 'p11', name: 'T. Haliburton', pos: 'PG', age: 26, ovr: 89, arch: 'Passador' },
+      { id: 'p12', name: 'P. Banchero', pos: 'PF', age: 23, ovr: 88, arch: 'Ala-força' },
+      { id: 'p13', name: 'C. Cunningham', pos: 'PG', age: 24, ovr: 88, arch: 'Iniciador' },
+      { id: 'p14', name: 'J. Edey', pos: 'C', age: 24, ovr: 82, arch: 'Muralha' },
+      { id: 'p15', name: 'M. Bridges', pos: 'SF', age: 29, ovr: 85, arch: '3&D' },
+      { id: 'p16', name: 'F. Wagner', pos: 'SF', age: 24, ovr: 86, arch: 'Criador' },
+      { id: 'p17', name: 'D. Mitchell', pos: 'SG', age: 29, ovr: 89, arch: 'Microondas' },
+      { id: 'p18', name: 'J. Jackson Jr.', pos: 'PF', age: 26, ovr: 85, arch: 'Defensor' },
+      { id: 'p19', name: 'O. Anunoby', pos: 'SF', age: 28, ovr: 84, arch: '3&D' },
+      { id: 'p20', name: 'A. Sengun', pos: 'C', age: 24, ovr: 86, arch: 'Point-center' },
+      { id: 'p21', name: 'D. Fox', pos: 'PG', age: 28, ovr: 87, arch: 'Velocista' },
+      { id: 'p22', name: 'S. Barnes', pos: 'PF', age: 25, ovr: 85, arch: 'Faz-tudo' },
+      { id: 'p23', name: 'J. Hart', pos: 'SG', age: 30, ovr: 80, arch: 'Glue guy' },
+      { id: 'p24', name: 'D. Daniels', pos: 'SG', age: 23, ovr: 81, arch: 'Perimetral' },
+      { id: 'p25', name: 'W. Carter Jr.', pos: 'C', age: 27, ovr: 79, arch: 'Rolador' },
+      { id: 'p26', name: 'B. Portis', pos: 'PF', age: 31, ovr: 79, arch: 'Sexto-homem' },
+      { id: 'p27', name: 'C. LeVert', pos: 'SG', age: 31, ovr: 78, arch: 'Combo' },
+      { id: 'p28', name: 'M. Robinson', pos: 'C', age: 28, ovr: 78, arch: 'Tapa-buraco' },
+    ];
+    if (CRT.pool && CRT.order) {
+      order = CRT.order.map(o => ({ ...o, hasLogo: !!o.logoUrl, noLogo: !o.logoUrl }));
+      pool = CRT.pool.map(p => ({ ...p, hasFace: !!p.faceUrl, noFace: !p.faceUrl }));
+    }
+    const byId = Object.fromEntries(pool.map(p => [p.id, p]));
+
+    // deterministic AI assignment for picks before pointer (best available in order)
+    const picked = { ...this.state.picked };
+    const usedIds = new Set(Object.values(picked));
+    const sortedPool = [...pool].sort((a, b) => b.ovr - a.ovr);
+    for (let i = 0; i < this.state.pointer; i++) {
+      if (!picked[i]) {
+        const next = sortedPool.find(p => !usedIds.has(p.id));
+        if (next) { picked[i] = next.id; usedIds.add(next.id); }
+      } else {
+        usedIds.add(picked[i]);
+      }
+    }
+
+    const pointer = this.state.pointer;
+    const total = order.length;
+    const cur = order[pointer] || order[total - 1];
+    const isMyTurn = !!(cur && cur.me);
+    const done = pointer >= total;
+
+    // BOARD
+    const board = order.map((o, i) => {
+      const pid = picked[i];
+      const pl = pid ? byId[pid] : null;
+      const onClock = i === pointer && !done;
+      const isPast = i < pointer;
+      return {
+        pickNo: '1.' + (i + 1), tri: o.tri, c1: o.c1, c2: o.c2, logoColor: o.logoColor, gm: o.gm,
+        logoUrl: o.logoUrl || '', hasLogo: !!o.logoUrl, noLogo: !o.logoUrl,
+        numColor: onClock ? '#22c55e' : (o.me ? '#F58426' : '#5a6a82'),
+        gmColor: o.me ? '#F58426' : (onClock ? '#fff' : '#c9d3e2'),
+        playerLabel: pl ? pl.name : (onClock ? 'No relógio…' : 'Na fila'),
+        playerColor: pl ? '#8fa0ba' : (onClock ? '#22c55e' : '#5a6a82'),
+        onClock,
+        rowBg: onClock ? 'rgba(34,197,94,.1)' : (o.me ? 'rgba(245,132,38,.07)' : (isPast ? 'rgba(255,255,255,.02)' : 'transparent')),
+        rowBorder: onClock ? '1px solid rgba(34,197,94,.4)' : (o.me ? '1px solid rgba(245,132,38,.3)' : '1px solid rgba(255,255,255,.04)'),
+      };
+    });
+
+    // POSITION FILTER
+    const pf = this.state.posFilter;
+    const filters = ['ALL', 'PG', 'SG', 'SF', 'PF', 'C'].map(k => ({
+      label: k === 'ALL' ? 'Todos' : k,
+      color: pf === k ? '#0a0f1a' : '#9aa7bd',
+      bg: pf === k ? '#F58426' : 'rgba(255,255,255,.05)',
+      border: pf === k ? 'none' : '1px solid rgba(255,255,255,.1)',
+      on: () => this.setState({ posFilter: k }),
+    }));
+
+    // AVAILABLE
+    const posGroups = { PG: ['PG', 'G'], SG: ['SG', 'G', 'GF'], SF: ['SF', 'F', 'GF'], PF: ['PF', 'F', 'FC'], C: ['C', 'FC'] };
+    const posMatch = (pos, tab) => tab === 'ALL' || (posGroups[tab] || [tab]).includes(pos);
+    const availAll = sortedPool.filter(p => !usedIds.has(p.id));
+    const available = availAll
+      .filter(p => posMatch(p.pos, pf))
+      .map((p, i) => ({
+        ...p, rank: i + 1, tierColor: tierColor(p.ovr),
+        draft: () => {
+          if (done) return;
+          this.setState(s => ({ picked: { ...s.picked, [s.pointer]: p.id }, pointer: s.pointer + 1 }));
+        },
+      }));
+
+    // MY ROSTER
+    const myIdx = order.map((o, i) => ({ o, i })).filter(x => x.o.me).map(x => x.i);
+    const myPlayers = myIdx.filter(i => picked[i]).map(i => byId[picked[i]]);
+    const slotDefs = [
+      { pos: 'PG', need: 'Prioridade', needColor: '#f87171' },
+      { pos: 'SG', need: 'Precisa', needColor: '#F5C542' },
+      { pos: 'SF', need: 'Precisa', needColor: '#F5C542' },
+      { pos: 'PF', need: 'Ok', needColor: '#22c55e' },
+      { pos: 'C', need: 'Ok', needColor: '#22c55e' },
+      { pos: 'BE', need: 'Banco', needColor: '#7e8da0' },
+      { pos: 'BE', need: 'Banco', needColor: '#7e8da0' },
+    ];
+    const used = new Set();
+    const mySlots = slotDefs.map(sd => {
+      let pl = null;
+      if (sd.pos !== 'BE') { pl = myPlayers.find(p => posMatch(p.pos, sd.pos) && !used.has(p.id)); }
+      if (!pl && sd.pos === 'BE') { pl = myPlayers.find(p => !used.has(p.id)); }
+      if (pl) used.add(pl.id);
+      return pl ? {
+        pos: sd.pos, filled: true, empty: false, name: pl.name,
+        detail: pl.pos + ' · ' + pl.age + 'a · ' + pl.arch, ovr: pl.ovr, tierColor: tierColor(pl.ovr),
+        posColor: '#F58426', bg: 'rgba(245,132,38,.06)', border: '1px solid rgba(245,132,38,.2)',
+      } : {
+        pos: sd.pos, filled: false, empty: true, need: sd.need, needColor: sd.needColor,
+        posColor: '#5a6a82', bg: 'rgba(255,255,255,.02)', border: '1px dashed rgba(255,255,255,.1)',
+      };
+    });
+
+    const avg = myPlayers.length ? Math.round(myPlayers.reduce((s, p) => s + p.ovr, 0) / myPlayers.length) : 0;
+
+    // needs meters
+    const needs = ['PG', 'SG', 'SF', 'PF', 'C'].map(pos => {
+      const c = myPlayers.filter(p => posMatch(p.pos, pos)).length;
+      return { pos, pct: Math.min(100, c * 55 + 8) + '%',
+        color: c === 0 ? 'linear-gradient(90deg,#f87171,#dc2626)' : (c === 1 ? 'linear-gradient(90deg,#F5C542,#e0a516)' : 'linear-gradient(90deg,#22c55e,#16a34a)') };
+    });
+
+    // CLOCK / HERO
+    const clockTime = isMyTurn ? '0:47' : '0:31';
+    const clockAccent = isMyTurn ? '#F58426' : '#22c55e';
+    const heroC1 = isMyTurn ? '#1D6FB8' : cur.c1;
+    const heroC2 = isMyTurn ? '#0d2a52' : cur.c2;
+
+    return {
+      seasonLabel: CRT.seasonLabel || 'Fantasy Draft',
+      board,
+      progressPct: Math.round(pointer / total * 100) + '%',
+      progressLabel: (done ? total : pointer) + '/' + total + ' picks',
+      // clock
+      clockTime, clockAccent, clockArc: isMyTurn ? '22%' : '48%',
+      clockBorder: isMyTurn ? 'rgba(245,132,38,.5)' : 'rgba(34,197,94,.4)',
+      clockLabel: done ? 'Rodada encerrada' : (isMyTurn ? 'Sua vez!' : 'No relógio'),
+      clockSub: done ? 'Draft concluído' : cur.gm + ' · ' + cur.tri,
+      // hero
+      heroC1, heroC2, heroTri: cur.tri, heroLogoColor: cur.logoColor,
+      heroLogoUrl: cur.logoUrl || '', hasHeroLogo: !!cur.logoUrl, noHeroLogo: !cur.logoUrl,
+      heroAccent: isMyTurn ? '#F58426' : '#eafff1',
+      heroKicker: 'Pick 1.' + (pointer + 1) + (isMyTurn ? ' · você' : ''),
+      heroTitle: done ? 'Draft concluído' : (isMyTurn ? 'Você está no relógio' : cur.gm),
+      heroSub: done ? 'Todos os times completaram a rodada 1' : (isMyTurn ? ('Escolha o próximo reforço dos ' + (cur.name || '')) : 'Aguardando a escolha de ' + cur.gm),
+      // filters + available
+      posFilters: filters, available, availCount: availAll.length,
+      // draft button (only enabled on my turn)
+      draftBtnLabel: isMyTurn ? 'Draftar' : 'Aguardar',
+      draftBtnColor: isMyTurn ? '#0a0f1a' : '#5a6a82',
+      draftBtnBg: isMyTurn ? 'linear-gradient(135deg,#22c55e,#16a34a)' : 'rgba(255,255,255,.05)',
+      draftBtnBorder: isMyTurn ? 'none' : '1px solid rgba(255,255,255,.1)',
+      draftBtnShadow: isMyTurn ? '0 8px 18px -10px rgba(34,197,94,.6)' : 'none',
+      // roster
+      mySlots, myCount: myPlayers.length, myAvg: avg || '—', needs,
+    };
+  }
+}
+</script>
+</body>
+</html>

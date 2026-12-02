@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .crtf,.crtf *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a10;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .crtf a{color:#F58426;text-decoration:none}
+  .crtf a:hover{color:#ffa155}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  @keyframes crPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes crBall{0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 0 0 0 rgba(245,132,38,.5)}50%{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 8px rgba(245,132,38,0)}}
+  @keyframes crLive{0%,100%{opacity:1}50%{opacity:.4}}
+  .cr-cond{font-family:'Saira Condensed',sans-serif}
+</style>
+</helmet>
+<div class="crtf" style="width:1460px;height:986px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#06090f;position:relative;display:flex;flex-direction:column;font-family:'Barlow',sans-serif">
+
+    <!-- FIM DE JOGO: rever ou continuar (o turno já foi destravado ao terminar) -->
+    <sc-if value="{{ showEnd }}">
+      <div style="position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#0e1728,#0a0f1a);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.85)">
+        <span class="cr-cond" style="font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8fa0ba;padding-left:6px">Fim de jogo</span>
+        <span onClick="{{ continuar }}" class="cr-cond" style="display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#0a0f1a;background:linear-gradient(135deg,#22c55e,#16a34a);padding:10px 20px;border-radius:10px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(34,197,94,.7)" style-hover="filter:brightness(1.08)">Voltar ao lobby ({{ statSecs }}s) ›</span>
+      </div>
+    </sc-if>
+
+    <!-- TOP BAR -->
+    <div style="position:relative;height:56px;flex:0 0 56px;display:flex;align-items:center;gap:20px;padding:0 24px;background:linear-gradient(180deg,#0e1524,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.07);z-index:6">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="assets/crt-emblem.png" alt="CRT" style="height:38px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))">
+        <img src="assets/crt-wordmark-dark.png" alt="CRT Basquetebol" style="height:24px;width:auto">
+      </div>
+      <span style="color:#3a4658">›</span>
+      <span class="cr-cond" style="font-weight:700;font-size:14px;color:#c9d3e2;text-transform:uppercase;letter-spacing:.04em">Transmissão ao vivo</span>
+      <div style="display:flex;align-items:center;gap:7px;background:{{ liveBg }};border:{{ liveBorder }};padding:4px 11px;border-radius:999px"><span style="width:7px;height:7px;border-radius:50%;background:{{ liveDot }};animation:crLive 1.1s infinite"></span><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ liveColor }}">{{ liveLabel }}</span></div>
+    </div>
+
+    <!-- BROADCAST SCOREBOARD -->
+    <div style="position:relative;height:78px;flex:0 0 78px;display:flex;align-items:stretch;background:linear-gradient(180deg,#0b1320,#080d16);border-bottom:1px solid rgba(255,255,255,.07)">
+      <!-- away -->
+      <div style="flex:1;display:flex;align-items:center;gap:14px;padding:0 24px;background:linear-gradient(90deg,{{ awayC1 }}22,transparent)">
+        <sc-if value="{{ awayHasLogo }}"><img src="{{ awayLogoUrl }}" alt="{{ awayTri }}" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ awayNoLogo }}"><div style="width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,{{ awayC1 }},{{ awayC2 }});display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:18px;color:{{ awayLogo }}">{{ awayTri }}</span></div></sc-if>
+        <div style="display:flex;flex-direction:column;line-height:1.05"><span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff;text-transform:uppercase">{{ awayName }}</span><span style="font-size:11px;color:#8fa0ba">{{ awayRec }} · {{ awayGm }}</span></div>
+        <sc-if value="{{ awayPoss }}"><span style="width:9px;height:9px;border-radius:50%;background:#F58426;margin-left:2px"></span></sc-if>
+        <span class="cr-cond" style="margin-left:auto;font-weight:900;font-size:44px;color:#fff;line-height:1;font-variant-numeric:tabular-nums">{{ awayScore }}</span>
+      </div>
+      <!-- center clock -->
+      <div style="flex:0 0 168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#06090f;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08)">
+        <span class="cr-cond" style="font-weight:900;font-size:15px;color:#F58426;letter-spacing:.04em">{{ period }}</span>
+        <span class="cr-cond" style="font-weight:900;font-size:26px;color:#fff;line-height:1;font-variant-numeric:tabular-nums">{{ gameClock }}</span>
+        <span style="font-size:10px;color:#7e8da0;letter-spacing:.06em">{{ bonusLabel }}</span>
+      </div>
+      <!-- home -->
+      <div style="flex:1;display:flex;align-items:center;gap:14px;padding:0 24px;background:linear-gradient(270deg,{{ homeC1 }}22,transparent);flex-direction:row-reverse;text-align:right">
+        <sc-if value="{{ homeHasLogo }}"><img src="{{ homeLogoUrl }}" alt="{{ homeTri }}" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ homeNoLogo }}"><div style="width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,{{ homeC1 }},{{ homeC2 }});display:flex;align-items:center;justify-content:center"><span class="cr-cond" style="font-weight:900;font-size:18px;color:{{ homeLogo }}">{{ homeTri }}</span></div></sc-if>
+        <div style="display:flex;flex-direction:column;line-height:1.05;align-items:flex-end"><span class="cr-cond" style="font-weight:900;font-size:20px;color:#fff;text-transform:uppercase">{{ homeName }}</span><span style="font-size:11px;color:#8fa0ba">{{ homeRec }} · {{ homeGm }}</span></div>
+        <sc-if value="{{ homePoss }}"><span style="width:9px;height:9px;border-radius:50%;background:#F58426;margin-right:2px"></span></sc-if>
+        <span class="cr-cond" style="margin-right:auto;font-weight:900;font-size:44px;color:#fff;line-height:1;font-variant-numeric:tabular-nums">{{ homeScore }}</span>
+      </div>
+    </div>
+
+    <!-- MAIN: court + side panel -->
+    <div style="flex:1;display:grid;grid-template-columns:238px 1fr 238px;gap:0;overflow:hidden">
+
+      <!-- LEFT ROTATION (away) -->
+      <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);border-right:1px solid rgba(255,255,255,.06);overflow:hidden">
+        <div style="flex:0 0 auto;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:9px">
+          <sc-if value="{{ awayHasLogo }}"><img src="{{ awayLogoUrl }}" alt="{{ awayTri }}" style="width:30px;height:30px;object-fit:contain;flex:0 0 30px;filter:drop-shadow(0 0 .8px rgba(255,255,255,.9)) drop-shadow(0 0 .8px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ awayNoLogo }}"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,{{ awayC1 }},{{ awayC2 }});display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ awayLogo }}">{{ awayTri }}</span></div></sc-if>
+          <div style="display:flex;flex-direction:column;line-height:1.05"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase">{{ awayName }}</span><span style="font-size:9.5px;color:#8fa0ba;letter-spacing:.06em;text-transform:uppercase">Rotação ao vivo</span></div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:9px 10px;display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;align-items:center;gap:6px;padding:0 2px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e"></span><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#22c55e">Em quadra</span></div>
+          <sc-for list="{{ awayRot.onCourt }}" as="p">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:{{ p.rowBg }};border:{{ p.rowBorder }}"><sc-if value="{{ p.hasFace }}"><div style="width:28px;height:28px;border-radius:7px;overflow:hidden;flex:0 0 28px;background:#0b1220;border:1px solid rgba(255,255,255,.12)"><img src="{{ p.face }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></div></sc-if>
+              <div style="position:relative;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 24px"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ p.numColor }}">{{ p.num }}</span><sc-if value="{{ p.oncourt }}"><span style="position:absolute;bottom:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#22c55e;border:1.5px solid #0b111c"></span></sc-if></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div style="display:flex;align-items:center;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:12.5px;color:{{ p.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:9px;color:#7e8da0">{{ p.pos }}</span></div><div style="display:flex;align-items:center;gap:5px"><div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ p.staminaPct }};height:100%;background:{{ p.staminaColor }};border-radius:2px"></div></div></div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;flex:0 0 auto"><div style="display:flex;gap:5px;align-items:baseline"><span class="cr-cond" style="font-weight:900;font-size:14px;color:{{ p.ptsColor }}">{{ p.pts }}</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.reb }}r</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.ast }}a</span></div><span style="font-size:8.5px;color:#7e8da0">{{ p.min }}min</span></div>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;gap:6px;padding:5px 2px 0"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7e8da0">Banco</span></div>
+          <sc-for list="{{ awayRot.bench }}" as="p">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:{{ p.rowBg }};border:{{ p.rowBorder }}"><sc-if value="{{ p.hasFace }}"><div style="width:28px;height:28px;border-radius:7px;overflow:hidden;flex:0 0 28px;background:#0b1220;border:1px solid rgba(255,255,255,.12)"><img src="{{ p.face }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></div></sc-if>
+              <div style="position:relative;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 24px;opacity:.7"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ p.numColor }}">{{ p.num }}</span></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div style="display:flex;align-items:center;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:12.5px;color:{{ p.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:9px;color:#7e8da0">{{ p.pos }}</span></div><div style="display:flex;align-items:center;gap:5px"><div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ p.staminaPct }};height:100%;background:{{ p.staminaColor }};border-radius:2px"></div></div></div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;flex:0 0 auto"><div style="display:flex;gap:5px;align-items:baseline"><span class="cr-cond" style="font-weight:900;font-size:14px;color:{{ p.ptsColor }}">{{ p.pts }}</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.reb }}r</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.ast }}a</span></div><span style="font-size:8.5px;color:#7e8da0">{{ p.min }}min</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- COURT -->
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(700px 400px at 50% 40%,#12203a,#070c15 75%);overflow:hidden">
+        <!-- COURT SURFACE (horizontal full court) -->
+        <div style="position:relative;width:100%;max-width:840px;aspect-ratio:1.9 / 1;border-radius:14px;background:linear-gradient(160deg,#c8863f,#a86a2a);box-shadow:0 30px 70px -30px rgba(0,0,0,.8),inset 0 0 0 2px rgba(0,0,0,.15)">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 22px);border-radius:14px"></div>
+          <div style="position:absolute;inset:14px;border:3px solid rgba(255,255,255,.85);border-radius:6px"></div>
+          <!-- center line + circle -->
+          <div style="position:absolute;left:50%;top:14px;bottom:14px;width:3px;background:rgba(255,255,255,.85);transform:translateX(-50%)"></div>
+          <div style="position:absolute;left:50%;top:50%;width:96px;height:96px;border-radius:50%;border:3px solid rgba(255,255,255,.85);transform:translate(-50%,-50%)"></div>
+          <div style="position:absolute;left:50%;top:50%;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);transform:translate(-50%,-50%)"></div>
+          <!-- LEFT key + hoop -->
+          <div style="position:absolute;left:14px;top:50%;width:132px;height:150px;border:3px solid rgba(255,255,255,.85);border-left:none;transform:translateY(-50%);background:rgba(29,111,184,.14)"></div>
+          <div style="position:absolute;left:146px;top:50%;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.85);transform:translate(-50%,-50%)"></div>
+          <div style="position:absolute;left:17px;top:50%;width:118px;height:250px;border:3px solid rgba(255,255,255,.85);border-left:none;border-radius:0 250px 250px 0;transform:translateY(-50%)"></div>
+          <div style="position:absolute;left:30px;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid #F58426;background:#0a0f1a;transform:translate(-50%,-50%)"></div>
+          <!-- RIGHT key + hoop -->
+          <div style="position:absolute;right:14px;top:50%;width:132px;height:150px;border:3px solid rgba(255,255,255,.85);border-right:none;transform:translateY(-50%);background:rgba(29,111,184,.14)"></div>
+          <div style="position:absolute;right:146px;top:50%;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.85);transform:translate(50%,-50%)"></div>
+          <div style="position:absolute;right:17px;top:50%;width:118px;height:250px;border:3px solid rgba(255,255,255,.85);border-right:none;border-radius:250px 0 0 250px;transform:translateY(-50%)"></div>
+          <div style="position:absolute;right:30px;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid #F58426;background:#0a0f1a;transform:translate(50%,-50%)"></div>
+
+          <!-- PLAYERS -->
+          <sc-for list="{{ players }}" as="p">
+            <div style="position:absolute;left:{{ p.x }};top:{{ p.y }};transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.45,.05,.3,1),top .8s cubic-bezier(.45,.05,.3,1);z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div style="position:relative;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});border:2px solid {{ p.ring }};display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.5)">
+                <span class="cr-cond" style="font-weight:800;font-size:12px;color:{{ p.numColor }}">{{ p.num }}</span>
+                <sc-if value="{{ p.hasBall }}"><span style="position:absolute;top:-9px;right:-9px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb46b,#e0680f);border:1px solid #3a1c05;animation:crBall 1.3s infinite"></span></sc-if>
+              </div>
+              <span class="cr-cond" style="font-weight:700;font-size:9.5px;color:#fff;background:rgba(6,9,15,.7);padding:0 5px;border-radius:4px;white-space:nowrap">{{ p.label }}</span>
+            </div>
+          </sc-for>
+
+          <!-- pass/shot lane -->
+          <div style="position:absolute;left:{{ laneLeft }};top:{{ laneTop }};width:{{ laneW }};height:2px;background:repeating-linear-gradient(90deg,rgba(245,132,38,.9) 0 7px,transparent 7px 13px);transform-origin:left center;transform:rotate({{ laneRot }});z-index:2"></div>
+
+          <!-- highlight da jogada atual (playback: bola brilhante na zona + rótulo) -->
+          <sc-if value="{{ hlActive }}">
+            <div style="position:absolute;left:{{ hlX }};top:{{ hlY }};transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none">
+              <span style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6c2,{{ hlColor }});border:2px solid #fff;box-shadow:0 0 0 6px {{ hlColor }}44,0 0 22px {{ hlColor }};animation:crBall 1s infinite"></span>
+              <span class="cr-cond" style="font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:{{ hlColor }};padding:2px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 16px -6px #000">{{ hlLabel }}</span>
+            </div>
+          </sc-if>
+
+          <!-- broadcast lower third -->
+          <div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:0;z-index:4;box-shadow:0 8px 20px -8px rgba(0,0,0,.7);border-radius:8px;overflow:hidden">
+            <span class="cr-cond" style="font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:7px 12px">Lance</span>
+            <span style="font-size:12.5px;color:#e6ebf3;background:rgba(6,9,15,.85);backdrop-filter:blur(4px);padding:7px 13px;font-weight:500">{{ lowerThird }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT ROTATION (home) -->
+      <div style="display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1420,#0a0f18);border-left:1px solid rgba(255,255,255,.06);overflow:hidden">
+        <div style="flex:0 0 auto;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:9px;flex-direction:row-reverse;text-align:right">
+          <sc-if value="{{ homeHasLogo }}"><img src="{{ homeLogoUrl }}" alt="{{ homeTri }}" style="width:30px;height:30px;object-fit:contain;flex:0 0 30px;filter:drop-shadow(0 0 .8px rgba(255,255,255,.9)) drop-shadow(0 0 .8px rgba(255,255,255,.9))"></sc-if><sc-if value="{{ homeNoLogo }}"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,{{ homeC1 }},{{ homeC2 }});display:flex;align-items:center;justify-content:center;flex:0 0 30px"><span class="cr-cond" style="font-weight:900;font-size:12px;color:{{ homeLogo }}">{{ homeTri }}</span></div></sc-if>
+          <div style="display:flex;flex-direction:column;line-height:1.05;align-items:flex-end"><span class="cr-cond" style="font-weight:900;font-size:15px;color:#fff;text-transform:uppercase">{{ homeName }}</span><span style="font-size:9.5px;color:#8fa0ba;letter-spacing:.06em;text-transform:uppercase">Rotação ao vivo</span></div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:9px 10px;display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;align-items:center;gap:6px;padding:0 2px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e"></span><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#22c55e">Em quadra</span></div>
+          <sc-for list="{{ homeRot.onCourt }}" as="p">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:{{ p.rowBg }};border:{{ p.rowBorder }}"><sc-if value="{{ p.hasFace }}"><div style="width:28px;height:28px;border-radius:7px;overflow:hidden;flex:0 0 28px;background:#0b1220;border:1px solid rgba(255,255,255,.12)"><img src="{{ p.face }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></div></sc-if>
+              <div style="position:relative;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 24px"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ p.numColor }}">{{ p.num }}</span><sc-if value="{{ p.oncourt }}"><span style="position:absolute;bottom:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#22c55e;border:1.5px solid #0b111c"></span></sc-if></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div style="display:flex;align-items:center;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:12.5px;color:{{ p.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:9px;color:#7e8da0">{{ p.pos }}</span></div><div style="display:flex;align-items:center;gap:5px"><div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ p.staminaPct }};height:100%;background:{{ p.staminaColor }};border-radius:2px"></div></div></div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;flex:0 0 auto"><div style="display:flex;gap:5px;align-items:baseline"><span class="cr-cond" style="font-weight:900;font-size:14px;color:{{ p.ptsColor }}">{{ p.pts }}</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.reb }}r</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.ast }}a</span></div><span style="font-size:8.5px;color:#7e8da0">{{ p.min }}min</span></div>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;gap:6px;padding:5px 2px 0"><span class="cr-cond" style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7e8da0">Banco</span></div>
+          <sc-for list="{{ homeRot.bench }}" as="p">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:{{ p.rowBg }};border:{{ p.rowBorder }}"><sc-if value="{{ p.hasFace }}"><div style="width:28px;height:28px;border-radius:7px;overflow:hidden;flex:0 0 28px;background:#0b1220;border:1px solid rgba(255,255,255,.12)"><img src="{{ p.face }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"></div></sc-if>
+              <div style="position:relative;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,{{ p.c1 }},{{ p.c2 }});display:flex;align-items:center;justify-content:center;flex:0 0 24px;opacity:.7"><span class="cr-cond" style="font-weight:800;font-size:10px;color:{{ p.numColor }}">{{ p.num }}</span></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div style="display:flex;align-items:center;gap:6px"><span class="cr-cond" style="font-weight:700;font-size:12.5px;color:{{ p.nameColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:9px;color:#7e8da0">{{ p.pos }}</span></div><div style="display:flex;align-items:center;gap:5px"><div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:{{ p.staminaPct }};height:100%;background:{{ p.staminaColor }};border-radius:2px"></div></div></div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;flex:0 0 auto"><div style="display:flex;gap:5px;align-items:baseline"><span class="cr-cond" style="font-weight:900;font-size:14px;color:{{ p.ptsColor }}">{{ p.pts }}</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.reb }}r</span><span class="cr-cond" style="font-weight:700;font-size:10.5px;color:#9fb0c6">{{ p.ast }}a</span></div><span style="font-size:8.5px;color:#7e8da0">{{ p.min }}min</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAY-BY-PLAY STRIP -->
+    <div style="flex:0 0 78px;display:flex;flex-direction:column;background:linear-gradient(180deg,#0c121e,#0a0f18);border-top:1px solid rgba(255,255,255,.07)">
+      <div style="flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 20px 3px"><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Lance a lance</span><span style="width:6px;height:6px;border-radius:50%;background:#ef3b24;animation:crLive 1.1s infinite"></span><span style="font-size:10.5px;color:#5a6a82">ao vivo</span></div>
+      <div style="flex:1;display:flex;gap:8px;padding:2px 20px 9px;overflow-x:auto;align-items:stretch">
+        <sc-for list="{{ pbp }}" as="e">
+          <div style="flex:0 0 268px;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;background:{{ e.bg }};border:{{ e.border }}">
+            <span class="cr-cond" style="font-weight:800;font-size:11px;color:#7e8da0;flex:0 0 auto;font-variant-numeric:tabular-nums">{{ e.clock }}</span>
+            <span style="width:3px;align-self:stretch;border-radius:2px;background:{{ e.team }};flex:0 0 3px"></span>
+            <span style="flex:1;min-width:0;font-size:12px;color:{{ e.textColor }};line-height:1.3">{{ e.text }}</span>
+            <sc-if value="{{ e.score }}"><span class="cr-cond" style="font-weight:800;font-size:12px;color:#c9d3e2;flex:0 0 auto;font-variant-numeric:tabular-nums">{{ e.scoreLabel }}</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- TICKER: all games this round -->
+    <div style="flex:0 0 96px;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a0f18,#070b12);border-top:1px solid rgba(255,255,255,.08)">
+      <div style="flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 20px 3px"><span class="cr-cond" style="font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0ba">Jogos da rodada · simultâneos</span><span style="font-size:10.5px;color:#5a6a82">clique para assistir</span></div>
+      <div style="flex:1;display:flex;gap:9px;padding:2px 20px 10px;overflow-x:auto;align-items:stretch">
+        <sc-for list="{{ ticker }}" as="g">
+          <div onClick="{{ g.watch }}" style="flex:0 0 178px;cursor:pointer;border-radius:11px;padding:9px 12px;background:{{ g.bg }};border:{{ g.border }};display:flex;flex-direction:column;gap:5px;justify-content:center">
+            <div style="display:flex;align-items:center justify-content:space-between;gap:8px">
+              <div style="display:flex;align-items:center;gap:7px;flex:1"><sc-if value="{{ g.awayHasLogo }}"><img src="{{ g.awayLogoUrl }}" alt="{{ g.awayTri }}" style="width:16px;height:16px;object-fit:contain;flex:0 0 16px"></sc-if><sc-if value="{{ g.awayNoLogo }}"><span style="width:16px;height:16px;border-radius:4px;background:{{ g.awayC }};flex:0 0 16px"></span></sc-if><span class="cr-cond" style="font-weight:700;font-size:13px;color:{{ g.awayColor }}">{{ g.awayTri }}</span><span class="cr-cond" style="margin-left:auto;font-weight:900;font-size:15px;color:{{ g.awayColor }};font-variant-numeric:tabular-nums">{{ g.awayScore }}</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="display:flex;align-items:center;gap:7px;flex:1"><sc-if value="{{ g.homeHasLogo }}"><img src="{{ g.homeLogoUrl }}" alt="{{ g.homeTri }}" style="width:16px;height:16px;object-fit:contain;flex:0 0 16px"></sc-if><sc-if value="{{ g.homeNoLogo }}"><span style="width:16px;height:16px;border-radius:4px;background:{{ g.homeC }};flex:0 0 16px"></span></sc-if><span class="cr-cond" style="font-weight:700;font-size:13px;color:{{ g.homeColor }}">{{ g.homeTri }}</span><span class="cr-cond" style="margin-left:auto;font-weight:900;font-size:15px;color:{{ g.homeColor }};font-variant-numeric:tabular-nums">{{ g.homeScore }}</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;border-top:1px solid rgba(255,255,255,.07);padding-top:4px"><span style="font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:{{ g.statusColor }}">{{ g.status }}</span><sc-if value="{{ g.mine }}"><span class="cr-cond" style="margin-left:auto;font-weight:800;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:#0a0f1a;background:#F58426;padding:1px 6px;border-radius:4px">Seu jogo</span></sc-if></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+var __CRTD = {"T":{"BOS":{"name":"Boston Celtics","c1":"#1e293b","c2":"#0f172a","logo":"#3b82f6","logoUrl":"https://a.espncdn.com/i/teamlogos/nba/500/bos.png","hasLogo":true,"gm":"Você","mine":true},"GS":{"name":"Golden State Warriors","c1":"#1e293b","c2":"#0f172a","logo":"#3b82f6","logoUrl":"https://a.espncdn.com/i/teamlogos/nba/500/gs.png","hasLogo":true,"gm":"CPU","mine":false}},"games":[{"away":"BOS","home":"GS","as":92,"hs":90,"period":"4º Q","clock":"2:15","status":"live","poss":"home","awayRec":"","homeRec":"","leaders":[{"tri":"BOS","name":"Jaylen Brown","pts":36,"reb":9,"ast":6,"accent":"#1e293b"},{"tri":"GS","name":"Stephen Curry","pts":28,"reb":10,"ast":6,"accent":"#1e293b"}],"pbp":[{"clock":"4º Q 2:15","team":"#1e293b","text":"Bola de três de Jaylen Brown! · assist. de Jordan Walsh · vira o placar!","score":"90-92","me":true},{"clock":"4º Q 8:49","team":"#1e293b","text":"Moses Moody sobe em cima de Derrick White e converte! · vira o placar!","score":"79-78","me":false},{"clock":"4º Q 11:25","team":"#1e293b","text":"Bola de três de Moses Moody! · assist. de Pat Spencer · vira o placar!","score":"75-74","me":false},{"clock":"3º Q 4:21","team":"#1e293b","text":"Moses Moody gira sobre a marcação e acerta! E sofre a falta — and-1!","score":"58-62","me":false},{"clock":"2º Q 3:35","team":"#1e293b","text":"Stephen Curry passa por Neemias Queta e afunda! E sofre a falta — and-1!","score":"34-46","me":false},{"clock":"1º Q 6:45","team":"#1e293b","text":"Derrick White manda a bola pra longe!","score":"10-16","me":true},{"clock":"1º Q 8:20","team":"#1e293b","text":"Draymond Green sobe em cima de Derrick White e converte!","score":"10-10","me":false},{"clock":"1º Q 8:58","team":"#1e293b","text":"Jumper de Jaylen Brown da meia-distância! E sofre a falta — and-1! · vira o placar!","score":"8-9","me":true}],"lower":"Boston Celtics visita Golden State Warriors"}],"rot":{"BOS":[{"num":"91","name":"White","pos":"G","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1628401.png","min":38,"pts":16,"reb":5,"ast":3,"endu":53,"starter":true},{"num":"94","name":"Brown","pos":"GF","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1627759.png","min":35,"pts":36,"reb":5,"ast":6,"endu":74,"starter":true},{"num":"86","name":"Queta","pos":"C","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1629674.png","min":33,"pts":7,"reb":9,"ast":3,"endu":52,"starter":true},{"num":"84","name":"Pritchard","pos":"G","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630202.png","min":28,"pts":8,"reb":3,"ast":5,"endu":75,"starter":true},{"num":"85","name":"Hauser","pos":"F","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630573.png","min":26,"pts":11,"reb":4,"ast":0,"endu":60,"starter":true},{"num":"82","name":"Garza","pos":"C","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630568.png","min":21,"pts":3,"reb":4,"ast":3,"endu":16,"starter":false},{"num":"81","name":"Vučević","pos":"C","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/202696.png","min":20,"pts":8,"reb":4,"ast":4,"endu":3,"starter":false},{"num":"79","name":"Scheierman","pos":"SG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1631248.png","min":16,"pts":0,"reb":2,"ast":0,"endu":53,"starter":false},{"num":"80","name":"Walsh","pos":"F","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1641775.png","min":13,"pts":0,"reb":3,"ast":1,"endu":19,"starter":false},{"num":"77","name":"Banton","pos":"PG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630625.png","min":9,"pts":3,"reb":2,"ast":0,"endu":25,"starter":false}],"GS":[{"num":"86","name":"Moody","pos":"SG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630541.png","min":37,"pts":18,"reb":4,"ast":1,"endu":57,"starter":true},{"num":"91","name":"Curry","pos":"PG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png","min":35,"pts":28,"reb":3,"ast":6,"endu":54,"starter":true},{"num":"83","name":"Podziemski","pos":"SG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1641764.png","min":27,"pts":12,"reb":3,"ast":1,"endu":50,"starter":true},{"num":"83","name":"Green","pos":"F","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/203110.png","min":24,"pts":11,"reb":10,"ast":6,"endu":33,"starter":true},{"num":"86","name":"Porziņģis","pos":"FC","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/204001.png","min":22,"pts":11,"reb":5,"ast":1,"endu":9,"starter":true},{"num":"82","name":"Horford","pos":"C","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/201143.png","min":24,"pts":6,"reb":4,"ast":1,"endu":24,"starter":false},{"num":"78","name":"Post","pos":"PF","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1642366.png","min":17,"pts":0,"reb":2,"ast":2,"endu":4,"starter":false},{"num":"78","name":"Santos","pos":"PF","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630611.png","min":13,"pts":0,"reb":5,"ast":2,"endu":40,"starter":false},{"num":"77","name":"Spencer","pos":"PG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1630311.png","min":13,"pts":0,"reb":2,"ast":3,"endu":26,"starter":false},{"num":"80","name":"Richard","pos":"SG","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1642954.png","min":12,"pts":0,"reb":2,"ast":1,"endu":23,"starter":false},{"num":"76","name":"Bassey","pos":"C","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1629646.png","min":9,"pts":9,"reb":3,"ast":2,"endu":16,"starter":false},{"num":"75","name":"Payton II","pos":"GF","face":"https://cdn.nba.com/headshots/nba/latest/1040x760/1627780.png","min":6,"pts":4,"reb":0,"ast":0,"endu":0,"starter":false}]},"reel":{"homeTri":"GS","awayTri":"BOS","mySide":"away","homeName":"Golden State Warriors","awayName":"Boston Celtics","scenes":[{"t":1,"period":1,"clock":708,"home":0,"away":2,"kind":"dunk","zone":"rim","buzzer":false,"text":"Neemias Queta enterra por cima de Kristaps Porziņģis!","pid":535,"lead":false},{"t":1,"period":1,"clock":679,"home":2,"away":5,"kind":"three","zone":"three","buzzer":false,"text":"Jaylen Brown acerta o de três! · assist. de Derrick White","pid":78,"astPid":695,"lead":false},{"t":1,"period":1,"clock":629,"home":2,"away":5,"kind":"steal","zone":"mid","buzzer":false,"text":"Interceptação de Derrick White!","pid":695,"lead":false},{"t":0,"period":1,"clock":604,"home":2,"away":5,"kind":"steal","zone":"mid","buzzer":false,"text":"Kristaps Porziņģis rouba a bola!","pid":521,"lead":false},{"t":0,"period":1,"clock":588,"home":4,"away":5,"kind":"steal","zone":"mid","buzzer":false,"text":"Kristaps Porziņģis antecipa o passe e recupera!","pid":521,"lead":false},{"t":0,"period":1,"clock":552,"home":8,"away":7,"kind":"mid","zone":"mid","buzzer":false,"text":"Stephen Curry sobe o braço e converte de média! · assist. de Draymond Green · vira o placar!","pid":144,"astPid":237,"lead":true},{"t":1,"period":1,"clock":538,"home":8,"away":9,"kind":"andone","zone":"mid","buzzer":false,"text":"Jumper de Jaylen Brown da meia-distância! E sofre a falta — and-1! · vira o placar!","pid":78,"astPid":530,"lead":true},{"t":0,"period":1,"clock":500,"home":10,"away":10,"kind":"dunk","zone":"rim","buzzer":false,"text":"Draymond Green sobe em cima de Derrick White e converte!","pid":237,"lead":false},{"t":1,"period":1,"clock":405,"home":10,"away":16,"kind":"block","zone":"three","buzzer":false,"text":"Derrick White manda a bola pra longe!","pid":695,"lead":false},{"t":0,"period":2,"clock":215,"home":34,"away":46,"kind":"andone","zone":"rim","buzzer":false,"text":"Stephen Curry passa por Neemias Queta e afunda! E sofre a falta — and-1!","pid":144,"astPid":521,"lead":false},{"t":0,"period":3,"clock":261,"home":58,"away":62,"kind":"andone","zone":"post","buzzer":false,"text":"Moses Moody gira sobre a marcação e acerta! E sofre a falta — and-1!","pid":455,"astPid":37,"lead":false},{"t":0,"period":4,"clock":685,"home":75,"away":74,"kind":"three","zone":"three","buzzer":false,"text":"Bola de três de Moses Moody! · assist. de Pat Spencer · vira o placar!","pid":455,"astPid":618,"lead":true},{"t":0,"period":4,"clock":529,"home":79,"away":78,"kind":"dunk","zone":"rim","buzzer":false,"text":"Moses Moody sobe em cima de Derrick White e converte! · vira o placar!","pid":455,"lead":true},{"t":1,"period":4,"clock":135,"home":90,"away":92,"kind":"three","zone":"three","buzzer":false,"text":"Bola de três de Jaylen Brown! · assist. de Jordan Walsh · vira o placar!","pid":78,"astPid":677,"lead":true}],"final":[99,92],"leaders":[{"tri":"BOS","name":"Jaylen Brown","pts":36,"reb":9,"ast":6,"accent":"#1e293b"},{"tri":"GS","name":"Stephen Curry","pts":28,"reb":10,"ast":6,"accent":"#1e293b"}]}};
+
+class Component extends DCLogic {
+  state = { featured: 0, sceneIdx: 0, finished: false };
+
+  componentDidMount() {
+    // CRTGM: re-renderiza quando o cliente ao vivo publica novos dados (crt:data).
+    this._crt = () => { this.forceUpdate(); this.startPlayback(); };
+    if (typeof window !== 'undefined') window.addEventListener('crt:data', this._crt);
+    this.startPlayback();
+  }
+
+  // Playback animado: avança cena a cena (highlight → placar/relógio progressivos).
+  // Reinicia se um reel NOVO chegar (ex.: o reel real substitui o preview de fixture).
+  startPlayback() {
+    if (typeof window === 'undefined') return;
+    var CRT = __CRTD || {};
+    var reel = CRT.reel;
+    if (!reel || !reel.scenes || !reel.scenes.length) return;
+    var key = reel.scenes.length + '|' + (reel.final || []).join('-') + '|' + ((reel.scenes[0] && reel.scenes[0].text) || '');
+    if (this._reelKey === key) return; // mesmo reel já em playback
+    this._reelKey = key;
+    if (this._tick) { clearInterval(this._tick); this._tick = null; }
+    if (this._done) { clearTimeout(this._done); this._done = null; }
+    var n = reel.scenes.length;
+    this.setState({ sceneIdx: 0, finished: false });
+    var idx = 0;
+    var STEP = n > 10 ? 1400 : 1800; // ms por highlight (reels curtos duram mais)
+    this._tick = setInterval(() => {
+      idx++;
+      if (idx >= n - 1) {
+        clearInterval(this._tick); this._tick = null;
+        this.setState({ sceneIdx: n - 1, finished: true });
+        this._startReturn();
+      } else {
+        this.setState({ sceneIdx: idx });
+      }
+    }, STEP);
+  }
+
+  // Fim do jogo: 10s p/ ver a estatística, depois AUTO destrava o turno (watchDone) e volta
+  // ao lobby/dashboard. O watchDone só dispara ao VOLTAR (não no fim do playback), para o
+  // relógio da próxima rodada só correr quando TODOS os GMs caírem no lobby.
+  _startReturn() {
+    if (this._returnStarted) return; this._returnStarted = true;
+    var secs = 10; this.setState({ statSecs: secs });
+    this._cd = setInterval(() => {
+      secs -= 1;
+      if (secs <= 0) { clearInterval(this._cd); this._cd = null; this._finishAndReturn(); }
+      else this.setState({ statSecs: secs });
+    }, 1000);
+  }
+  _finishAndReturn() {
+    if (this._returned) return; this._returned = true;
+    if (this._cd) { clearInterval(this._cd); this._cd = null; }
+    if (null != null && window.crtWatchDone) window.crtWatchDone();
+    if (window.crtGo) window.crtGo('dashboard');
+  }
+
+  // Rever o jogo do início (reprocessa o mesmo reel) — cancela o retorno automático.
+  replay() {
+    if (this._done) { clearTimeout(this._done); this._done = null; }
+    if (this._cd) { clearInterval(this._cd); this._cd = null; }
+    this._returnStarted = false;
+    this._reelKey = null;
+    this.startPlayback();
+  }
+  // Voltar agora: pula os 10s e volta já.
+  continuar() {
+    this._finishAndReturn();
+  }
+
+  componentWillUnmount() {
+    if (this._crt && typeof window !== 'undefined') window.removeEventListener('crt:data', this._crt);
+    if (this._tick) clearInterval(this._tick);
+    if (this._done) clearTimeout(this._done);
+    if (this._cd) clearInterval(this._cd);
+  }
+
+  renderVals() {
+    const CRT = (typeof window !== 'undefined' && __CRTD) || {};
+    const T = CRT.T || {
+      NY:  { name: 'Knicks', c1: '#1D6FB8', c2: '#0d2a52', logo: '#F58426', gm: 'João Vitor', mine: true },
+      MIL: { name: 'Bucks', c1: '#00471B', c2: '#00250e', logo: '#EEE1C6', gm: 'Rafael A.' },
+      BOS: { name: 'Celtics', c1: '#007A33', c2: '#00340f', logo: '#fff', gm: 'Bruno C.' },
+      CLE: { name: 'Cavaliers', c1: '#860038', c2: '#40001b', logo: '#FDBB30', gm: 'CPU' },
+      MIA: { name: 'Heat', c1: '#98002E', c2: '#4d0017', logo: '#F9A01B', gm: 'Diego S.' },
+      OKC: { name: 'Thunder', c1: '#007AC1', c2: '#003a5e', logo: '#EF3B24', gm: 'André M.' },
+      DEN: { name: 'Nuggets', c1: '#0E2240', c2: '#050d1a', logo: '#FEC524', gm: 'CPU' },
+      LAL: { name: 'Lakers', c1: '#552583', c2: '#2a1242', logo: '#FDB927', gm: 'Léo P.' },
+      DAL: { name: 'Mavericks', c1: '#00538C', c2: '#00294a', logo: '#B8C4CA', gm: 'CPU' },
+      PHI: { name: 'Sixers', c1: '#006BB6', c2: '#00355a', logo: '#ED174C', gm: 'Thiago R.' },
+      TOR: { name: 'Raptors', c1: '#753BBD', c2: '#3b1d70', logo: '#fff', gm: 'Caio F.' },
+      ORL: { name: 'Magic', c1: '#0077C0', c2: '#003a5e', logo: '#C4CED4', gm: 'CPU' },
+      MEM: { name: 'Grizzlies', c1: '#5D76A9', c2: '#2c3a55', logo: '#12173F', gm: 'Paulo H.' },
+      MIN: { name: 'Wolves', c1: '#0C2340', c2: '#050f1c', logo: '#78BE20', gm: 'CPU' },
+      GSW: { name: 'Warriors', c1: '#1D428A', c2: '#0e2144', logo: '#FFC72C', gm: 'CPU' },
+      SAC: { name: 'Kings', c1: '#5A2D81', c2: '#2c1540', logo: '#fff', gm: 'CPU' },
+    };
+
+    // Helpers de formatação (relógio/quarto) para o playback.
+    const fmtC = (s) => { s = Math.max(0, Math.round(s || 0)); const m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; };
+    const perL = (p) => p <= 4 ? p + 'º Q' : 'PR' + (p - 4);
+
+    // games this round: away @ home. Com reel ao vivo → 1 jogo dirigido pelo PLAYBACK
+    // (avança cena a cena: placar, quarto/relógio e lance-a-lance progressivos).
+    let games;
+    const _reel = CRT.reel;
+    if (_reel && _reel.scenes && _reel.scenes.length) {
+      const n = _reel.scenes.length;
+      const idx = Math.max(0, Math.min(this.state.sceneIdx, n - 1));
+      const sc = _reel.scenes[idx];
+      const hC1 = (T[_reel.homeTri] || {}).c1 || '#1D6FB8';
+      const aC1 = (T[_reel.awayTri] || {}).c1 || '#98002E';
+      const done = this.state.finished;
+      // Placar FINAL de verdade (os highlights só capturam parte da pontuação; o
+      // `final` do reel é o resultado real da partida). No fim, o placar salta p/ ele.
+      const finalH = (_reel.final && _reel.final[0] != null) ? _reel.final[0] : sc.home;
+      const finalA = (_reel.final && _reel.final[1] != null) ? _reel.final[1] : sc.away;
+      const feed = _reel.scenes.slice(0, idx + 1).slice(-8).reverse().map((s2) => ({
+        clock: perL(s2.period) + ' ' + fmtC(s2.clock),
+        team: s2.t === 0 ? hC1 : aC1, text: s2.text, score: s2.home + '-' + s2.away,
+      }));
+      if (done) {
+        feed.unshift({
+          clock: 'Final', team: finalH >= finalA ? hC1 : aC1,
+          text: 'Fim de jogo — ' + ((T[_reel.homeTri] || {}).name || _reel.homeTri) + ' ' + finalH + ' x ' + finalA + ' ' + ((T[_reel.awayTri] || {}).name || _reel.awayTri),
+          score: finalH + '-' + finalA,
+        });
+      }
+      games = [{
+        away: _reel.awayTri, home: _reel.homeTri,
+        as: done ? finalA : sc.away, hs: done ? finalH : sc.home,
+        period: done ? 'Final' : perL(sc.period), clock: done ? '' : fmtC(sc.clock),
+        status: done ? 'final' : 'live', poss: sc.t === 0 ? 'home' : 'away',
+        awayRec: '', homeRec: '', leaders: _reel.leaders, pbp: feed,
+        lower: ((T[_reel.awayTri] || {}).name || _reel.awayTri) + ' @ ' + ((T[_reel.homeTri] || {}).name || _reel.homeTri),
+        _hi: done ? null : sc,
+      }];
+    } else games = CRT.games || [
+      { away: 'MIL', home: 'NY', as: 96, hs: 102, period: '4º Q', clock: '2:41', status: 'live', poss: 'home',
+        awayRec: '5-1', homeRec: '5-0',
+        leaders: [ { tri: 'MIL', name: 'G. Antetokounmpo', pts: 31, reb: 12, ast: 6, accent: '#00471B' },
+                   { tri: 'NY', name: 'J. Brunson', pts: 28, reb: 3, ast: 9, accent: '#1D6FB8' } ],
+        lower: 'Brunson x Lillard — pick and roll no topo do garrafão',
+        pbp: [
+          { clock: '2:41', team: '#1D6FB8', text: 'Brunson afunda a bandeja e sofre a falta!', score: '102-96', me: true },
+          { clock: '2:58', team: '#00471B', text: 'Antetokounmpo converte no contra-ataque', score: '99-96' },
+          { clock: '3:20', team: '#1D6FB8', text: 'Towns crava de dois na infiltração', score: '99-94', me: true },
+          { clock: '3:44', team: '#00471B', text: 'Lillard erra o de três; rebote de Anunoby', score: '97-94' },
+          { clock: '4:05', team: '#1D6FB8', text: 'Bridges rouba e distribui para Hart', score: '97-94' },
+          { clock: '4:31', team: '#00471B', text: 'Portis converte o gancho', score: '95-94' },
+          { clock: '5:02', team: '#1D6FB8', text: 'Brunson acerta o pull-up de média', score: '95-92' },
+        ] },
+      { away: 'BOS', home: 'CLE', as: 88, hs: 84, period: '3º Q', clock: '5:12', status: 'live', poss: 'away', awayRec: '6-0', homeRec: '4-2' },
+      { away: 'OKC', home: 'DEN', as: 71, hs: 77, period: '3º Q', clock: '8:30', status: 'live', poss: 'home', awayRec: '7-0', homeRec: '5-1' },
+      { away: 'LAL', home: 'DAL', as: 59, hs: 62, period: '2º Q', clock: '1:04', status: 'live', poss: 'away', awayRec: '4-3', homeRec: '3-3' },
+      { away: 'MIA', home: 'PHI', as: 110, hs: 118, period: 'Final', clock: '', status: 'final', poss: 'none', awayRec: '3-4', homeRec: '5-2' },
+      { away: 'TOR', home: 'ORL', as: 99, hs: 91, period: 'Final', clock: '', status: 'final', poss: 'none', awayRec: '6-1', homeRec: '3-4' },
+      { away: 'MEM', home: 'MIN', as: 104, hs: 121, period: 'Final', clock: '', status: 'final', poss: 'none', awayRec: '4-3', homeRec: '5-2' },
+      { away: 'GSW', home: 'SAC', as: 112, hs: 108, period: 'Final', clock: '', status: 'final', poss: 'none', awayRec: '4-3', homeRec: '2-5' },
+    ];
+
+    const fi = Math.min(this.state.featured, games.length - 1);
+    const g = games[fi];
+    const A = T[g.away], H = T[g.home];
+
+    // court players — freeze frame (away defends left-attacking? both on right half set)
+    // home = offense (orange ring for ball handler), away = defense
+    // live rotation per team
+    const NAMES = CRT.NAMES || {
+      NY:  [['11','Brunson','PG'],['25','Bridges','SG'],['8','Anunoby','SF'],['3','Hart','PF'],['32','Towns','C'],['2','McBride','G'],['23','Robinson','C'],['9','Achiuwa','F']],
+      MIL: [['0','Lillard','PG'],['9','Trent Jr.','SG'],['22','Kuzma','SF'],['34','Antetokounmpo','PF'],['12','Portis','C'],['11','Lopez','C'],['5','Green','G'],['7','Beauchamp','F']],
+    };
+    const SURN = ['Ferreira', 'Costa', 'Souza', 'Alves', 'Pereira', 'Lima', 'Gomes', 'Rocha'];
+    const POSSEQ = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'C'];
+    const rotationFor = (tri) => {
+      const tm = T[tri] || { c1: '#334155', c2: '#1f2937', logo: '#fff' };
+      // Estilos de uma linha (titular = "em quadra"; a barra = fração de minutos jogados).
+      const mkRow = (p, oncourt) => {
+        const min = (p.min != null) ? p.min : (oncourt ? 24 : 8);
+        const pts = (p.pts != null) ? p.pts : 0;
+        const reb = (p.reb != null) ? p.reb : 0;
+        const ast = (p.ast != null) ? p.ast : 0;
+        // Stamina funcional: desgaste = minutos jogados ponderados pela resistência.
+        const endu = (p.endu != null) ? p.endu : 60;
+        const fatigue = Math.round((min / 40) * (100 - endu) * 0.9);
+        const stam = Math.max(15, Math.min(100, 100 - fatigue));
+        return {
+          num: p.num, name: p.name, pos: p.pos, pts: pts, min: min, reb: reb, ast: ast,
+          face: p.face || '', hasFace: !!p.face,
+          staminaPct: stam + '%',
+          staminaColor: stam >= 70 ? 'linear-gradient(90deg,#22c55e,#16a34a)' : stam >= 45 ? 'linear-gradient(90deg,#F5C542,#e0a516)' : 'linear-gradient(90deg,#f87171,#dc2626)',
+          ptsColor: oncourt ? '#F58426' : '#c9d3e2',
+          oncourt, c1: tm.c1, c2: tm.c2, numColor: tm.logo,
+          nameColor: oncourt ? '#fff' : '#9fb0c6',
+          rowBg: oncourt ? 'rgba(34,197,94,.06)' : 'rgba(255,255,255,.02)',
+          rowBorder: oncourt ? '1px solid rgba(34,197,94,.22)' : '1px solid rgba(255,255,255,.04)',
+        };
+      };
+      // Rotação REAL (todos que jogaram): titulares = "em quadra", o resto = banco.
+      const real = CRT.rot && CRT.rot[tri];
+      if (real && real.length) {
+        let on = real.filter((p) => p.starter);
+        let bench = real.filter((p) => !p.starter);
+        if (on.length === 0) { on = real.slice(0, 5); bench = real.slice(5); }
+        return { onCourt: on.map((p) => mkRow(p, true)), bench: bench.map((p) => mkRow(p, false)) };
+      }
+      // Fallback (mock do design): 5 + 3 com stats sintetizados.
+      const base = NAMES[tri];
+      const rows = [];
+      for (let i = 0; i < 8; i++) {
+        const oncourt = i < 5;
+        const seed = tri.charCodeAt(0) + tri.charCodeAt(tri.length - 1) + i * 7;
+        rows.push(mkRow({
+          num: base ? base[i][0] : String(3 + i * 4),
+          name: base ? base[i][1] : SURN[i],
+          pos: base ? base[i][2] : POSSEQ[i],
+          face: (base && base[i][3]) ? base[i][3] : '',
+          min: oncourt ? 22 + (seed % 15) : 5 + (seed % 12),
+          pts: oncourt ? 8 + (seed % 19) : 2 + (seed % 8),
+        }, oncourt));
+      }
+      return { onCourt: rows.slice(0, 5), bench: rows.slice(5) };
+    };
+
+    const homeStart = rotationFor(g.home).onCourt;
+    const awayStart = rotationFor(g.away).onCourt;
+
+    const pbpRaw = g.pbp || [
+      { clock: g.clock, team: T[g.home].c1, text: 'Simulação em andamento…', score: g.hs + '-' + g.as },
+      { clock: g.clock, team: T[g.away].c1, text: 'Posse de bola alternando no período', score: '' },
+    ];
+    const pbp = pbpRaw.map((e, i) => ({
+      clock: e.clock, team: e.team, text: e.text,
+      score: !!e.score, scoreLabel: e.score,
+      textColor: i === 0 ? '#fff' : '#c9d3e2',
+      bg: i === 0 ? 'rgba(245,132,38,.08)' : 'rgba(255,255,255,.02)',
+      border: i === 0 ? '1px solid rgba(245,132,38,.25)' : '1px solid rgba(255,255,255,.04)',
+    }));
+
+    const leaders = (g.leaders || [
+      { tri: g.away, name: A.name + ' — líder', pts: Math.round(g.as * 0.28), reb: 7, ast: 5, accent: A.c1 },
+      { tri: g.home, name: H.name + ' — líder', pts: Math.round(g.hs * 0.28), reb: 8, ast: 6, accent: H.c1 },
+    ]);
+
+    const ticker = games.map((gm, i) => {
+      const aw = T[gm.away], ho = T[gm.home];
+      const isF = i === fi;
+      const final = gm.status === 'final';
+      const awWin = final && gm.as > gm.hs, hoWin = final && gm.hs > gm.as;
+      return {
+        awayTri: gm.away, homeTri: gm.home, awayScore: gm.as, homeScore: gm.hs,
+        awayC: 'linear-gradient(135deg,' + aw.c1 + ',' + aw.c2 + ')',
+        homeC: 'linear-gradient(135deg,' + ho.c1 + ',' + ho.c2 + ')',
+        awayLogoUrl: aw.logoUrl || '', awayHasLogo: !!aw.logoUrl, awayNoLogo: !aw.logoUrl,
+        homeLogoUrl: ho.logoUrl || '', homeHasLogo: !!ho.logoUrl, homeNoLogo: !ho.logoUrl,
+        awayColor: final ? (awWin ? '#fff' : '#7e8da0') : '#e6ebf3',
+        homeColor: final ? (hoWin ? '#fff' : '#7e8da0') : '#e6ebf3',
+        status: final ? 'Final' : (gm.period + ' · ' + gm.clock),
+        statusColor: final ? '#7e8da0' : '#ef6a55',
+        mine: aw.mine || ho.mine,
+        bg: isF ? 'linear-gradient(180deg,rgba(245,132,38,.14),rgba(245,132,38,.03))' : 'rgba(255,255,255,.025)',
+        border: isF ? '1px solid rgba(245,132,38,.55)' : '1px solid rgba(255,255,255,.06)',
+        watch: () => this.setState({ featured: i }),
+      };
+    });
+
+    // Destaque na quadra: "balão" da jogada atual pela zona/tipo, do lado do time que
+    // pontuou, com o rótulo da jogada (enterrada, 3 pontos, toco, no estouro…).
+    const hi = g._hi;
+    let hlActive = false, hlX = '72%', hlY = '50%', hlColor = '#F58426', hlLabel = '', hlBig = false;
+    if (hi) {
+      const ZX = { dunk: [85, 50], putback: [84, 44], post: [80, 38], mid: [72, 58], three: [63, 48], block: [80, 54], steal: [68, 64], andone: [85, 50], buzzer: [64, 50] };
+      const p2 = ZX[hi.kind] || [72, 50];
+      const scoringHome = hi.t === 0; // casa ataca à direita; visitante espelha p/ a esquerda.
+      hlActive = true;
+      hlX = (scoringHome ? p2[0] : (100 - p2[0])) + '%';
+      hlY = p2[1] + '%';
+      hlColor = scoringHome ? H.c1 : A.c1;
+      const LB = { three: '3 PONTOS', dunk: 'ENTERRADA', post: 'GARRAFÃO', mid: 'MEIA-DISTÂNCIA', putback: 'SEGUNDA CHANCE', block: 'TOCO!', steal: 'ROUBADA', andone: 'AND-1!', buzzer: 'NO ESTOURO!' };
+      hlLabel = LB[hi.kind] || 'CESTA';
+      hlBig = hi.kind === 'buzzer' || hi.kind === 'andone' || hi.kind === 'dunk';
+    }
+
+    // --- Movimento por cena: os jogadores se reagrupam a CADA highlight -----------
+    // A posse define quem ataca; o time com a bola avança para a zona da jogada e o
+    // portador da bola fica sobre ela. A cada cena as posições mudam (com transição
+    // suave via CSS), então os jogadores "seguem" o lance em vez de ficarem parados.
+    const possT = hi ? hi.t : (g.poss === 'away' ? 1 : 0); // 0=casa (ataca à direita), 1=visitante
+    const attackRight = possT === 0;
+    let zx = attackRight ? 74 : 26, zy = 50; // zona da jogada (%)
+    if (hi) { zx = parseFloat(hlX); zy = parseFloat(hlY); }
+    const seedS = this.state.sceneIdx * 41 + (hi ? (hi.period * 7 + Math.round(hi.clock || 0)) : 0);
+    const jit = (k) => Math.sin(seedS * 1.3 + k * 2.7) * 5; // ±5% determinístico por cena
+    const cx = (v) => Math.max(15, Math.min(88, v));
+    const cy = (v) => Math.max(17, Math.min(83, v));
+    const dir = attackRight ? 1 : -1;
+    // Ataque: portador (0) na zona + 4 companheiros atrás. Defesa: entre a zona e a cesta.
+    const off = [[zx, zy], [zx - dir * 13, zy - 22], [zx - dir * 13, zy + 22], [zx - dir * 26, zy - 10], [zx - dir * 26, zy + 12]];
+    const def = [[zx + dir * 7, zy + 3], [zx + dir * 4, zy - 17], [zx + dir * 4, zy + 17], [zx + dir * 15, zy - 7], [zx + dir * 15, zy + 9]];
+    const homeOnOff = possT === 0;
+    const homePos = homeOnOff ? off : def;
+    const awayPos = homeOnOff ? def : off;
+    const spot = (arr, i, noJit) => ({ x: cx(arr[i][0] + (noJit ? 0 : jit(i))) + '%', y: cy(arr[i][1] + (noJit ? 0 : jit(i + 5))) + '%' });
+    const players = [
+      ...awayStart.slice(0, 5).map((pl, i) => ({ ...spot(awayPos, i, !homeOnOff && i === 0), num: pl.num, label: pl.name, c1: A.c1, c2: A.c2, ring: (!homeOnOff && i === 0) ? '#F58426' : 'rgba(255,255,255,.55)', numColor: A.logo, hasBall: (!homeOnOff && i === 0) })),
+      ...homeStart.slice(0, 5).map((pl, i) => ({ ...spot(homePos, i, homeOnOff && i === 0), num: pl.num, label: pl.name, c1: H.c1, c2: H.c2, ring: (homeOnOff && i === 0) ? '#F58426' : 'rgba(255,255,255,.85)', numColor: H.logo, hasBall: (homeOnOff && i === 0) })),
+    ];
+    // Linha de passe/arremesso do portador rumo à cesta atacada.
+    const lane = { left: cx(zx) + '%', top: cy(zy) + '%', w: '15%', rot: (attackRight ? -14 : 194) + 'deg' };
+
+    return {
+      awayTri: g.away, awayName: A.name, awayC1: A.c1, awayC2: A.c2, awayLogo: A.logo, awayGm: A.gm, awayRec: g.awayRec, awayScore: g.as, awayPoss: g.poss === 'away',
+      awayLogoUrl: A.logoUrl || '', awayHasLogo: !!A.logoUrl, awayNoLogo: !A.logoUrl,
+      homeTri: g.home, homeName: H.name, homeC1: H.c1, homeC2: H.c2, homeLogo: H.logo, homeGm: H.gm, homeRec: g.homeRec, homeScore: g.hs, homePoss: g.poss === 'home',
+      homeLogoUrl: H.logoUrl || '', homeHasLogo: !!H.logoUrl, homeNoLogo: !H.logoUrl,
+      // Status ao vivo da top bar: 'Final' (verde) quando o playback terminou, senão vermelho.
+      liveLabel: this.state.finished ? 'Final' : 'Simulando ao vivo',
+      liveColor: this.state.finished ? '#4ade80' : '#ff6a55',
+      liveDot: this.state.finished ? '#22c55e' : '#ef3b24',
+      liveBg: this.state.finished ? 'rgba(34,197,94,.12)' : 'rgba(239,59,36,.12)',
+      liveBorder: this.state.finished ? '1px solid rgba(34,197,94,.4)' : '1px solid rgba(239,59,36,.4)',
+      period: g.period, gameClock: g.clock || '—', bonusLabel: g.status === 'final' ? 'Encerrado' : 'Bônus: ambos',
+      players,
+      laneLeft: lane.left, laneTop: lane.top, laneW: lane.w, laneRot: lane.rot,
+      hlActive, hlX, hlY, hlColor, hlLabel, hlBig,
+      lowerThird: g.lower || (A.name + ' visita ' + H.name + ' — simulação ao vivo'),
+      leaders, pbp, ticker,
+      awayRot: rotationFor(g.away), homeRot: rotationFor(g.home),
+      // Fim do jogo (só em liga real, com lid): mostra os controles Rever/Continuar.
+      showEnd: this.state.finished && (typeof window !== 'undefined' && null != null),
+      statSecs: (this.state.statSecs != null ? this.state.statSecs : 10),
+      replay: () => this.replay(),
+      continuar: () => this.continuar(),
+    };
+  }
+}
+</script>
+</body>
+</html>
